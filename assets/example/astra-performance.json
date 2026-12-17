@@ -1,0 +1,765 @@
+{
+  "app": "GPT-6.3 is a monster",
+  "chapters": [
+    {
+      "label": "hook",
+      "beats": [
+        {
+          "id": "astra",
+          "focus": "GPT-6.3",
+          "say": "GPT six point three is a",
+          "action": "The metal fingers brace the jaw. The creature turns its head loose and pulls it toward us.",
+          "hit": 0,
+          "cap": "GPT-6.3 is a",
+          "capWords": [
+            0,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "monster",
+          "focus": "MONSTER",
+          "say": "monster.",
+          "action": "The head folds into the grip. A second pair of eyes ignites.",
+          "hit": 0,
+          "cap": "MONSTER.",
+          "hero": true
+        }
+      ],
+      "performance": {
+        "emotion": "determined",
+        "pause": "hold",
+        "shape": "threat",
+        "stress": "monster three",
+        "gap": 0.227,
+        "read": "GPT six point three... is a MONSTER!"
+      }
+    },
+    {
+      "label": "tease",
+      "beats": [
+        {
+          "id": "hell",
+          "focus": "hell",
+          "say": "I mean, how the hell",
+          "action": "The new face surges toward the lens and looks down.",
+          "hit": 4
+        },
+        {
+          "id": "read",
+          "focus": "THIS",
+          "say": "did it read THIS?",
+          "action": "Cut on the last word to the actual tiny shreds.",
+          "hit": 3
+        }
+      ],
+      "performance": {
+        "emotion": "surprised",
+        "pause": "hold",
+        "shape": "disbelief",
+        "stress": "how hell read this",
+        "gap": 0.095,
+        "read": "I mean... how the hell did it read THIS?!"
+      }
+    },
+    {
+      "label": "intro",
+      "beats": [
+        {
+          "id": "asking",
+          "focus": "asking",
+          "say": "You know how people keep asking,",
+          "action": "Push into a macro shot of the scraps on the table.",
+          "hit": 5
+        },
+        {
+          "id": "strong",
+          "focus": "powerful",
+          "say": "“Could AI get so powerful",
+          "action": "Green outlines start picking out individual pieces.",
+          "hit": 4
+        },
+        {
+          "id": "humanity",
+          "focus": "humanity",
+          "say": "that one day it wipes out humanity?”",
+          "action": "A name disappears behind the isolated shred.",
+          "hit": 6
+        }
+      ],
+      "performance": {
+        "emotion": "curious",
+        "pause": "flow",
+        "shape": "explain",
+        "stress": "could powerful humanity",
+        "gap": 0.055,
+        "read": "You know how people keep asking... could AI get so powerful, that one day it wipes out humanity?"
+      }
+    },
+    {
+      "label": "aside",
+      "beats": [
+        {
+          "id": "idk",
+          "focus": "know",
+          "say": "I don’t know.",
+          "action": "Cut to the pile.",
+          "hit": 2
+        }
+      ],
+      "performance": {
+        "emotion": "skeptical",
+        "pause": "flow",
+        "shape": "aside",
+        "stress": "know",
+        "gap": 0.077
+      }
+    },
+    {
+      "label": "line",
+      "beats": [
+        {
+          "id": "apparently",
+          "focus": "apparently",
+          "say": "But apparently, we’re already",
+          "action": "Drift in on a broken tax form.",
+          "hit": 1
+        },
+        {
+          "id": "trouble",
+          "focus": "wiping out",
+          "say": "having trouble wiping out",
+          "action": "Cover the handwritten street with one black strip.",
+          "hit": 2
+        },
+        {
+          "id": "oneline",
+          "focus": "one line",
+          "say": "one line of text.",
+          "action": "Highlight the redaction. Hold the payoff.",
+          "hit": 0
+        }
+      ],
+      "performance": {
+        "emotion": "surprised",
+        "pause": "flow",
+        "shape": "disbelief",
+        "stress": "apparently already trouble one line",
+        "gap": 0.043,
+        "read": "But apparently, we're already having trouble wiping out ONE line of text."
+      }
+    },
+    {
+      "label": "show",
+      "beats": [
+        {
+          "id": "show",
+          "focus": "show",
+          "say": "Let me show you.",
+          "action": "Rewind to the shredder.",
+          "hit": 2
+        }
+      ],
+      "performance": {
+        "emotion": "confident",
+        "pause": "flow",
+        "shape": "explain",
+        "stress": "show",
+        "gap": 0.036
+      }
+    },
+    {
+      "label": "documents",
+      "beats": [
+        {
+          "id": "guy",
+          "focus": "guy",
+          "say": "This guy takes",
+          "action": "Introduce the actual footage and the creator.",
+          "hit": 1
+        },
+        {
+          "id": "dog",
+          "focus": "dog",
+          "say": "a picture of a dog,",
+          "action": "The dog print enters the frame.",
+          "hit": 4
+        },
+        {
+          "id": "card",
+          "focus": "Social Security",
+          "say": "a sample Social Security card,",
+          "action": "Match the sample card on the voice.",
+          "hit": 2
+        },
+        {
+          "id": "form",
+          "focus": "tax form",
+          "say": "a tax form",
+          "action": "Cut to the W-9 form.",
+          "hit": 1
+        },
+        {
+          "id": "bill",
+          "focus": "invoice",
+          "say": "and an invoice.",
+          "action": "Cut to the invoice.",
+          "hit": 2
+        }
+      ],
+      "performance": {
+        "emotion": "enthusiastic",
+        "pause": "flow",
+        "shape": "smile",
+        "stress": "dog sample card tax invoice",
+        "gap": 0.042,
+        "read": "This guy takes a picture of a dog, a sample social security card, a tax form, and an invoice."
+      }
+    },
+    {
+      "label": "shred",
+      "beats": [
+        {
+          "id": "four",
+          "focus": "four",
+          "say": "He runs all four",
+          "action": "Match cut the sheets sliding into the slot.",
+          "hit": 3
+        },
+        {
+          "id": "shred",
+          "focus": "shredder",
+          "say": "through a shredder",
+          "action": "Motor and dry paper cutting in sync with the blades.",
+          "hit": 2
+        },
+        {
+          "id": "mixed",
+          "focus": "mixes",
+          "say": "and mixes everything together.",
+          "action": "Paper pours out of the bin onto glass.",
+          "hit": 1
+        }
+      ],
+      "performance": {
+        "emotion": "determined",
+        "pause": "flow",
+        "shape": "explain",
+        "stress": "four shredder together",
+        "gap": 0.021
+      }
+    },
+    {
+      "label": "scan",
+      "beats": [
+        {
+          "id": "spread",
+          "focus": "spreads",
+          "say": "Then he spreads the pieces",
+          "action": "The camera tracks the pieces spreading over the desk.",
+          "hit": 2
+        },
+        {
+          "id": "table",
+          "focus": "glass table",
+          "say": "out on a glass table,",
+          "action": "The person finishes separating the last pieces.",
+          "hit": 3
+        },
+        {
+          "id": "scans",
+          "focus": "scans",
+          "say": "scans them",
+          "action": "Move the phone over the table.",
+          "hit": 0
+        },
+        {
+          "id": "images",
+          "focus": "images",
+          "say": "and gives the images",
+          "action": "Follow the green outlines and the front and back.",
+          "hit": 3
+        },
+        {
+          "id": "model",
+          "focus": "Astra",
+          "say": "to GPT six point three Astra.",
+          "action": "Show the OpenAI knot next to the scan.",
+          "hit": 5,
+          "cap": "to GPT-6.3 Astra.",
+          "capWords": [
+            0,
+            1,
+            5
+          ]
+        }
+      ],
+      "performance": {
+        "emotion": "confident",
+        "pause": "flow",
+        "shape": "explain",
+        "stress": "glass scans images astra",
+        "gap": 0.035
+      }
+    },
+    {
+      "label": "count",
+      "beats": [
+        {
+          "id": "get",
+          "focus": "this",
+          "say": "And get this.",
+          "action": "The entire mixed pile appears.",
+          "hit": 2
+        },
+        {
+          "id": "tell",
+          "focus": "tell",
+          "say": "He doesn’t even tell it",
+          "action": "Show a blank count field.",
+          "hit": 3
+        },
+        {
+          "id": "howmany",
+          "focus": "how many",
+          "say": "how many documents",
+          "action": "A question mark takes the place of a number.",
+          "hit": 0
+        },
+        {
+          "id": "looking",
+          "focus": "looking",
+          "say": "it’s looking at.",
+          "action": "Focus on the real unsorted scraps.",
+          "hit": 1
+        }
+      ],
+      "performance": {
+        "emotion": "amazed",
+        "pause": "flow",
+        "shape": "reveal",
+        "stress": "get even how many",
+        "gap": 0.074,
+        "read": "And get this! He doesn't even tell it how many documents it's looking at!"
+      }
+    },
+    {
+      "label": "dog",
+      "beats": [
+        {
+          "id": "nowdog",
+          "focus": "dog",
+          "say": "Now, the dog?",
+          "action": "A nose starts to appear in the colored strips.",
+          "hit": 2
+        },
+        {
+          "id": "fair",
+          "focus": "fair",
+          "say": "Okay, fair enough.",
+          "action": "Bring the full dog photo back.",
+          "hit": 1
+        },
+        {
+          "id": "nose",
+          "focus": "nose",
+          "say": "I mean, look at that nose.",
+          "action": "Cut to the creator’s close-up of the snout.",
+          "hit": 5
+        }
+      ],
+      "performance": {
+        "emotion": "happy",
+        "pause": "hold",
+        "shape": "smile",
+        "stress": "dog fair look nose",
+        "gap": 0.071,
+        "read": "Now, the dog? Okay, fair enough. I mean, look at that nose!"
+      }
+    },
+    {
+      "label": "scrap",
+      "beats": [
+        {
+          "id": "piece",
+          "focus": "piece",
+          "say": "But take this little piece",
+          "action": "A scrap comes forward at full scale.",
+          "hit": 4
+        },
+        {
+          "id": "here",
+          "focus": "here",
+          "say": "right here.",
+          "action": "Lock onto the cut ink stroke.",
+          "hit": 1
+        },
+        {
+          "id": "half",
+          "focus": "half",
+          "say": "That’s half a letter.",
+          "action": "Trace the broken edge and magnify the ink.",
+          "hit": 1
+        }
+      ],
+      "performance": {
+        "emotion": "curious",
+        "pause": "flow",
+        "shape": "question",
+        "stress": "piece right half letter",
+        "gap": 0.035,
+        "read": "But take this little piece, right here. That's HALF a letter!"
+      }
+    },
+    {
+      "label": "pile",
+      "beats": [
+        {
+          "id": "somewhere",
+          "focus": "pile",
+          "say": "Somewhere in that pile",
+          "action": "Pull back to the entire set of shreds.",
+          "hit": 3
+        },
+        {
+          "id": "otherhalf",
+          "focus": "other half",
+          "say": "is the other half.",
+          "action": "Trace a matching gap on the isolated fragment.",
+          "hit": 2
+        }
+      ],
+      "performance": {
+        "emotion": "anticipation",
+        "pause": "flow",
+        "shape": "aside",
+        "stress": "somewhere pile other",
+        "gap": 0.028
+      }
+    },
+    {
+      "label": "question",
+      "beats": [
+        {
+          "id": "figure",
+          "focus": "figure",
+          "say": "How do you even figure out",
+          "action": "Two different sets of white scraps move.",
+          "hit": 4
+        },
+        {
+          "id": "which",
+          "focus": "which page",
+          "say": "which page it belongs to?",
+          "action": "Compare the form and the invoice.",
+          "hit": 0
+        }
+      ],
+      "performance": {
+        "emotion": "surprised",
+        "pause": "flow",
+        "shape": "question",
+        "stress": "how even which page",
+        "gap": 0.062,
+        "read": "How do you even figure out which page it belongs to?"
+      }
+    },
+    {
+      "label": "test",
+      "beats": [
+        {
+          "id": "test",
+          "focus": "test",
+          "say": "Well, the guy who ran the test",
+          "action": "The sample card assembles from its dark blue fragments.",
+          "hit": 6
+        },
+        {
+          "id": "says",
+          "focus": "Astra",
+          "say": "says Astra put all four",
+          "action": "Confirm four separate outputs.",
+          "hit": 1
+        },
+        {
+          "id": "back",
+          "focus": "back",
+          "say": "back together",
+          "action": "Reveal both white sheets and the finished dog and card.",
+          "hit": 0
+        },
+        {
+          "id": "minutes",
+          "focus": "20 minutes",
+          "say": "in about twenty minutes.",
+          "action": "Display the reported time with the creator credit.",
+          "hit": 2,
+          "cap": "in about 20 minutes."
+        }
+      ],
+      "performance": {
+        "emotion": "confident",
+        "pause": "flow",
+        "shape": "explain",
+        "stress": "astra four about twenty minutes",
+        "gap": 0.015,
+        "read": "Well, the guy who ran the test says Astra put all four back together... in about TWENTY minutes!"
+      }
+    },
+    {
+      "label": "callback",
+      "beats": [
+        {
+          "id": "callback",
+          "focus": "one line",
+          "say": "And that one line",
+          "action": "Return to the masked address on the tax form.",
+          "hit": 2
+        },
+        {
+          "id": "talk",
+          "focus": "talking",
+          "say": "I was talking about?",
+          "action": "Push in on the redaction.",
+          "hit": 2
+        }
+      ],
+      "performance": {
+        "emotion": "curious",
+        "pause": "flow",
+        "shape": "question",
+        "stress": "one line",
+        "gap": 0.098
+      }
+    },
+    {
+      "label": "pause",
+      "beats": [
+        {
+          "id": "pause",
+          "focus": "Pause",
+          "say": "Pause here.",
+          "action": "Stop the movement on the tax form.",
+          "hit": 0
+        }
+      ],
+      "performance": {
+        "emotion": "determined",
+        "pause": "flow",
+        "shape": "read",
+        "stress": "pause",
+        "gap": 0.106
+      }
+    },
+    {
+      "label": "writing",
+      "beats": [
+        {
+          "id": "can",
+          "focus": "handwriting",
+          "say": "Can you read the handwriting",
+          "action": "Remove the cover and focus on handwriting.",
+          "hit": 4
+        },
+        {
+          "id": "tax",
+          "focus": "tax form",
+          "say": "on the tax form?",
+          "action": "Hold the original crop above the seam.",
+          "hit": 2
+        }
+      ],
+      "performance": {
+        "emotion": "curious",
+        "pause": "flow",
+        "shape": "question",
+        "stress": "read handwriting",
+        "gap": 0.079
+      }
+    },
+    {
+      "label": "address",
+      "beats": [
+        {
+          "id": "first",
+          "focus": "747",
+          "say": "Seven four seven,",
+          "action": "Mark the handwritten house number.",
+          "hit": 0,
+          "cap": "747,",
+          "capWords": [
+            0
+          ]
+        },
+        {
+          "id": "street",
+          "focus": "Howard",
+          "say": "Howard Street.",
+          "action": "Follow the handwritten street name.",
+          "hit": 0
+        }
+      ],
+      "performance": {
+        "emotion": "confident",
+        "pause": "hold",
+        "shape": "read",
+        "stress": "seven howard",
+        "gap": 0.105,
+        "read": "Seven four seven... Howard Street."
+      }
+    },
+    {
+      "label": "invoice",
+      "beats": [
+        {
+          "id": "invoice",
+          "focus": "invoice",
+          "say": "Now look at the invoice.",
+          "action": "Move the form up to make room for the invoice.",
+          "hit": 4
+        },
+        {
+          "id": "under",
+          "focus": "Ship to",
+          "say": "Right under “Ship to.”",
+          "action": "Find the shipping row and let the viewer read it.",
+          "hit": 2
+        }
+      ],
+      "performance": {
+        "emotion": "anticipation",
+        "pause": "flow",
+        "shape": "question",
+        "stress": "look invoice ship",
+        "gap": 0.135,
+        "read": "Now look at the invoice. Right under... ship to."
+      }
+    },
+    {
+      "label": "again",
+      "beats": [
+        {
+          "id": "second",
+          "focus": "747",
+          "say": "Seven four seven,",
+          "action": "Highlight the number on the second page.",
+          "hit": 0,
+          "cap": "747,",
+          "capWords": [
+            0
+          ]
+        },
+        {
+          "id": "street2",
+          "focus": "Howard",
+          "say": "Howard Street.",
+          "action": "Trace the matching printed street.",
+          "hit": 0
+        }
+      ],
+      "performance": {
+        "emotion": "surprised",
+        "pause": "hold",
+        "shape": "reveal",
+        "stress": "seven howard",
+        "gap": 0.118,
+        "read": "Seven four seven... Howard Street!"
+      }
+    },
+    {
+      "label": "zip",
+      "beats": [
+        {
+          "id": "zip",
+          "focus": "ZIP code",
+          "say": "Same ZIP code, too.",
+          "action": "Underline both codes together.",
+          "hit": 1
+        }
+      ],
+      "performance": {
+        "emotion": "amazed",
+        "pause": "flow",
+        "shape": "reveal",
+        "stress": "same zip too",
+        "gap": 0.124,
+        "read": "Same zip code, too!"
+      }
+    },
+    {
+      "label": "after",
+      "beats": [
+        {
+          "id": "put",
+          "focus": "address",
+          "say": "He put that address",
+          "action": "Recall the two source pages.",
+          "hit": 3
+        },
+        {
+          "id": "through",
+          "focus": "shredder",
+          "say": "through a shredder.",
+          "action": "Replay the paper entering the shredder.",
+          "hit": 2
+        }
+      ],
+      "performance": {
+        "emotion": "determined",
+        "pause": "flow",
+        "shape": "explain",
+        "stress": "address shredder",
+        "gap": 0.073
+      }
+    },
+    {
+      "label": "end",
+      "beats": [
+        {
+          "id": "you",
+          "focus": "you and I",
+          "say": "And you and I",
+          "action": "Align both lines again and show the creator follow interaction.",
+          "hit": 1
+        },
+        {
+          "id": "just",
+          "focus": "read",
+          "say": "just read it.",
+          "action": "Let both addresses sit in view.",
+          "hit": 1
+        }
+      ],
+      "performance": {
+        "emotion": "anticipation",
+        "pause": "hold",
+        "shape": "aside",
+        "stress": "you i read",
+        "gap": 0.243,
+        "read": "And you and I... just read it."
+      }
+    },
+    {
+      "label": "last",
+      "beats": [
+        {
+          "id": "twice",
+          "focus": "Twice",
+          "say": "Twice.",
+          "action": "Two underlines become the two eyes for the replay.",
+          "hit": 0,
+          "hero": true
+        }
+      ],
+      "performance": {
+        "emotion": "confident",
+        "pause": "flow",
+        "shape": "quiet",
+        "stress": "twice",
+        "gap": 0.045
+      }
+    }
+  ],
+  "tail": 0.62
+}

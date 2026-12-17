@@ -1,0 +1,15 @@
+{
+  "topic": "One extra retry, one extra ticket",
+  "pillar": "systems",
+  "rehearsal": true,
+  "sources": "Local teaching fixture. The checkout, hardware, API responses and terminal are illustrations. The sample uses one order ID twice and a single dictionary entry. Verify with tests/test_skill.py. Do not present it as a production incident.",
+  "shots": [
+    {"line":"I paid once. Why did I get two tickets?", "mode":"key", "label":"PAY", "cue":"paid", "state":"fail"},
+    {"line":"My app sent the same order twice.", "mode":"request", "cue":"twice", "count":2, "from":"APP","to":"API"},
+    {"line":"The first version created a ticket every time.", "mode":"terminal", "rows":["issue(42)","issue(42)","2 tickets"],"cue":"every", "state":"fail"},
+    {"line":"For more fixes, follow along.", "mode":"key","label":"RETRY","cue":"follow"},
+    {"line":"I kept the order ID in memory for this demo.", "mode":"chip", "cue":"memory","label":"RAM"},
+    {"line":"Now the retry returns the original ticket.", "mode":"reply", "cue":"original","from":"APP","to":"API","state":"ok"},
+    {"line":"One order, one ticket. In production, enforce uniqueness in the database.", "mode":"terminal","cue":"ticket","before":["order: 42"],"rows":["order: 42","1 ticket"],"state":"ok"}
+  ]
+}

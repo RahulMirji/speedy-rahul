@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<title>Speedy Rahul • Episode</title>
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jakarta;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Jakarta;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Jakarta;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#191a1c;font:600 36px Jakarta,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#canvas{position:relative;width:1080px;height:1920px;overflow:hidden;isolation:isolate;background-color:var(--bg);color:var(--fg);--bg:#f7f4ed;--fg:#171922;--muted:#717278;--line:#cccfc9;--card:#fff;--accent:#307343;--wash:#dcece0;--blue:#3550d4;--blueBg:#dee4ff}
+#canvas.ink{--bg:#101316;--fg:#f3f5f8;--muted:#a1a7b1;--line:#353d47;--card:#1a2025;--accent:#6ee6a1;--wash:#193f32;--blue:#b1c1ff;--blueBg:#27325e}
+#canvas:before{content:"";position:absolute;inset:0;opacity:.047;background-image:linear-gradient(var(--fg) 1px,transparent 1px),linear-gradient(90deg,var(--fg) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(transparent 10%,black 43%,black 70%,transparent)}
+#canvas *{animation:none!important;transition:none!important}
+.brand{position:absolute;z-index:200;top:58px;right:79px;font-size:35px;font-weight:800;text-align:right;letter-spacing:-.033em;color:#f7f9ff}
+.reel-vignette{position:absolute;inset:0;pointer-events:none;z-index:198}
+/* Jakarta maps to the bundled Plus Jakarta Sans faces, including Medium and ExtraBold. */
+/* Leave room for the 24 px handles and the word entrance around two 82 px lines. */
+.caption{z-index:201;width:924px;height:254px;position:absolute;left:78px;top:142px;display:grid;place-content:center;text-align:center;color:#a7a9b2;font-family:Jakarta,Arial,sans-serif;font-size:72px;line-height:1.33;letter-spacing:-.032em;font-weight:500;text-wrap:balance;text-decoration:none;font-synthesis:none}
+.caption>div{width:886px;isolation:isolate}
+.caption.hero{font-size:82px}
+.caption.balance>div{width:690px}
+.caption.balance>div:has(.selection:only-child){width:886px}
+.caption .spoken{display:inline-block;position:relative;line-height:1;vertical-align:baseline}
+.caption .selection{display:inline-block;position:relative;color:white;font-weight:800;white-space:nowrap;margin-inline:.17em;line-height:1}
+.caption .selection i{position:absolute;left:-.16em;top:calc(50% + .105em);transform:translateY(-50%);height:calc(1.1em + 3px);width:calc(100% + .32em);background:#348bff2b;border:3px solid #308aff;pointer-events:none}
+.caption .selection i:before,.caption .selection i:after{position:absolute;content:"";width:18px;height:18px;background:#318bff;border-radius:50%;border:3px solid white}
+.caption .selection i:before{left:-13.5px;top:-13.5px}
+.caption .selection i:after{right:-13.5px;bottom:-13.5px}
+.mono{font-family:Plex,monospace;font-weight:400;letter-spacing:-1px}
+.surface{background:var(--card);border:2px solid var(--line);border-radius:26px;box-shadow:0 26px 42px -24px #14192538,0 4px 7px #181c2411}
+.shell{position:absolute;padding:12px;background:linear-gradient(115deg,#626870,#090909 13%,#25252a 43%,#080809 80%,#777);border-radius:67px;box-shadow:inset 0 0 0 3px #656970,inset 0 0 0 7px #101114,0 23px 55px -22px #16171977,0 7px 12px #2223}
+.glass{position:relative;isolation:isolate;height:100%;overflow:hidden;clip-path:inset(0 round 55px);border-radius:55px;contain:paint;background:white;color:#191b21}
+.inside{position:absolute;inset:0;transform-origin:0 0}.glass:after{content:'';position:absolute;left:36%;width:28%;height:7px;bottom:13px;background:#151519;border-radius:12px}
+</style></head>
+<body><div id="canvas"></div><script src="score.js"></script><script src="vignette.js"></script><script src="draw.js"></script><script src="core.js"></script></body></html>

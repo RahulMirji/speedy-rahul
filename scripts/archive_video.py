@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Save a completed Speedy Rahul film without replacing earlier cuts."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import tempfile
+import sys
+
+from series import PROJECT, register, read, TARGET
+
+LIBRARY = PROJECT / "speedy rahul"
+SECTIONS = {"master": "", "mobile": "Mobile", "sfx": "Sound edits"}
+
+
+def digest(path):
+    checksum = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            checksum.update(chunk)
+    return checksum.digest()
+
+
+def title(source):
+    if source.stem.casefold() != "final":
+        return source.stem
+    try:
+        parts = source.parent.relative_to(PROJECT / "videos").parts
+    except ValueError:
+        parts = ()
+    return " - ".join(parts) or source.parent.name
+
+
+def archive(source, section="master", library=LIBRARY, *, pillar=None, episode=None, title_override=None):
+    dest = copy_verified(source, section, library)
+    if section == "master":
+        result = register(source, dest, digest(dest), pillar=pillar, episode=episode, title=title_override)
+        upcoming = read()['next']
+        print(f"Series: {result}. Next #{upcoming['episode']} ({upcoming['pillar']}) {upcoming['idea'] or upcoming['status']}", file=sys.stderr)
+    return dest
+
+
+def copy_verified(source, section="master", library=LIBRARY):
+    source = Path(source).resolve(strict=True)
+    if not source.is_file() or not source.stat().st_size or source.suffix.lower() not in {".mp4", ".mov", ".m4v"}:
+        raise ValueError(f"Expected a nonempty finished video at {source}")
+    folder = library / SECTIONS[section]
+    folder.mkdir(parents=True, exist_ok=True)
+    checksum = digest(source)
+    stem = title(source)
+    suffix = source.suffix.lower()
+    version = 1
+    temp = None
+    try:
+        while True:
+            label = stem if version == 1 else f"{stem} - v{version}"
+            dest = folder / (label + suffix)
+            if dest.is_symlink() or dest.exists():
+                if (not dest.is_symlink() and dest.is_file()
+                        and dest.stat().st_size == source.stat().st_size and digest(dest) == checksum):
+                    return dest
+                version += 1
+                continue
+            # Publish a separate, verified copy atomically. A concurrent render
+            # cannot replace an earlier version or expose a partial video.
+            if temp is None:
+                with tempfile.NamedTemporaryFile(dir=folder, prefix=".copy-", delete=False) as output:
+                    temp = Path(output.name)
+                    with source.open("rb") as original:
+                        shutil.copyfileobj(original, output, 1024 * 1024)
+                if digest(temp) != checksum:
+                    raise OSError(f"Copy verification failed for {source}")
+            try:
+                os.link(temp, dest)
+            except FileExistsError:
+                continue
+            return dest
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("video", type=Path, nargs="+", help="Verified full-length release files")
+    parser.add_argument("--section", choices=SECTIONS, default="master")
+    parser.add_argument("--pillar", choices=[*TARGET,"extra"])
+    parser.add_argument("--episode-id", help="Stable ID shared by all versions of one film")
+    parser.add_argument("--title")
+    args = parser.parse_args()
+    if len(args.video)>1 and (args.episode_id or args.title):
+        parser.error("Use an episode override with a single file")
+    for video in args.video:
+        print(archive(video, args.section, pillar=args.pillar, episode=args.episode_id, title_override=args.title))

@@ -1,0 +1,99 @@
+# Authoring this Speedy Rahul episode
+
+Read Speedy Rahul’s SKILL.md and its linked story, voice, direction, portrait, research and production guides before building. Review the applicable episode study. Respect any approved interval, copy or request for a narrower edit. Work here, leaving the starter and old releases intact. Preserve the original media. Use media/ for local assets and check that profile.png belongs to the creator before using it in the CTA.
+
+## Keep the series in sequence
+
+Use the installed skill’s references/series.md and references/studio.md. Run scripts/series.py status before selecting a topic. Keep the generated series.id and confirm series.pillar in plan.json. Use the same ID for a revision. Preserve the visual object and its cue ID when editing 3D chapters. Change content in plan.json and keep native word anchors. Never paste private goals, voice settings or series history into an episode.
+
+## Save every completed render
+
+Every agent must save a verified copy of the finished master and each completed revision in the project's `speedy rahul/` folder. Keep the episode and exports. The installed Speedy Rahul render command handles this automatically. For custom renders and local episode scripts, run the following after final checks with the path to the finished movie.
+
+```sh
+python3 "$HOME/.codex/skills/speedy-rahul/scripts/archive_video.py" "$E/final.mp4"
+```
+
+If a custom master lacks plan metadata, add --episode-id and --pillar to the archive command. Confirm the last and next entries with scripts/series.py status. Set `E` to this episode's absolute path. Verify and link the printed library file. See the skill’s production guide for additional mobile or sound versions. Skip previews, proof clips, rehearsals and unfinished renders.
+
+## Every screen, every build and edit
+
+**What can I make better on this screen to give this video a shot at tens of millions of views? What’s the X factor I’m adding?**
+
+Ask this privately about each shot, insert, transition, hold, caption change, sound cue and loop join at planning and again in the finished cut. Give each one a specific reason to watch, replay or share. Record the concrete direction in the shot notes. Check at phone size muted and with sound. Improve weak moments and recheck within the requested edit scope. Protect the evidence, approved intervals and intentional quiet. Never promise reach.
+
+## Use unboxed typography for all editorial text
+
+**Never put data, counters, labels, results, legends, credits or the follow prompt in a pill, box, card, chip, badge or floating bar.** This applies to every new shot and edit in every renderer. Remove decorative backgrounds, outlines, dividers and status icons. Keep the useful information. Set it directly in clear space with deliberate alignment, type weight and spacing. Reframe the action or adjust the continuous edge shading if contrast is poor. Check each text entrance, hold and exit on the encoded video at phone size.
+
+Preserve the approved blue focus outline and handles on the spoken word at the top. Keep genuine controls inside the product or device being demonstrated. Never borrow that UI style for added explanations.
+
+## Story and performance
+
+Choose the checkable payoff first. Plan the first visible action, first spoken claim, timed text and first sound as one event. Write a connected English story with contractions. Keep the typical full Reel under 120 seconds. Do not add ambient sound or music by default.
+
+- For system design, follow a request through the actual backend participants, the authoritative decision and the replies back to the device. Show one concrete failure or race and the mechanism that handles it. Mark proposed implementations clearly.
+- Give one spoken invitation to follow near the middle after a useful reveal. Keep the story moving underneath it. Leave the closing moments for the answer and loop.
+- Write the final phrase into the opening line and split one continuous shot across the cut. Match movement, camera, sound, captions and voice. Check the encoded last seconds directly into frame zero twice, both with sound and muted.
+
+- Direct a chapter with performance fields emotion, read, gap, pause, shape and stress. See assets/example/astra-performance.json for a worked script and references/voice.md for actual settings. Use the installed Cartesia speaker at 1.2×. Preserve the original text in say. Read allows case and punctuation changes. Typical joins add 0.02–0.06 seconds. Use pause hold around reveals and keep for a fragile phrase. Listen to edited joins and verify every cue against the updated word times.
+- Every shot uses the full 1080 × 1920 canvas. Track the subject of a landscape source or stack crops. Use portrait(src,{iw,ih,cx,cy,sw,x,y,w,h}) for a clamped crop. Use its html and its point(px,py) projection for callouts. Supply the actual source dimensions. Never center wide B-roll between blank bands. Review the final portrait.json report in addition to inspecting the pictures.
+
+## Episode plan
+
+Use plan.json with a topic name, a tail in seconds and chronological chapters. Start with zero tail and zero final performance gap for the loop. This short fragment illustrates the schema. Write a complete story before synthesizing.
+
+```json
+{
+  "app": "Example tickets",
+  "tail": 0,
+  "chapters": [{
+    "label": "Hold",
+    "performance": {"emotion":"curious","gap":0.045,"pause":"hold","shape":"question","stress":"seat held"},
+    "ink": false,
+    "beats": [
+      {"id":"seat","say":"One seat left.","focus":"seat","hit":1,"action":"Keep B12 visible in both maps. One seat glows."},
+      {"id":"press","say":"You tap it.","focus":"tap","hit":1,"action":"Touch B12. Launch the request at contact.","fx":[["tap",0,-18]]},
+      {"id":"held","say":"Now it’s held.","focus":"held","hit":2,"action":"The one row changes from free to held. The other map dims.","fx":[["match",0,-22]]}
+    ]
+  }]
+}
+```
+
+- A chapter is a natural narration paragraph. Each beat has a unique id, say and action. Join the say fields with single spaces to read the script. Use punctuation for cadence. cap can show a short equivalent (e.g. “₹84” for spoken words). focus must occur literally in the visible caption. Keep the entire phrase within two lines. hit is the zero-based native word within the beat at which the highlight and action land. Check the actual words. Default is 0. Only use native to match an equivalent tokenization when provider spelling differs. Never use it to hide a rewritten line.
+- fx is a list of [sound, offset in seconds relative to hit, peak dBFS before mix]. Use tap, key, fail, air, slide, match, ok, pop, paper or a short cleared local sound like media/train.wav. Avoid a sound per word. Allowed gain range is −50 to 0. Keep sounds under the voice. Keep effects inside the timeline with sufficient tail.
+- The tool creates script.md, script.json, score.js, score.json and captions.srt. Change plan.json or the take, then regenerate. Preserve unedited provider marks in the raw take cache. Use the remapped native starts and ends for final cues.
+
+- Match the Queen of Clubs reel. Center one or two short lines near y=269 in Plus Jakarta Sans (local alias Jakarta), 72 px or 82 px for hero beats, with 1.33 line spacing. Use muted gray Medium 500 for context and white ExtraBold 800 for focus. Include punctuation in one square-corner blue outline with a faint blue fill. Add white-rimmed blue handles only at top left and bottom right. Never underline. Reserve word positions and reveal them on speech.
+- Captions follow native word times. For condensed display tokens, capWords lists the zero-based native word index for each displayed word. Example — “GPT six point three is a” becomes “GPT-6.3 is a” using [0,4,5]. Set hero true for a short emphasis. Use reveal false for an intentional whole phrase. Never give away a later reveal.
+
+## Scene code
+
+The starter automatically adds the soft navy top and bottom vignette and caption gradient from episode 52. Keep the center clear and text sharp. The default is `footage`. Use `vignette: 'stage'` for cinematic 3D, `'table'` for object demonstrations or `'ui'` for screens. See vignette.js for all presets. Use `vignette: false` for an already shaded shot. For a custom 2D canvas compositor call `rahulVignette.paint(ctx, 'stage')` after the scene and before the captions, handle and Follow interaction. Apply the gradients once. Avoid full-frame blur.
+
+Define `function shot(s)` in draw.js. Return an object with html (the full visible mechanism), and optional ink for charcoal. The template places brand and caption above footage. Return hideBrand true when a CTA already carries the handle. A custom caption HTML string replaces the default for bespoke titles. Do not add a progress bar, timeline, or chapter strip. Place any relevant counters directly in the demonstration. All script tags are classic scripts loaded in order. Call the reusable helpers from within shot or functions invoked by it, after core.js has loaded.
+
+```js
+function shot(s) {
+  const held = s.t >= cue('held');
+  const pulse = s.p(cue('press'), .22);
+  const seats = ['B10','B11','B12','B13','B14'];
+  const map = seats.map((id,i) => {
+    const chosen = id === 'B12';
+    const bg = chosen ? (held ? 'var(--wash)' : 'var(--blueBg)') : 'var(--line)';
+    const label = chosen ? (held ? 'Held' : 'Free') : 'Sold';
+    const y = 740 + (chosen ? 12*Math.sin(Math.PI*pulse) : 0);
+    return box(92+182*i,y,168,'<b>'+id+'</b><br>'+label,
+      'font-size:39px;text-align:center;padding:40px 0;border-radius:32px 32px 12px 12px;background:'+bg,'',true);
+  }).join('');
+  return {html:map + receipt('B12',held?'Held':'Free'),value:held?0:1,unit:'available'};
+}
+```
+
+This tiny state example demonstrates the API only. Draw the tap, second shopper, request path, actual row and response in an episode. Never deliver unchanged example scenes.
+
+- `s.t` is absolute time in seconds, `s.f` the frame, `s.b` the current beat with id, words, start, at, end, chapter and frame. `cue(id)` returns absolute action time. `cue(id,wordIndex)` returns a particular native word start. `s.p(seconds,duration)` and `s.move(id,duration,offset)` give smooth 0…1 progress. `ease`, `out`, `clamp`, `lerp`, `esc` are global. Calculate every state from time. Use a stable seed for any generated positions. Avoid CSS animation, setTimeout, live network, autoplay video and order-dependent side effects. Predecode time-based media into deterministic local frames.
+- `box(x,y,w,html,style,cssClass,guard)` and `htmlImg(src,size,style)` return strings. Use `surface` and `mono` where appropriate. Mark key objects with guard=true to catch canvas escape or overflowing text. Keep essential values within approximately x=76…1004, y=510…1670. `route([x1,y1],[x2,y2],progress,color,arcHeight,tokenHtml)` draws an independent backend journey. `receipt(title,value,progress)` sets a short result as plain text in clear space below the subject. Omit redundant readouts. Keep `surface` for actual surfaces in the scene.
+- `phone(x,y,width,height,content,{zoom,fx,fy})` creates a fixed shell with a 12px rim on all sides. Use constant width and height. Normalized fx and fy anchor the inner zoom. For real chrome leave phone zoom=1. Wrap just the active app component in `detail(x,y,w,h,content,{zoom,fx,fy})` inside the screen. Keep status and navigation bars in fixed sibling layers above it. Never place app UI in a sibling, use fixed positioning or transform the shell or a parent to enlarge it. Verify all four corners at peak motion. A backend counterpart is a separate data object.
+- Mark the spoken invitation beat with `"follow":true` and set `hit` to the native index for “follow”. For example, `{"id":"invite","say":"Enjoying this? Follow for more.","focus":"Follow","hit":2,"follow":true,"action":"Keep the two requests visible.","fx":[["tap",0,-24]]}`. The HTML starter overlays Rahul’s photo, handle and unboxed Follow text, changes it to Following at the cue and restores the corner brand afterward. Set `followY` on that beat to clear the evidence. For a custom interaction omit the flag and call `follow(progress,'Follow')` directly or build the same behavior in the scene renderer. Keep the photo confined to this interaction.
+- `window.seekFrame(frameNumber)` draws one frame. Open index.html?frame=90 after compilation to inspect. The renderer seeks every frame independently. For nontrivial data state, write small explicit tests for the conserved count, the denied operation and recovery in the episode. Code checks cannot verify that an animation matches its narration.

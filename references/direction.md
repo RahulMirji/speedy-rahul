@@ -1,0 +1,87 @@
+# Director’s notes for the presenter-free series
+
+## Review every screen
+
+Use this check for new productions, revisions, trims, sound edits and caption passes. Apply it to every screen, including the opening image, inserts, holds, transitions, follow cue and loop. Check adjoining moments for continuity on a partial edit.
+
+> **What can I make better on this screen to give this video a shot at tens of millions of views? What’s the X factor I’m adding?**
+
+1. Identify the single thing the viewer should see, feel or try. View the picture at phone size without sound. Remove competition for that point of attention.
+2. Choose one concrete improvement. For an illusion, track one real piece, reveal a shape measured from the footage, then repeat the original freeze so the viewer can try again. For a backend story, let a viewer predict which debit wins and show the exact instant the other fails. Invent a choice specific to the material.
+3. Play with sound. Match the word, contact and reaction. Preserve silence during a test if a hit would give the answer away. A clear hold earns its time when the audience is doing something.
+4. Put the choice and the viewer-visible result in the existing shot notes. Inspect the encoded cut. Fix and recheck any screen that loses its purpose or merely repeats the last one. Respect locks and narrow edits. Never manufacture proof or promise a view count.
+
+## Reference studies
+
+These are studies of the supplied films' staging. Their product claims need independent verification for any new episode. Their pacing informs decisions. The timings below describe the originals.
+
+When the original files are available on Rahul’s machine, inspect the actual frame samples closest to the current problem. Run the following from the production guide's environment. Use temporary study folders outside the delivered project. The optional helper requires Pillow and FFmpeg. It leaves reference footage out of the skill and the episode. When the originals are unavailable use the studies below and the target app’s own sources.
+
+```sh
+python3 "$S/scripts/study.py" supabase "$TMPDIR/rahul-supabase"
+python3 "$S/scripts/study.py" stripe "$TMPDIR/rahul-stripe"
+```
+
+Inspect the sheet and the relevant full-resolution PNGs. For an action, sample neighboring frames around the point of contact. The two studies use 30 fps. A custom clip can be sampled with `python3 "$S/scripts/study.py" "$E/final.mp4" "$E/review" --times 0.5 2 4.25`. Frame numbers assume a constant frame rate. Use presentation timestamps for variable-rate sources.
+
+## What to borrow
+
+| Supabase reference | How the picture explains the voice | Reusable decision |
+|---|---|---|
+| 0:00–0:10 | A field of machines resolves into one layered assembly. A login form, table and editor make the product promise tangible. One chat app gives us a reason to explore. | Start with a product-specific visual hook. Show what it does before naming the internals. |
+| 0:10–0:22 | Project dashboard, typed values, create press, provisioned machine, uncovered internals and adjoining services. | Let one real control cause the backend to appear. Open a physical object in layers, with ports, labels, scale and contact shadows. |
+| 0:22–0:35 | A messages table becomes a route. The code selection disappears. Matching terms travel from URL through a service to a query. Rows return as chat bubbles. | Preserve matching tokens and color through transformations. Show the input, the operation and the returned UI state together long enough to compare. |
+| 0:35–1:04 | A user identity is compared against rows. A photo and its metadata separate. A shared link gains an expiry and the image disappears. | Show filters working on real rows, two viewpoints, and the exact consequence of time passing. |
+| 1:04–1:28 | Operations append in order. The same journal powers recovery, permitted fan-out and a rewind. | Reuse an established artifact as the input to the next lesson. Keep sequence numbers and sequence order consistent. |
+| 1:28–1:39 | A globe, route, waiting phone and measured round trip become a shorter path with a nearby copy. | Show the long path first. Preserve endpoint, request and unit as the route changes. Label illustrative timings. |
+| 1:39–1:53 | Notifications, payment and summary appear as distinct outputs before the runtime compartments form around them. | Use the visible result to motivate a technical abstraction. |
+| 1:53–2:15 | Connections fill a capacity grid until it fails. A pool lends one highlighted numbered slot and takes that very slot back. The view widens to many clients. | Start with a limit the viewer can count. Show exhaustion. Follow one request through allocation, work and release before multiplying it. |
+| 2:15–2:34 | Previously introduced layers assemble again. Follow and share have real button, selection and sent states. | Use the same timing for the unboxed Follow text changing to Following. Return to the opening action after the answer. |
+
+| Stripe reference | Direction to reuse |
+|---|---|
+| 0:00–0:14 | Show observable risks rapidly, then commit to a single transaction. |
+| 0:15–0:32 | Hand focus from checkout to card field to request and vault. Keep the last digits recognizable as the representation changes. |
+| 0:33–0:45 | Keep two attempts visible. Strip unrelated fields, vertically align identical keys, find one stored result and show the same ID twice. A counter proves one charge. |
+| 0:59–1:10 | Move one amount between accounts. Leave a debit and a credit in view. Let the equation balance before moving on. |
+| 1:12–1:31 | Show the mismatch between two systems. Keep failed delivery marks on the timeline when the successful acknowledgement appears. |
+| 1:45–1:49 | Move numbered ranges between visibly loaded and empty racks. Show the split and remaining load. |
+| 1:59–2:08 | Replay distinctive evidence from earlier chapters to assemble the big picture. |
+
+## Compose for the missing presenter
+
+In representative Supabase frames, the short caption is near 19% of frame height, the chapter strip around 31%, and the mechanism occupies roughly the middle third. The presenter starts near 74%. Keep the caption higher and omit the strip. **Give the former presenter space to the demonstration.**
+
+- Use the supplied 1080 × 1920 canvas. The template places the upper-right handle near y=80, a one- or two-line caption around y=269 and the main action around y=410–1670. Keep key text clear of the bottom fade and publishing controls.
+- Match the [Queen of Clubs captions and vignette](portrait.md#captions-and-vignette). Use Plus Jakarta Sans at 72 px or 82 px, gray Medium 500 and white ExtraBold 800. Keep the two-handle blue selection and no underline. Fade the top and bottom behind the sharp overlay. Reserve product colors for the scene itself. Use cream for the main stage. Enter charcoal at meaningful boundaries such as a backend close-up, failure or new chapter. Avoid flashing themes.
+- Show scene changes through the action. Keep the timeline and chapter names off screen. Show counts within an object only when they explain the result.
+- Compose to one dominant action. Use a split view only for a consequential comparison. Remove the phone during a full-frame backend operation when it has stopped contributing. In a device shot, translate the upright device smoothly to free space. Its scale is constant. Keep browser chrome, system bars and bezel stable. Enlarge only the active subtree inside the clip and restore it before the next interaction.
+- Keep the most consequential symbols around 42–70 design pixels as a starting point. Let a technical record occupy the width. Trim fields before shrinking type. Use tabular digits and a mono face for data. Align units and decimal positions. Preserve context with labels at the edges. Use real, permitted logos for named products and distinctive working parts for generic jobs, such as queue slots, LEDs, a lock state, a file preview or an index leaf. Avoid blank generic tiles.
+- When a voice says an AI reads news, show an actual newspaper layout. Use the named outlet’s verified masthead, serif headline, dated edition, article text and a relevant editorial image. Let the model's logo guide a scanning light over the headline and article. Stop on the important phrase or date, highlight it and reveal the consequence. Give a fictional story a visible simulation label. Do not pass a reconstructed front page off as real reporting.
+- Favor convincing surfaces. A phone needs status indicators, touch affordance, real product images, response latency and a return state. A console needs accurate chrome, alignment and a focused selection. A machine needs material, vents, labels, occlusion, edge detail and one purposeful active light. Never expose real credentials. Use purely illustrative records.
+
+## Choreograph the cause
+
+For each phrase, sketch before, contact, consequence and settled result. Reuse the exact record, image, amount or color across the cut. A trigger starts at the visible button, row or port. A path ends at the accepting slot. A response changes its recipient. Failure leaves evidence. A reversal returns the same resource. Reconcile all visible counters from the same underlying data.
+
+At 30 fps, try 2–4 frames for a press, 5–9 for local feedback, 10–18 for a transfer, and 14–22 for a layout change. Ease in and out for camera moves. Ease out for panels settling. Use constant travel speed for comparable network paths. Launch on contact. If the verb names arrival, back-time the journey so it lands on that word. Allow the comparison to settle before the next sentence. Animate the cursor, field or relevant portion during longer explanations. Avoid perpetual floating, springy counters and filler transitions.
+
+## Inside the backend
+
+Follow the operation from the button press. Keep one recognizable item, amount or request ID visible as the client contacts its service, the service calls a downstream system, and the reply returns. Reveal each actor only when it sends, changes or decides something. Put a small verb on the message and the relevant state beside its owner. Show the user-visible consequence of every important reply. Distinguish a network acknowledgement from business success.
+
+Make the key engineering decision legible. For two competing writes, keep the two IDs distinct, show the shared record before and after, which request waits, what the winner commits and why the loser fails or retries. If a rule fits in one readable condition, show it at the moment it matters. If the outcome changes when the order reverses, let viewers see that once. Use accurate traces and a short spoken explanation. A moving line between server logos alone leaves the decision invisible.
+
+Separate verified public interfaces from a proposed database, queue or locking scheme. Use only relevant components for that system. For example, two payment routes may share an account while going through different switches. Keep the actions visible during the brief mid-story follow invitation.
+
+### Pick the visual for the job
+
+- **Playback:** Follow one timestamp from a play press to a segment, buffer fill and actual playback. Introduce a bandwidth dip. Change segment quality while the playhead keeps moving.
+- **Dispatch:** Show pickup point, several candidates, changing travel times, a single assignment and losing candidates becoming free. Preserve identities across the map and app.
+- **Search:** Track one query into highlighted terms, a small posting list, intersection and ranked results. Show a rejected candidate and the surviving match.
+- **Feed or recommendation:** Preserve a few recognizable thumbnails through selection, filtering, scoring, reranking and the returned feed. Give one item a visible reason to move.
+- **Offline edits:** Show two versions of one field, pending state, exchange, the actual merge rule and final equal screens. Avoid implying all conflicts resolve automatically.
+- **Rate limiting or locks:** Show initial capacity, consume one visible unit per accepted operation, retain a denied request and make the refill or release observable.
+- **Routing or load balancing:** Show a queue growing, the actual selection rule, changing per-worker work and the returned result. Illustrate a worker leaving only if it advances the question.
+
+These are design options, never evidence about an app. For unfamiliar topics identify the smallest thing that changes, what can go wrong, and what the viewer could check. Design that visual from scratch.

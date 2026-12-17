@@ -1,0 +1,27 @@
+{
+  "app":"Blinkit · retry excerpt",
+  "tail":0.65,
+  "chapters":[
+    {"label":"Payment","beats":[
+      {"id":"setup","say":"Now imagine","focus":"imagine","hit":1,"action":"Establish the milk, total and awaiting payment."},
+      {"id":"lost","say":"your connection drops","focus":"drops","hit":2,"action":"The network indicator loses bars. Hold the cart intact.","fx":[["fail",0,-25]]},
+      {"id":"pay","say":"after you tap Pay.","hit":3,"focus":"Pay","action":"Touch Pay, log the first request and lose the reply.","fx":[["tap",0,-18],["slide",0.08,-28]]}
+    ]},
+    {"label":"Retry","beats":[
+      {"id":"again","say":"You tap again.","hit":1,"focus":"tap","action":"Press Retry and launch the second copy immediately.","fx":[["tap",0,-18],["air",0.42,-25]]},
+      {"id":"each","say":"We give each checkout","hit":2,"focus":"checkout","action":"Stack the two requests and compare their fields."},
+      {"id":"id","say":"a unique ID.","hit":1,"focus":"unique ID","action":"Remove the payload and align both copies of the same checkout key.","fx":[["match",0.12,-24]]}
+    ]},
+    {"label":"Lookup","ink":true,"beats":[
+      {"id":"retry","say":"A retry","hit":1,"focus":"retry","action":"Look up the retry in the saved checkout record.","fx":[["key",0,-19]]},
+      {"id":"result","say":"returns the same order","hit":2,"focus":"same order","action":"The highlighted row reveals the original order ID.","fx":[["match",0.05,-22]]},
+      {"id":"avoid","say":"instead of creating","hit":2,"focus":"creating","action":"Extend the same ID to both response receipts."},
+      {"id":"once","say":"another one.","focus":"one","hit":1,"action":"Keep both responses and count the one stored order.","fx":[["pop",0,-23]]}
+    ]},
+    {"label":"Store","beats":[
+      {"id":"confirmed","say":"Once payment is confirmed,","focus":"confirmed","hit":3,"action":"Show a successful in-app receipt with the saved ID.","fx":[["ok",0,-23]]},
+      {"id":"dispatch","say":"the order reaches","focus":"order","hit":1,"action":"Pass the confirmed order ID to a store printer.","fx":[["air",0,-27]]},
+      {"id":"ticket","say":"the store’s picking queue.","focus":"picking queue","hit":2,"action":"The ticket feeds out. Match the milk photo, amount and order ID.","fx":[["paper",-0.25,-21],["key",0.33,-23]]}
+    ]}
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Speedy Rahul"
+  short_description: "Plan and build 3D AI and coding Reels for developers"
+  default_prompt: "Use $speedy-rahul to check the current series rotation, research the next developer topic, and create a vertical Reel with real proof, 3D action and timed narration."

@@ -1,0 +1,33 @@
+{
+  "order": ["dev", "vibe", "ai", "dev", "vibe", "dev", "systems", "ai", "dev", "vibe"],
+  "ideas": {
+    "dev": [
+      "Record a checkout in Playwright codegen, then replay it against a deliberately broken button",
+      "Use git bisect run and a failing test to find the commit that broke checkout",
+      "Reproduce a webhook twice on localhost with an open-source request inspector",
+      "Replace manual API checks with a versioned, runnable open-source collection",
+      "Track down the slow SQL query behind a two-second page load with a local profiler",
+      "Turn an OpenAPI file into a working mock API before the backend ships",
+      "Find which dependency inflated a real frontend bundle and measure the fix",
+      "Catch a broken migration in a disposable local database before merge"
+    ],
+    "vibe": [
+      "Have Codex reproduce a bug with a failing test before it edits the implementation",
+      "Give Claude Code a repo-specific skill and compare the same code review with and without it",
+      "Give Cursor one failing accessibility check and verify the keyboard fix in a browser",
+      "Turn a prototype into a reviewed pull request with a scoped coding agent",
+      "Watch an agent migrate one endpoint and test compatibility with the old client",
+      "Give two agents isolated worktrees and merge their changes through one test suite"
+    ],
+    "ai": [
+      "Try a small local coding model on a real failing test and measure time and memory",
+      "Compare code search with and without reranking on one unfamiliar repository",
+      "Test a new vision model on an actual layout bug and check the resulting diff",
+      "Try a quantized model on three known code tasks and show the accuracy tradeoff"
+    ],
+    "systems": [
+      "Replay a duplicate checkout callback and show the database constraint that prevents a second ticket",
+      "Send a burst of requests through a rate limiter and trace the first rejected request"
+    ]
+  }
+}
