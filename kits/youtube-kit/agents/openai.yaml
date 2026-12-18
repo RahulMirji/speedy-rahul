@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube-Kit"
+  short_description: "Find timely developer stories and show results before setup"
+  default_prompt: "Use $youtube-kit to check today's developer news and pitch the strongest YouTube tutorial with a simple opening and a working demo before setup."

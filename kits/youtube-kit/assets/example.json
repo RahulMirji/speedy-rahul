@@ -1,0 +1,18 @@
+{
+  "kit":"youtube-kit",
+  "topic":"Why a retry can create two tickets",
+  "pillar":"systems",
+  "rehearsal":true,
+  "sources":"Illustrative local example. The request, receipt, screen and store represent a teaching simulation. No payment occurs. The excerpt tests staging, so its timing does not represent a full lesson.",
+  "shots":[
+    {"section":"Two tickets, one tap","line":"I pressed Buy once. So why did the store send me two tickets?", "mode":"key","label":"BUY","state":"fail","cue":"Buy"},
+    {"line":"Watch order forty two. The store saves it, but the reply never reaches my phone.", "mode":"request","cue":"saves","from":"APP","to":"STORE","count":1},
+    {"line":"Now my phone has a choice. Do we try again?", "mode":"terminal","rows":["Order 42","No response","Retry?"],"illustration":true,"cue":"again"},
+    {"section":"The second request","line":"We did. And look, that second request created a second ticket.", "mode":"terminal","before":["Order 42","Ticket A"],"rows":["Order 42","Ticket A","Ticket B"],"illustration":true,"state":"fail","cue":"second"},
+    {"line":"If this walkthrough helps, subscribe. Now watch the order number.", "mode":"key","label":"REPLAY","cue":"subscribe","subscribe":true},
+    {"rehook":"What if both requests arrive before either one finishes?","line":"What if both requests arrive before either one finishes?", "mode":"request","from":"APP","to":"STORE","count":2,"cue":"arrive"},
+    {"section":"Claim the key once","line":"The database lets just one request claim this order key. The other has to wait.", "cue":"claim","mode":"terminal","illustration":true,"before":["Order 42","Key unclaimed"],"rows":["Order 42","Claim A accepted","Claim B waiting"]},
+    {"line":"Once the first ticket is ready, both callers get that same ticket back.", "mode":"reply","cue":"back","count":2,"from":"APP","to":"STORE","state":"ok"},
+    {"line":"So even with two tries, we end up with one ticket.", "mode":"terminal","cue":"one","state":"ok","illustration":true,"rows":["Order 42","2 requests","1 ticket"]}
+  ]
+}

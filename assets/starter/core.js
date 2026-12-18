@@ -1,4 +1,5 @@
-// All geometry is in 1080 × 1920 design pixels. Only seekFrame advances time.
+// Only seekFrame advances time. The active kit sets the design dimensions.
+const landscape=SCORE.kit==='youtube-kit', designW=landscape?1920:1080,designH=landscape?1080:1920;
 const root=document.getElementById("canvas"), byId=new Map(SCORE.beats.map(b=>[b.id,b]));
 const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const clamp=x=>Math.min(1,Math.max(0,x)), ease=x=>{x=clamp(x);return x*x*(3-2*x)}, out=x=>1-(1-clamp(x))**3;
@@ -8,8 +9,8 @@ const box=(x,y,w,html,style='',cls='',guard=false)=>'<div class="'+cls+'" '+(gua
 const htmlImg=(src,size,style='')=>'<img src="'+esc(src)+'" width="'+size+'" height="'+size+'" style="object-fit:contain;'+style+'" alt="">';
 const cue=(id,index)=>{const b=byId.get(id);if(!b)throw Error('Missing beat '+id);return index==null?b.at:b.words[index].start};
 // Place a centered, aspect-preserving crop. Source anchors are in original image pixels.
-function portrait(src,{iw=1920,ih=1080,cx=iw/2,cy=ih/2,sw=iw,x=0,y=0,w=1080,h=1920}={}){
-  if(![x,y,w,h,iw,ih,sw,cx,cy].every(Number.isFinite)||Math.min(w,h,iw,ih,sw)<=0||x<0||y<0||x+w>1080||y+h>1920)
+function portrait(src,{iw=1920,ih=1080,cx=iw/2,cy=ih/2,sw=iw,x=0,y=0,w=designW,h=designH}={}){
+  if(![x,y,w,h,iw,ih,sw,cx,cy].every(Number.isFinite)||Math.min(w,h,iw,ih,sw)<=0||x<0||y<0||x+w>designW||y+h>designH)
     throw Error('Invalid portrait frame or source dimensions');
   const width=Math.min(iw,sw,ih*w/h),height=width*h/w,scale=w/width;
   const sx=Math.min(iw-width,Math.max(0,cx-width/2)),sy=Math.min(ih-height,Math.max(0,cy-height/2));
@@ -32,7 +33,7 @@ function phone(x,y,w,h,content,{zoom=1,fx=.5,fy=.5}={}){
 function route(a,b,p,color,curve=0,token=''){
   const x=lerp(a[0],b[0],p), y=lerp(a[1],b[1],p)-curve*4*p*(1-p);
   const d='M '+a.join(' ')+' Q '+(a[0]+b[0])/2+' '+((a[1]+b[1])/2-2*curve)+' '+b.join(' ');
-  return '<svg width="1080" height="1920" style="position:absolute;inset:0"><path d="'+d+'" stroke="var(--line)" stroke-width="5" fill="none" stroke-dasharray="11 11"/><path d="'+d+'" stroke="'+color+'" stroke-width="6" pathLength="1" stroke-dasharray="'+p+' 1" fill="none" stroke-linecap="round"/></svg>'+box(x,y,1,token||'<div style="width:25px;height:25px;border-radius:50%;background:'+color+'"></div>','width:max-content;transform:translate(-50%,-50%)');
+  return '<svg width="'+designW+'" height="'+designH+'" style="position:absolute;inset:0"><path d="'+d+'" stroke="var(--line)" stroke-width="5" fill="none" stroke-dasharray="11 11"/><path d="'+d+'" stroke="'+color+'" stroke-width="6" pathLength="1" stroke-dasharray="'+p+' 1" fill="none" stroke-linecap="round"/></svg>'+box(x,y,1,token||'<div style="width:25px;height:25px;border-radius:50%;background:'+color+'"></div>','width:max-content;transform:translate(-50%,-50%)');
 }
 // Use the scene's quiet space. Let spacing and weight carry the hierarchy.
 function receipt(title,value,p=1){
@@ -41,22 +42,14 @@ function receipt(title,value,p=1){
   return box(76,1530,928,label+result,
     'z-index:199;display:flex;align-items:baseline;justify-content:center;gap:24px;letter-spacing:-.032em;white-space:nowrap;line-height:1.2;color:var(--fg);opacity:'+p+';transform:translateY('+(1-p)*10+'px);','annotation',true)
 }
-function follow(progress,action='Follow',profile='media/profile.png',y=1450){
-  const pressed=progress>.54;
-  const scale=1-.055*Math.exp(-(((progress-.5)/.085)**2));
-  const word=pressed?(action==='Follow'?'Following':'Subscribed'):esc(action);
-  const picture=window.noCreatorPhoto?'':htmlImg(profile,96,'object-fit:cover;border-radius:50%;flex:none');
-  const handle='<b style="font-weight:800">rahul_mirji.ai</b>';
-  const response='<span style="display:inline-block;width:265px;margin-left:12px;text-align:center;font-weight:600;color:'+(pressed?'var(--fg)':'var(--blue)')+';transform:scale('+scale+')">'+word+'</span>';
-  return box(76,y,928,picture+handle+response,
-    'display:flex;align-items:center;justify-content:center;gap:26px;z-index:199;font-size:49px;letter-spacing:-.032em;color:var(--fg);','invitation',true)
-}
+// Time the full invitation across adjacent caption cuts.
+const profile=new Image();
+if(SCORE.creatorPhoto)profile.src='media/profile.png';
+const inviteBeats=SCORE.beats.filter(b=>landscape?b.subscribe===true:b.follow===true);
 function invitation(b,t){
-  if(b.follow!==true)return '';
-  const progress=clamp(.54+(t-b.at)/.34);
-  const alpha=Math.min(ease((t-b.start+.02)/.12),ease((b.end-t)/.12));
-  return '<div style="position:absolute;inset:0;z-index:199;opacity:'+alpha+'">'+
-    follow(progress,'Follow','media/profile.png',b.followY??1450)+'</div>';
+  const event=inviteBeats.find(q=>t-q.at>(landscape?-1.31:-.70)&&t-q.at<(landscape?.99:1.93));
+  if(!event)return null;
+  return {event,seconds:t-event.at};
 }
 function caption(s){
   const {b,t}=s, q=b.focus, i=q?b.cap.indexOf(q):-1;
@@ -119,10 +112,17 @@ window.seekFrame=async f=>{
   root.className=(scene.ink??b.ink)?'ink':'';
   const invite=invitation(b,t);
   const brand=scene.hideBrand||invite?'':'<div class="brand">rahul_mirji.ai</div>';
-  root.innerHTML=scene.html+rahulVignette.html(scene.vignette)+brand+invite+(scene.caption??caption(s));
+  root.innerHTML=scene.html+rahulVignette.html(scene.vignette)+brand+(scene.caption??caption(s));
   if(scene.canvas)root.prepend(scene.canvas);
   await Promise.all([...document.images].map(im=>im.decode()));
   await document.fonts.ready;
+  if(invite){
+    if(SCORE.creatorPhoto)await profile.decode();
+    const layer=document.createElement('canvas');
+    layer.width=designW;layer.height=designH;layer.style='position:absolute;inset:0;pointer-events:none;z-index:199';
+    CreatorCards.paint(layer.getContext('2d'),landscape?'youtube':'instagram',invite.seconds,profile,{y:invite.event.creatorCenterY});
+    root.append(layer)
+  }
   fitCaption();
   checkFrame(f);
 };

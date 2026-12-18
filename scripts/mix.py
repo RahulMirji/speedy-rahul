@@ -108,7 +108,7 @@ def finish(path,score):
             'video_codec':v['codec_name'],'LUFS':float(levels['input_i']),'dBTP':float(levels['input_tp']),
             'fx_count':len(score['fx'])}
     ok=(report['frames']==score['frames'] and max(abs(report[k]-score['duration']) for k in ['video','audio'])<.05 and
-        report['size']==[1080,1920] and report['fps']=='30/1' and v['codec_name']=='h264' and
+        report['size']==([1920,1080] if score.get('kit')=='youtube-kit' else [1080,1920]) and report['fps']=='30/1' and v['codec_name']=='h264' and
         a['codec_name']=='aac' and -18<=report['LUFS']<=-14 and report['dBTP']<=-1)
     report['technical_pass']=ok
     (path/'qc.json').write_text(json.dumps(report,indent=2)+'\n')

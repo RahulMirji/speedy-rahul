@@ -1,5 +1,7 @@
 # One request through delivery
 
+This page describes Insta-Kit. For a regular YouTube upload use [the landscape workflow](../kits/youtube-kit/references/production.md). Shared dependencies, licensed assets and TTS setup apply to both.
+
 For a requested full Reel, carry the selected topic or approved script through picture and sound. Keep topic-only, study, caption and script-only requests at the requested scope. For a script review, write directly in chat unless Rahul asks for files. Use the production scaffold for a build. The renderer cannot research or direct the film for you.
 
 ## Start an episode
@@ -41,7 +43,7 @@ These are checkpoints in the agent's work. Inspect proof/sheet-*.jpg and the rel
 
 ## Release checks
 
-- Inspect every added label, changing counter, status, legend, invitation and reveal at phone size through its entrance, hold and exit. Reject pills, boxed data, badges, separators and floating UI bars. Restore the same information as [unboxed type](portrait.md#data-and-lower-thirds) before release. Check alignment, contrast, readability and a clear view of the evidence. Preserve the approved spoken-word outline and actual product UI.
+- Inspect every added label, changing counter, status, legend, invitation and reveal at phone size through its entrance, hold and exit. Reject pills, boxed data, badges, separators and floating UI bars. Restore the same information as [unboxed type](portrait.md#data-and-lower-thirds) before release. Check alignment, contrast, readability and a clear view of the evidence. Preserve the approved spoken-word outline, actual product UI and shared creator cards.
 
 - Compare a bright live shot and a dark 3D or UI shot with the [caption and vignette reference](portrait.md#captions-and-vignette). Check Plus Jakarta Sans 500 and 800, the 72 px and 82 px sizes, both handles, unshaded foreground labels and a clear center. Look for a doubled gradient on pre-rendered clips and keep the edge shading continuous at the loop.
 - Check the spoken follow beat against the actual midpoint. Preview the approach, tap, Following state and exit. Keep the mechanism visible and leave the ending clear. The HTML starter shows the interaction for a beat marked `"follow":true` with `hit` on the spoken word. Other renderers should use the same cue.

@@ -8,7 +8,8 @@ import shutil
 import tempfile
 import sys
 
-from series import PROJECT, register, read, TARGET
+from series import PROJECT, register, read, TARGET, series_for, KITS
+import json
 
 LIBRARY = PROJECT / "speedy rahul"
 SECTIONS = {"master": "", "mobile": "Mobile", "sfx": "Sound edits"}
@@ -32,12 +33,24 @@ def title(source):
     return " - ".join(parts) or source.parent.name
 
 
-def archive(source, section="master", library=LIBRARY, *, pillar=None, episode=None, title_override=None):
+def archive(source, section="master", library=LIBRARY, *, pillar=None, episode=None, title_override=None, kit=None):
+    plan = Path(source).resolve().parent/'plan.json'
+    picked = json.loads(plan.read_text()).get('kit') if plan.exists() else None
+    if kit and picked and kit!=picked:
+        raise ValueError("Destination conflicts with the episode kit")
+    kit = kit or picked or KITS[0]
+    with series_for(kit):
+        path = library/'YouTube' if kit=='youtube-kit' else library
+        return _archive(source, section, path, pillar, episode, title_override, kit)
+
+def _archive(source, section, library, pillar, episode, title_override, kit):
     dest = copy_verified(source, section, library)
     if section == "master":
         result = register(source, dest, digest(dest), pillar=pillar, episode=episode, title=title_override)
         upcoming = read()['next']
-        print(f"Series: {result}. Next #{upcoming['episode']} ({upcoming['pillar']}) {upcoming['idea'] or upcoming['status']}", file=sys.stderr)
+        hint = ('Check current releases before pitching.' if kit == 'youtube-kit'
+                else upcoming['idea'] or upcoming['status'])
+        print(f"Series: {result}. Next #{upcoming['episode']} ({upcoming['pillar']}) {hint}", file=sys.stderr)
     return dest
 
 
@@ -88,8 +101,9 @@ if __name__ == "__main__":
     parser.add_argument("--pillar", choices=[*TARGET,"extra"])
     parser.add_argument("--episode-id", help="Stable ID shared by all versions of one film")
     parser.add_argument("--title")
+    parser.add_argument("--kit", choices=KITS)
     args = parser.parse_args()
     if len(args.video)>1 and (args.episode_id or args.title):
         parser.error("Use an episode override with a single file")
     for video in args.video:
-        print(archive(video, args.section, pillar=args.pillar, episode=args.episode_id, title_override=args.title))
+        print(archive(video, args.section, pillar=args.pillar, episode=args.episode_id, title_override=args.title, kit=args.kit))

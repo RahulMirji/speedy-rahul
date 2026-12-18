@@ -3,6 +3,8 @@ const fs=require("fs"), path=require("path"), {spawn,spawnSync}=require("child_p
 const {once}=require("events"), {pathToFileURL,fileURLToPath}=require("url");
 const [folder,mode,count]=process.argv.slice(2), jobs=Number(count), F=name=>path.join(folder,name);
 const score=JSON.parse(fs.readFileSync(F("score.json"),"utf8"));
+const wide=score.kit==="youtube-kit";
+const width=wide?1920:1080,height=wide?1080:1920;
 function puppeteer(){
   const candidates=[process.env.PUPPETEER_CORE, "puppeteer-core", "puppeteer", F("node_modules/puppeteer-core")];
   const d=path.join(require("os").homedir(),".npm/_npx");
@@ -14,7 +16,7 @@ const exe=[process.env.CHROME_BIN,"/Applications/Google Chrome.app/Contents/MacO
 const pp=puppeteer();
 async function pageFor(browser) {
   const p=await browser.newPage();
-  await p.setViewport({width:1080,height:1920,deviceScaleFactor:1});
+  await p.setViewport({width,height,deviceScaleFactor:1});
   const errors=[];
   p.on("pageerror",e=>errors.push(e.message));
   await p.setRequestInterception(true);
@@ -25,6 +27,8 @@ async function pageFor(browser) {
   });
   await p.goto(pathToFileURL(F("index.html")).href,{waitUntil:"load"});
   await p.evaluate(async()=>{ await window.loadedFrame; await document.fonts.ready; });
+  const dims=await p.evaluate(()=>{const c=document.querySelector('#canvas');return c?[c.offsetWidth,c.offsetHeight]:null});
+  if(dims && (dims[0]!==width||dims[1]!==height))throw Error('Kit and stage size disagree: '+dims.join('x'));
   const cdp=await p.createCDPSession();
   return async frame=>{
     if(errors.length)throw Error(errors.join("\n"));
@@ -47,7 +51,7 @@ async function proof(browser){
   const ids=[...frames].sort((a,b)=>a-b);
   for(let i=0;i<ids.length;i++)fs.writeFileSync(F("proof/"+String(i).padStart(5,"0")+".jpg"),await capture(ids[i]));
   fs.writeFileSync(F("proof/index.json"),JSON.stringify(ids.map((frame,i)=>({i,frame,sec:frame/score.fps})),null,2));
-  ff(["-framerate","30","-start_number","0","-i","proof/%05d.jpg","-vf","trim=end_frame="+ids.length+",scale=216:384,tile=5x4:padding=5:margin=6:color=0x777777","-q:v","2","-frames:v",String(Math.ceil(ids.length/20)),"proof/sheet-%03d.jpg"]);
+  ff(["-framerate","30","-start_number","0","-i","proof/%05d.jpg","-vf","trim=end_frame="+ids.length+(wide?",scale=384:216,tile=4x5":",scale=216:384,tile=5x4")+":padding=5:margin=6:color=0x777777","-q:v","2","-frames:v",String(Math.ceil(ids.length/20)),"proof/sheet-%03d.jpg"]);
   console.log("Review",ids.length,"frames on",Math.ceil(ids.length/20),"sheets in proof/. Use index.json for timing.");
 }
 async function render(browsers){

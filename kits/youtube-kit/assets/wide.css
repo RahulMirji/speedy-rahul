@@ -1,0 +1,11 @@
+/* Anchor the text 94px above the edge. Extra padding contains the focus handles. */
+#canvas { width:1920px; height:1080px }
+#canvas .caption { top:auto; bottom:78px; left:295px; width:1330px; height:178px; padding-bottom:16px; box-sizing:border-box; align-content:end; font-size:50px; color:#c1c8d6 }
+#canvas .caption.hero { font-size:54px }
+#canvas .caption>div, #canvas .caption.balance>div { width:1252px }
+#canvas .brand { top:43px; right:65px; font-size:31px }
+#canvas .selection i:before,#canvas .selection i:after { width:13px; height:13px; border-width:2px }
+#canvas .selection i:before { left:-10px; top:-10px }
+#canvas .selection i:after { right:-10px; bottom:-10px }
+#canvas .reel-vignette { background:linear-gradient(#050d1ed4,#050d1eb8 6%,transparent 15.2%,transparent 74%,#050d1ec9 79%,#050d1ee0 90%,#050d1ef0) !important }
+#canvas .aside { font:800 68px/1.17 Jakarta,Arial,sans-serif; text-wrap:balance; letter-spacing:-.04em; color:#f7f5ed; transform:translateY(-50%) }

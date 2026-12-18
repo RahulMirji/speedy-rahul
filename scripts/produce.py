@@ -151,6 +151,9 @@ def compile_score(folder,plan):
     if (folder/'studio.js').exists() or any(score['visuals']):
         from motion import sync
         sync(score)
+    if plan.get('kit')=='youtube-kit':
+        from widescreen import annotate
+        annotate(folder,plan,score)
     save(folder/'score.json',score)
     (folder/'score.js').write_text('window.SCORE='+json.dumps(score,ensure_ascii=False)+';\n')
     (folder/'captions.srt').write_text('\n'.join(script_srt))
@@ -172,10 +175,18 @@ def main():
             print(f'Prepared {path}. Research the topic and author plan.json, sources.md and draw.js.')
             return
     plan=load(path/'plan.json')
+    from series import KITS
+    require(plan.get("kit",KITS[0]) in KITS,"Unknown kit in plan.json")
+    wide=plan.get("kit")=="youtube-kit"
+    require(wide==(path/'wide.css').exists() or not (path/'studio.js').exists(),
+            'Project layout and kit differ. Prepare a fresh project for a different format.')
     script=script_from(plan)
     save(path/'script.json',script)
     (path/'script.md').write_text('\n\n'.join(p['text'] for p in script)+'\n')
     if args.step=='script':
+        if wide:
+            from widescreen import estimate
+            estimate(path,plan)
         return
     if args.step=='voice':
         voice(path)
@@ -193,14 +204,21 @@ def main():
                 if any(v and v.get('illustration') for v in score['visuals']):
                     print('Illustrated script excerpts are present. Use recorded evidence for factual results.')
             require(score['fx'],'Add cue-linked effects before the final render.')
+            if wide:
+                from widescreen import check
+                check(path,plan,score)
             from mix import mix, finish
             mix(path,score)
         subprocess.run(cmd,check=True)
         if args.step=='render':
             finish(path,score)
-            subprocess.run([sys.executable,str(HERE/'portrait.py'),str(path/'final.mp4')],check=True)
-            subprocess.run([sys.executable,str(HERE/'loop_preview.py'),str(path/'final.mp4')],check=True)
-            if not plan.get('rehearsal') and plan != load(ASSETS/'example/plan.json'):
+            if wide:
+                from widescreen import verify
+                verify(path)
+            else:
+                subprocess.run([sys.executable,str(HERE/'portrait.py'),str(path/'final.mp4')],check=True)
+                subprocess.run([sys.executable,str(HERE/'loop_preview.py'),str(path/'final.mp4')],check=True)
+            if not plan.get('rehearsal') and not plan.get('preview') and plan != load(ASSETS/'example/plan.json'):
                 from archive_video import archive
                 print(f"Verified library copy: {archive(path/'final.mp4')}", flush=True)
 

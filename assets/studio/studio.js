@@ -2,11 +2,11 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from './engine/RoundedBoxGeometry.js';
 import {RoomEnvironment} from './engine/RoomEnvironment.js';
-const W=1080,H=1920, rad=Math.PI/180;
+const wide=window.SCORE?.kit==='youtube-kit', W=wide?1920:1080,H=wide?1080:1920, rad=Math.PI/180;
 const sat=x=>Math.max(0,Math.min(1,x)), smooth=x=>(x=sat(x),x*x*(3-2*x));
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
-R.setSize(W,H,false); R.domElement.style.cssText='position:absolute;inset:0;width:1080px;height:1920px';
+R.setSize(W,H,false); R.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%';
 R.shadowMap.enabled=true; R.shadowMap.type=T.PCFSoftShadowMap;
 const camera=new T.PerspectiveCamera(32,W/H,.1,100);
 const env=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.045).texture;
@@ -71,6 +71,11 @@ function set(){
 }
 // Width is a world-space span at the plane of interest. Do not guess camera distance.
 function frame(x,y,z,width,az,el,cy=963){
+  if(wide){
+    const ratio={key:1.51,terminal:1.79,chip:1.89,request:1.44,reply:1.44};
+    width*=ratio[activeMode];
+    cy=H*.44; // Balance the subject above landscape captions.
+  }
   const a=az*rad,b=el*rad,d=width/(2*Math.tan(camera.fov*rad*.5)*W/H);
   camera.position.set(x+d*Math.sin(a)*Math.cos(b),y+d*Math.sin(b),z+d*Math.cos(a)*Math.cos(b));
   camera.lookAt(x,y,z);camera.setViewOffset(W,H,0,H*.5-cy,W,H);camera.updateProjectionMatrix();
@@ -123,6 +128,7 @@ function terminalRig(v){
   slab(o,0,0,0,5.48,4.44,.61,.24,steel);
   slab(o,0,.045,.29,5.34,4.24,.13,.064,black);
   const before=screenFace(v.before||(v.illustration?['▌']:v.rows.slice(0,-1).concat(['▌'])),'#dbe5f2',v.illustration),after=screenFace(v.rows,color(v),v.illustration);
+  s.userData.screens=[before,after];
   const panel=mesh(o,new T.PlaneGeometry(5,3.71),before,0,.12,.364,false);
   for(let x=-11;x<=11;x++)slab(o,x*.177,-1.91,.365,.089,.032,.021,.008,finish('#526074'));
   const lamp=slab(o,2.29,-1.91,.365,.17,.045,.012,.006,lit(color(v)));
@@ -215,10 +221,25 @@ function routeRig(v){
     frame(0,1.24,0,8.54-.11*p,-2+6*p,40+3*p,954);
   }];
 }
+// Release shot-specific shadow maps, wire meshes and text textures during long stories.
+let activeMode;
+function retire(key){
+  const [scene]=rigs.get(key);
+  const sharedGeometry=new Set(geo.values()), sharedMaterials=new Set(mats.values());
+  scene.traverse(o=>{
+    o.shadow?.dispose();
+    if(o.geometry&&!sharedGeometry.has(o.geometry))o.geometry.dispose();
+    if(o.material&&!sharedMaterials.has(o.material)&&!scene.userData.screens?.includes(o.material)){o.material.map?.dispose();o.material.dispose()}
+  });
+  for(const m of scene.userData.screens||[]){m.map.dispose();m.dispose()}
+  rigs.delete(key);
+}
 export async function paint(v,time){
   await Promise.all([document.fonts.load('800 54px Jakarta'),document.fonts.load('48px Plex')]);
   const rig={key:keyRig,chip:chipRig,terminal:terminalRig,request:routeRig,reply:routeRig}[v.mode];
   if(!rig)throw Error('Unknown 3D preset '+v.mode);
+  activeMode=v.mode;
+  if(wide && rigs.size>=3 && !rigs.has(v))retire(rigs.keys().next().value);
   const [scene,animate]=memo(rigs,v,()=>rig(v));
   animate(time);
   R.render(scene,camera);

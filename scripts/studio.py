@@ -11,7 +11,7 @@ import wave
 import textwrap
 
 from produce import ASSETS, HERE, compile_score, init, load, save, script_from
-from series import TARGET, read
+from series import TARGET, read, KITS, series_for
 
 THREE = '0.178.0'
 ACTIONS = {
@@ -212,6 +212,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('folder', type=Path)
     p.add_argument('input',type=Path,help='JSON brief or plain text with one spoken thought per line')
+    p.add_argument('--kit',choices=KITS)
     p.add_argument('--topic')
     p.add_argument('--pillar',choices=TARGET)
     p.add_argument('--three',type=Path,help='Existing three package for offline setup')
@@ -225,18 +226,35 @@ def main():
         brief={'shots':[dict(line=line,cue='follow' if 'follow' in map(norm,line.split()) else None)
                         for line in src.read_text().splitlines() if line.strip()]}
     brief['topic']=a.topic or brief.get('topic')
-    brief['pillar']=a.pillar or brief.get('pillar') or read()['next']['pillar']
+    kit = a.kit or brief.get('kit',KITS[0])
+    wide = kit=='youtube-kit'
+    with series_for(kit):
+        upcoming=read()['next']
+        brief['pillar']=a.pillar or brief.get('pillar') or upcoming['pillar']
+        if wide:
+            brief.setdefault('id',str(upcoming['episode']))
+    if wide:
+        for row in brief['shots']:
+            row['follow']=False
     need(brief['topic'],'Pass --topic or supply a brief with a topic')
     need(not folder.exists(),'Use a fresh episode folder')
     chapters=build(brief)
     plan=dict(app=brief['topic'],chapters=chapters,tail=0)
+    if wide:
+        from widescreen import prepare
+        prepare(brief,plan)
     script=script_from(plan)
     init(folder,brief['topic'],False,brief['pillar'])
     plan['series']=load(folder/'plan.json')['series']
-    if brief.get('rehearsal') or src.parent==ASSETS/'studio':
+    if brief.get('rehearsal') or src.parent in {ASSETS/'studio', ASSETS.parent/'kits/youtube-kit/assets'}:
         plan['rehearsal']=True
+    if brief.get('preview'):
+        plan['preview']=True
     if 'id' in brief:
         plan['series']['id']=brief['id']
+    if wide:
+        from widescreen import install
+        install(folder)
     engine(a.three,folder/'engine')
     for i,c in enumerate(chapters):
         evidence(src.parent,folder,c['visual'],i,max(4,sum(len(b['say'].split()) for b in c['beats'])*.55+2))
@@ -248,10 +266,13 @@ def main():
     save(folder/'plan.json',plan)
     save(folder/'script.json',script)
     (folder/'script.md').write_text('\n\n'.join(t['text'] for t in script)+'\n')
+    if wide:
+        from widescreen import estimate
+        estimate(folder,plan)
     if brief.get('sources'):
         (folder/'sources.md').write_text(brief['sources']+'\n')
     if not (folder/'media/profile.png').exists():
-        print('Preview uses text-only follow. Add the approved portrait at media/profile.png for release.')
+        print('Preview uses text-only invitation. Add the approved portrait at media/profile.png for release.')
     print('Edit plan.json, check evidence, then run produce.py voice, proof and render.')
     if a.preview:
         rehearsal(folder,plan)

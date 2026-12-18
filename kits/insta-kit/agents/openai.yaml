@@ -1,0 +1,4 @@
+interface:
+  display_name: "Insta-Kit"
+  short_description: "Speedy Rahul Reels for Facebook and Instagram"
+  default_prompt: "Use $insta-kit to plan the next short developer demo with a real result and a strong visual hook."

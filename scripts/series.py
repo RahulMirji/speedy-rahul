@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Private series ledger. Only verified, distinct new masters consume slots."""
 import argparse
+from contextvars import ContextVar
 from collections import Counter
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -23,6 +24,22 @@ if Counter(ORDER) != TARGET:
     raise ValueError('Expected four dev, three vibe, two AI and one systems slot.')
 STATE = HOME / 'series.json'
 
+KITS = ('insta-kit', 'youtube-kit')
+_current = ContextVar("speedy_rahul_kit", default=KITS[0])
+
+@contextmanager
+def series_for(kit):
+    if kit not in KITS:
+        raise ValueError(f'Unknown Speedy Rahul kit: {kit}')
+    token = _current.set(kit)
+    try:
+        yield
+    finally:
+        _current.reset(token)
+
+def state_path():
+    return HOME / 'youtube' / 'series.json' if _current.get()=='youtube-kit' else STATE
+
 def identity(value):
     raw = str(value).strip().casefold()
     number = re.match(r'^(\d+)(?:[. _-]|$)', raw)
@@ -40,11 +57,18 @@ def snapshot(db):
     free = ORDER.copy()
     for e in done[len(done)//10*10:]:
         free.remove(e['pillar'])
+    # An editorial choice can bring an open slot forward. Only a released master
+    # consumes it, and the next snapshot rebuilds the usual rotation from history.
+    if _current.get() == 'youtube-kit' and db.get('pitch') and db.get('pitch_pillar') in free:
+        free.insert(0, free.pop(free.index(db['pitch_pillar'])))
     last = history[-1] if history else None
     pillar = free[0]
     used = {e['title'].casefold() for e in history}
     used.update(e.get('pitch','').casefold() for e in history)
-    idea = db.get('pitch') or next((v for v in CONFIG['ideas'][pillar] if v.casefold() not in used), None)
+    ideas = CONFIG['ideas']
+    if _current.get()=='youtube-kit':
+        ideas = json.loads((SKILL / 'kits/youtube-kit/assets/topics.json').read_text())
+    idea = db.get('pitch') or next((v for v in ideas[pillar] if v.casefold() not in used), None)
     seq = max([int(e['id']) for e in history if e['id'].isdigit()] or [0])+1
     db.update(last=last, cycle=1+len(done)//10, completed=len(done),
               remaining={k:free.count(k) for k in TARGET}, order=free,
@@ -54,24 +78,26 @@ def snapshot(db):
 
 @contextmanager
 def edit():
-    HOME.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with (HOME/'series.lock').open('a') as lock:
+    state=state_path()
+    state.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with (state.parent/'series.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         db = read()
         previous = json.dumps(db, sort_keys=True)
         yield db
         snapshot(db)
-        if previous == json.dumps(db, sort_keys=True) and STATE.exists():
+        if previous == json.dumps(db, sort_keys=True) and state.exists():
             return
-        with tempfile.NamedTemporaryFile('w',dir=HOME,delete=False,encoding='utf-8') as tmp:
+        with tempfile.NamedTemporaryFile('w',dir=state.parent,delete=False,encoding='utf-8') as tmp:
             json.dump(db,tmp,indent=2,ensure_ascii=False)
             tmp.write('\n')
             tmp.flush()
             os.fsync(tmp.fileno())
-        os.replace(tmp.name,STATE)
+        os.replace(tmp.name,state)
 
 def read():
-    db = json.loads(STATE.read_text()) if STATE.exists() else {'version':1,'history':[]}
+    state=state_path()
+    db = json.loads(state.read_text()) if state.exists() else {'version':1,'history':[]}
     if db.get('version') != 1:
         raise ValueError('Unknown series ledger version. Preserve it and migrate first.')
     return snapshot(db)
@@ -79,10 +105,18 @@ def read():
 def view(db):
     return {k:db[k] for k in ('last','cycle','completed','remaining','order','next')}
 
-def pitch(title):
+def pitch(title, pillar=None):
     if not title.strip():
         raise ValueError('Supply a candidate to research')
+    if pillar is not None and _current.get() != 'youtube-kit':
+        raise ValueError('An early category choice applies only to YouTube pitches')
     with edit() as db:
+        if pillar is not None and pillar not in db['order']:
+            raise ValueError('This category has no open slot in the current cycle')
+        if pillar is None:
+            db.pop('pitch_pillar', None)
+        else:
+            db['pitch_pillar'] = pillar
         db['pitch'] = title.strip()
     return view(db)
 
@@ -114,6 +148,7 @@ def record(key, title, pillar, filename, sha, baseline=False):
             if pillar == db['next']['pillar']:
                 entry['pitch'] = db['next']['idea'] or ''
                 db.pop('pitch',None)
+                db.pop('pitch_pillar',None)
         else:
             entry['reason'] = 'before rotation' if baseline else 'extra release outside quota'
         db['history'].append(entry)
@@ -147,10 +182,18 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command',choices=['status','history','pitch'],nargs='?',default='status')
     parser.add_argument('idea',nargs='?')
+    parser.add_argument('--kit',choices=KITS,default=KITS[0])
+    parser.add_argument('--pillar',choices=tuple(TARGET),help='Bring an open YouTube category forward for this pitch')
     args=parser.parse_args()
     if args.command=='pitch' and not args.idea:
         parser.error('Supply one short candidate title')
-    data = pitch(args.idea) if args.command=='pitch' else read()
+    if args.pillar and (args.command!='pitch' or args.kit!='youtube-kit'):
+        parser.error('--pillar applies to pitch --kit youtube-kit')
+    with series_for(args.kit):
+        try:
+            data = pitch(args.idea,args.pillar) if args.command=='pitch' else read()
+        except ValueError as exc:
+            parser.error(str(exc))
     if args.command=='status':
         data = view(data)
     print(json.dumps(data,indent=2,ensure_ascii=False))

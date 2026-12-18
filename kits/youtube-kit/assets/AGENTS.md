@@ -1,0 +1,13 @@
+# Speedy Rahul YouTube episode
+
+Keep the project's youtube-kit selection and stable ID. Follow the YouTube-Kit skill under speedy-rahul/kits/youtube-kit. An explicit change from Rahul overrides defaults.
+
+Build one 6–12 minute English story at 1920 × 1080, 30 fps. Follow the same working example throughout. Let the first 30 seconds prove the title. Earn a new question roughly every minute and answer it through visible action. Give one brief invitation to subscribe after real value. Use the creator-cards.js white strip with Rahul Mirji, portrait and red button. The pointer clicks on the spoken cue. Reserve 1.31 seconds before and 0.99 seconds after it. End on the changed outcome and next useful task.
+
+Before recommending any new topic, use YouTube-Kit discovery to compare today’s releases, free access, builds, open-source alternatives, local models and hardware with the queue. Keep approved subjects fixed. Start a tutorial with a simple “In this video, I’ll show you …” promise. Introduce the tool, show the working result within 30 seconds, then teach setup. Use tutorial milestones from the YouTube production guide and verify their timing. Only quote observed setup times.
+
+Keep timed narration at the bottom center of the 16:9 canvas throughout. At 1920 × 1080 place the last line near y 952, with any extra line above it. Keep both blue handles visible over the lower gradient. Keep the upper left free of labels and the brand at the upper right. Include source links in the description. Check for collisions with the CTA, devices, code and prices on the final encode.
+
+Use the same Cartesia voice at 1.2×, targeted Foley, no music by default, unboxed editorial text and the approved blue caption focus. Keep the phone vertical and zoom only inside the clipped screen. Code, evidence and numbers should be readable at phone size. Show real output or label a teaching simulation clearly. Use captions.srt, youtube-chapters.txt and youtube-review.json generated from measured voice timing. Replace placeholder shots. Resolve chapter errors and review flagged gaps before release.
+
+Use studio.py with --kit youtube-kit for new projects. Use produce.py script, voice, align, proof and render for this project. Do not reinitialize an existing episode. Confirm landscape.json, qc.json and review the actual master. The standard renderer registers the verified master in speedy rahul/YouTube. For a custom master run archive_video.py with --kit youtube-kit and the stable ID and pillar. Skip rehearsal and preview cuts. Do not post without an explicit request.

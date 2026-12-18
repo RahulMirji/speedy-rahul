@@ -36,7 +36,7 @@ Inspect the sheet and the relevant full-resolution PNGs. For an action, sample n
 | 1:28–1:39 | A globe, route, waiting phone and measured round trip become a shorter path with a nearby copy. | Show the long path first. Preserve endpoint, request and unit as the route changes. Label illustrative timings. |
 | 1:39–1:53 | Notifications, payment and summary appear as distinct outputs before the runtime compartments form around them. | Use the visible result to motivate a technical abstraction. |
 | 1:53–2:15 | Connections fill a capacity grid until it fails. A pool lends one highlighted numbered slot and takes that very slot back. The view widens to many clients. | Start with a limit the viewer can count. Show exhaustion. Follow one request through allocation, work and release before multiplying it. |
-| 2:15–2:34 | Previously introduced layers assemble again. Follow and share have real button, selection and sent states. | Use the same timing for the unboxed Follow text changing to Following. Return to the opening action after the answer. |
+| 2:15–2:34 | Previously introduced layers assemble again. Follow and share have real button, selection and sent states. | Use the same timing for the profile button changing to Following. Return to the opening action after the answer. |
 
 | Stripe reference | Direction to reuse |
 |---|---|
