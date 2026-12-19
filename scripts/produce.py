@@ -202,8 +202,9 @@ def main():
         require((path/'sources.md').is_file() and (path/'sources.md').stat().st_size>40,'Record the evidence and modelling assumptions in sources.md.')
         cmd=['node',str(HERE/'frames.cjs'),str(path),args.step,str(args.jobs)]
         if args.step=='render':
-            if (path/'studio.js').exists() and not plan.get('rehearsal'):
+            if not wide and not plan.get('rehearsal'):
                 require(score['creatorPhoto'] or not any(b.get('follow') for b in score['beats']), 'Supply the approved media/profile.png before final render.')
+            if (path/'studio.js').exists() and not plan.get('rehearsal'):
                 if any(v and v.get('illustration') for v in score['visuals']):
                     print('Illustrated script excerpts are present. Use recorded evidence for factual results.')
             require(score['fx'],'Add cue-linked effects before the final render.')

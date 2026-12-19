@@ -1,5 +1,7 @@
 # Direct the entire portrait frame
 
+Use [3D scenes only](insta-3d.md) for new Insta-Kit shots. Legacy source cropping below applies to research, older cuts and rendered 3D sequences.
+
 ## Design the opening as one event
 
 Pair the first spoken claim with a physical action already underway. Show the premise at frame zero. Give the eye one large silhouette and a short legible phrase. Ask what the image tells someone watching silently and what the voice adds with eyes closed. Let the caption emphasize the important word in sync. A surprising prop works when its action leads directly to the subject, such as a crushed metal head followed by a pile of shredded paper. Do not repeat the same stunt across topics.
@@ -15,7 +17,7 @@ Use Blender or an equivalent 3D renderer when physical realism is important. Ren
 3. If two important regions cannot fit, switch to two independent tracked crops stacked vertically. Position the handwritten and printed address, intact and torn page, or cause and result so the eye can compare them without searching. Keep the key evidence around y=410–1650 when practical. The entire composition remains 9:16. Avoid an untouched 16:9 strip, blurred duplicate filler, stretched content, repeated rows or a blank lower third.
 4. In a macro shot preserve the actual marks, damage, spacing and units. Rotate a loose fragment when needed to read it. Never rotate the phone or reconstruct missing text and present it as original evidence. If the source is too soft, use a separate readable annotation and retain the source underneath. Carry the creator credit into the new frame when reframing removes the original.
 5. Keep the bold handle upper right. Use the [caption and vignette settings](#captions-and-vignette) for every scene. Check long words, descenders, punctuation, the brightest frame and the darkest frame at phone size.
-6. During the mid-story invitation, use the shared creator-cards.js Instagram profile. Hide duplicate branding, pop the profile in, click Follow, count 15K to the 100K goal in 1.5 seconds and then remove it. Set creatorCenterY to clear the action. Restore the corner branding on exit.
+6. During the mid-story invitation, use the shared creator-cards.js Instagram profile. Hide duplicate branding, use the real portrait, press blue Follow and show grey ✓ Following three frames later, omit any goal footer, count 15K to the 100K goal in 1.5 seconds and then remove it. Set creatorCenterY to clear the action. Restore the corner branding on exit.
 7. Plan a continuous action across the replay. For 3D, animate one shot through the cut and place consecutive portions at the end and start. Match the camera path, lens, light, subject pose, direction and speed. Preserve branding and caption placement. Frame zero should be the next instant after the last frame. Avoid a duplicate endpoint, static tail or fade. Test the encoded join muted and with sound.
 
 ## Captions and vignette

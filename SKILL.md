@@ -5,7 +5,7 @@ description: "Rahul Mirji’s developer videos, scripts, topic research, 3D demo
 
 # Speedy Rahul
 
-Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. Preserve genuine source footage. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
+Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. For Insta-Kit, follow [3D scenes only](references/insta-3d.md). Use Rahul’s real photo only in the Follow overlay. Preserve genuine source footage for long-form YouTube. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
 
 ## Choose one kit before researching or writing
 
@@ -33,9 +33,9 @@ Help people who write code, use AI and ship products. Preserve the [creator stra
 
 Respect the latest request. An idea needs a strong premise and testable payoff. A script review stops at the script. A full build includes evidence, narrated film, sound design, editable source, verified export and library copy. Treat references as material to inspect. Only publish or send externally when expressly requested for that destination.
 
-Use assets/starter/creator-cards.js for the invitation. YouTube shows Rahul Mirji with the red Subscribe button. Instagram shows the profile with the 15K to 100K goal animation over 1.5 seconds. These two brand interactions are the exceptions to the unboxed editorial text rule.
+Use assets/starter/creator-cards.js for the invitation. YouTube shows Rahul Mirji with the red Subscribe button. Instagram uses the compact profile, real portrait, blue Follow press and grey Following confirmation with the 15K to 100K goal animation over 1.5 seconds. These two brand interactions are the exceptions to the unboxed editorial text rule.
 
-Both kits keep Rahul’s approved Cartesia voice at 1.2×, natural spoken English, precise word cues, intentional sound effects, no default music, bold upper-right rahul_mirji.ai and Plus Jakarta captions with the blue focus handles. Make every claim visible through an action and consequence. Keep explanations unboxed, devices vertical and component magnification clipped. Use real app captures and test the demo. Distinguish a simulation, a reported result and your own measurement.
+Both kits keep Rahul’s approved Cartesia voice at 1.2×, natural spoken English, precise word cues, intentional sound effects, no default music, bold upper-right rahul_mirji.ai and Plus Jakarta captions with the blue focus handles. Make every claim visible through an action and consequence. Keep explanations unboxed, devices vertical and component magnification clipped. Verify the demo against real app captures. Rebuild it in 3D for Insta-Kit. Distinguish a simulation, a reported result and your own measurement.
 
 Place spoken captions at the **bottom center for every long-form YouTube video**. Keep top captions for Insta-Kit, including Instagram, Facebook and YouTube Shorts. Check the destination before applying the shared portrait examples.
 

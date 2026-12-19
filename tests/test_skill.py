@@ -131,6 +131,16 @@ class Studio(unittest.TestCase):
             self.assertTrue(all(0<=f<66 for f in s['inspectFrames']))
             self.assertNotIn('flights',v)
 
+    def test_3d_only_for_new_reels(self):
+        for mode in ('phone','proof'):
+            for file in ('still.png','recording.mp4'):
+                shot=dict(line='Tap here.',mode=mode,file=file,region=[.2,.5,.3,.1])
+                brief=dict(pillar='dev',shots=[shot,dict(line='Done.')])
+                with self.assertRaisesRegex(ValueError,'3D scenes'):
+                    studio.build(brief)
+                wide=studio.build(dict(brief,kit='youtube-kit'))
+                self.assertEqual(wide[0]['visual']['file'],file)
+
     def test_plain_text_and_proof_errors(self):
         for pillar in series.TARGET:
             chapters=studio.build(dict(pillar=pillar,shots=[{'line':'Run the test.'},{'line':'Follow for more.'}]))

@@ -95,6 +95,9 @@ def build(brief):
              f'Line {i+1} needs spoken words. Attach punctuation to its word.')
         mode=r.get('mode') or guess(line,cat,i)
         need(mode in ACTIONS,f'Shot {i+1}: choose {list(ACTIONS)}')
+        if brief.get('kit',KITS[0])=='insta-kit':
+            need(mode not in ('proof','phone') and 'file' not in r,
+                 f'Shot {i+1}: Insta-Kit requires 3D scenes. Use a 3D preset or build a custom 3D scene with live controls.')
         key=r.get('cue')
         choices=[j for j,w in enumerate(words) if key and norm(w)==norm(key)]
         need(not key or choices,f'Shot {i+1}: cue must match a spoken word')
@@ -231,6 +234,7 @@ def main():
         brief['pillar']=a.pillar or brief.get('pillar') or 'systems'
         validate_key(brief['design'], brief['pillar'])
     kit = a.kit or brief.get('kit',KITS[0])
+    brief['kit']=kit
     wide = kit=='youtube-kit'
     with series_for(kit):
         upcoming=read()['next']
