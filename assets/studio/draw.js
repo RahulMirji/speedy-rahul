@@ -20,14 +20,17 @@ async function shot(s){
     const file=v.count?v.src+'/'+String(f).padStart(5,'0')+'.jpg':v.src;
     if(v.mode==='phone'){
       // Both layers sample the same frame. Only a clipped duplicate of the control moves.
-      const h=wide?672:1038,w=h*v.iw/v.ih,[lx,ly,rw,rh]=v.region;
-      const x=lx*w,y=ly*h,bw=rw*w,bh=rh*h;
+      const h=wide?672:1038,w=h*1320/2868,[lx,ly,rw,rh]=v.region;
+      // Fit the original recording without stretching. Use the same mapping for the focus.
+      const fit=Math.min(w/v.iw,h/v.ih),sw=v.iw*fit,sh=v.ih*fit;
+      const ox=(w-sw)/2,oy=(h-sh)/2;
+      const x=ox+lx*sw,y=oy+ly*sh,bw=rw*sw,bh=rh*sh;
       const amount=ease((dt+.075)/.27)*(1-ease((age-(stop-start-.24))/.24));
       const target=Math.min(1.75,(w-32)/bw,(h*.70)/bh);
       const zoom=1+amount*(Math.max(1,target)-1);
       const move=(pos,len,limit,pad)=>Math.max(pad,Math.min(limit-pad-len*zoom,pos-len*(zoom-1)/2));
       const left=move(x,bw,w,10),top=move(y,bh,h,h*.06);
-      const img=(a,b)=>'<img src="'+esc(file)+'" style="'+pos(a,b,w,h)+'" alt="">';
+      const img=(a,b)=>'<img src="'+esc(file)+'" style="'+pos(a+ox,b+oy,sw,sh)+'" alt="">';
       const content=img(0,0)+box(left,top,bw,img(-x,-y),
         'overflow:hidden;height:'+bh+'px;transform-origin:0 0;transform:scale('+zoom+');');
       if(wide){

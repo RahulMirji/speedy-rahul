@@ -35,13 +35,27 @@ def title(source):
 
 def archive(source, section="master", library=LIBRARY, *, pillar=None, episode=None, title_override=None, kit=None):
     plan = Path(source).resolve().parent/'plan.json'
-    picked = json.loads(plan.read_text()).get('kit') if plan.exists() else None
+    data = json.loads(plan.read_text()) if plan.exists() else {}
+    picked = data.get('kit')
+    product = (section == 'master' and 'design' in data.get('series', {})
+               and not data.get('preview') and not data.get('rehearsal'))
     if kit and picked and kit!=picked:
         raise ValueError("Destination conflicts with the episode kit")
     kit = kit or picked or KITS[0]
     with series_for(kit):
+        if product:
+            from products import check_master, check_sources, dashboard, progress
+            if not (episode or data['series'].get('id')):
+                raise ValueError('Product tracking requires a stable series.id or --episode-id')
+            check_sources(plan.parent, data)
+            check_master(Path(source).resolve())
         path = library/'YouTube' if kit=='youtube-kit' else library
-        return _archive(source, section, path, pillar, episode, title_override, kit)
+        dest = _archive(source, section, path, pillar, episode, title_override, kit)
+        if product:
+            index = dashboard()
+            state = progress(read())
+            print(f"Product design: {state['products']}/160 covered. Next: {state['next']}. Index: {index}", file=sys.stderr)
+        return dest
 
 def _archive(source, section, library, pillar, episode, title_override, kit):
     dest = copy_verified(source, section, library)

@@ -1,8 +1,16 @@
 # Authoring this Speedy Rahul episode
 
+Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. Preserve genuine source footage. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
+
 Read Speedy Rahul’s SKILL.md and its linked story, voice, direction, portrait, research and production guides before building. Review the applicable episode study. Respect any approved interval, copy or request for a narrower edit. Work here, leaving the starter and old releases intact. Preserve the original media. Use media/ for local assets and check that profile.png belongs to the creator before using it in the CTA.
 
+## Match each shot to its voice cue
+
+For a layered explanation, mark the active component in the shot notes. Ease that layer out of the stack on its name, dim its neighbours and show it working. For an interaction, identify the control, the item that travels and the visible result. Animate the tap inside the app. Check the exported sequence muted and confirm that the item arrives before anyone acts on it. See the installed Speedy Rahul product guide for the WhatsApp example.
+
 ## Keep the series in sequence
+
+For new videos run the installed Speedy Rahul references/research.md live search before scripting. For the Let's Design product series also read references/product-design.md in that skill. Keep series.design in plan.json with the same release ID on revisions. Verify the private product index after archiving.
 
 Use the installed skill’s references/series.md and references/studio.md. Run scripts/series.py status before selecting a topic. Keep the generated series.id and confirm series.pillar in plan.json. Use the same ID for a revision. Preserve the visual object and its cue ID when editing 3D chapters. Change content in plan.json and keep native word anchors. Never paste private goals, voice settings or series history into an episode.
 

@@ -46,6 +46,15 @@ Use these when writing a hook or when the next few seconds feel predictable. Cho
 
 During revision, watch the sequence muted. Can someone point to the result, the eliminated possibilities, the surprise, the improvement or the missing step? Remove any teaser that only delays the answer. Keep the spoken thought continuous through the replay when the ending returns to the opening.
 
+### Renew the stakes every 10–20 seconds
+
+For new Insta-Kit scripts, give viewers a real reason to care immediately. Around every 10–20 seconds, resolve a question or change the consequence of what they have seen. A person can run out of time, the obvious fix can fail, or a familiar signal can mean something different. Keep the same object in view so the audience can predict what happens next.
+
+- Before the draft, write down what someone stands to lose, gain or misunderstand. Choose the final piece of evidence that settles it.
+- Map the approximate time, what the viewer expects, what visibly changes and why the next few seconds matter. Keep those notes separate from the voice. Use a rough spoken word count for a script, then verify the actual gaps against the recorded take.
+- Let each answer earn the next question. Vary the move. A silent reveal, a consequence or an unexpected reply can do more than another rhetorical question. The invitation, a new angle, a sound effect or a chapter name alone does not renew the stakes.
+- If an explanation runs past 20 seconds with nothing new at stake, move a consequence forward, demonstrate a failure or condense the section. Never fabricate a deadline, lab result, incident or company detail. Keep imagined situations identifiable. Let the final reveal settle the opening promise before the loop. Do not pad a short ending to reach a time target.
+
 ## Build the next sentence from the last image
 
 - Deliver the first striking fact straight away. Answer one small question quickly. Let that answer expose the bigger problem. Name the person, task and constraint in conversational order. A student looking for one dot or an engineer trying to place one order is easier to follow than a benchmark title.

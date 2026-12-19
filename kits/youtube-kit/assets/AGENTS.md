@@ -1,5 +1,9 @@
 # Speedy Rahul YouTube episode
 
+Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. Preserve genuine source footage. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
+
+Use the installed Speedy Rahul references/research.md live search for every new video. For a Let's Design product episode follow references/product-design.md in that skill and preserve series.design. Check products.py --kit youtube-kit after archiving.
+
 Keep the project's youtube-kit selection and stable ID. Follow the YouTube-Kit skill under speedy-rahul/kits/youtube-kit. An explicit change from Rahul overrides defaults.
 
 Build one 6–12 minute English story at 1920 × 1080, 30 fps. Follow the same working example throughout. Let the first 30 seconds prove the title. Earn a new question roughly every minute and answer it through visible action. Give one brief invitation to subscribe after real value. Use the creator-cards.js white strip with Rahul Mirji, portrait and red button. The pointer clicks on the spoken cue. Reserve 1.31 seconds before and 0.99 seconds after it. End on the changed outcome and next useful task.

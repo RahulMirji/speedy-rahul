@@ -226,6 +226,10 @@ def main():
         brief={'shots':[dict(line=line,cue='follow' if 'follow' in map(norm,line.split()) else None)
                         for line in src.read_text().splitlines() if line.strip()]}
     brief['topic']=a.topic or brief.get('topic')
+    if 'design' in brief:
+        from products import validate_key
+        brief['pillar']=a.pillar or brief.get('pillar') or 'systems'
+        validate_key(brief['design'], brief['pillar'])
     kit = a.kit or brief.get('kit',KITS[0])
     wide = kit=='youtube-kit'
     with series_for(kit):
@@ -246,6 +250,8 @@ def main():
     script=script_from(plan)
     init(folder,brief['topic'],False,brief['pillar'])
     plan['series']=load(folder/'plan.json')['series']
+    if 'design' in brief:
+        plan['series']['design']=brief['design']
     if brief.get('rehearsal') or src.parent in {ASSETS/'studio', ASSETS.parent/'kits/youtube-kit/assets'}:
         plan['rehearsal']=True
     if brief.get('preview'):

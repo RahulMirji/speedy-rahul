@@ -1,0 +1,161 @@
+tier	key	name	category	A	B
+1	instagram	Instagram	Social networks	What happens between tapping Share and someone watching your Reel on a slower connection?	How a stranger’s Reel reaches your feed
+1	whatsapp	WhatsApp	Messaging	A message sent while your friend is offline	How a linked laptop catches up on a chat
+1	google-maps	Google Maps	Maps and rides	How one traffic jam changes your route	How a blue dot finds the right road
+1	discord	Discord	Messaging	A message arriving in a packed server	Finding a message you wrote five years ago
+1	youtube	YouTube	Video and live streaming	How an upload becomes searchable before 4K is ready	A live stream rewound by thousands of viewers
+1	snapchat	Snapchat	Social networks	A Snap opened once on a second phone	How a lens follows a moving face
+1	chatgpt	ChatGPT	AI products	Following a prompt to the first visible word	How a long chat can fit into a new turn
+1	spotify	Spotify	Music and audio	Moving a song from headphones to a smart speaker	Turning a year of plays into Wrapped
+1	facebook	Facebook	Social networks	A post shared into a huge group	Why two friends see different feed orders
+1	netflix	Netflix	Video and live streaming	Resuming a show on a different device	Why two profiles can see different artwork
+1	github	GitHub	Developer platforms	Two pull requests racing to merge	One failed check blocking a release
+1	irctc-rail-connect	IRCTC Rail Connect	Travel and tickets	One berth sold for different legs of a train journey	A Tatkal booking rush at opening time
+1	bookmyshow	BookMyShow	Travel and tickets	Two people tapping the same last seat	What happens when payment returns after the hold expires
+1	amazon	Amazon	Shopping and marketplaces	One cart splitting into three parcels	Tracing a return from doorstep to refund
+1	telegram	Telegram	Messaging	A file downloaded on three devices	One announcement delivered to a huge channel
+1	uber	Uber	Maps and rides	Two riders requesting the same driver	How a trip price updates after a new stop
+1	google-search	Google Search	Search, email and files	How a new webpage becomes a search result	How a typo changes a query before you finish typing
+1	phonepe	PhonePe	Payments and finance	A payment stuck on pending while both banks catch up	How a QR code finds the right merchant
+1	zomato	Zomato	Food and delivery	An order reaching the kitchen and a rider	Why the delivery time jumps after checkout
+1	jiohotstar	JioHotstar	Video and live streaming	A million fans joining at the first ball	Why your neighbour sees the wicket first
+2	tiktok	TikTok	Social networks	The next swipe before the video loads	One sound reused across a million clips
+2	google-pay	Google Pay	Payments and finance	Two friends scanning the same payment request	A bill reminder that disappears after payment
+2	swiggy	Swiggy	Food and delivery	Two orders travelling on one bike	How a restaurant pauses incoming orders
+2	gmail	Gmail	Search, email and files	What happens during Undo Send	Finding a decade-old attachment with a few words
+2	blinkit	Blinkit	Food and delivery	Why moving the delivery pin changes the shop	A missing item discovered during packing
+2	x	X	Social networks	A goal announcement reaching millions of timelines	How a hashtag starts trending locally
+2	gemini	Gemini	AI products	Turning a camera view into a spoken answer	Finding one moment in a long uploaded video
+2	google-docs	Google Docs	Work and collaboration	Two people typing in the same sentence	Restoring a paragraph after hundreds of edits
+2	claude	Claude	AI products	A change in chat appearing in a live Artifact	How to locate a paragraph inside a large project
+2	reddit	Reddit	Social networks	A comment thread that branches thousands of times	How a new post climbs past an older one
+2	truecaller	Truecaller	India and live events	A name appearing before you answer a call	How a number accumulates spam reports
+2	shazam	Shazam	Music and audio	Recognising a song over café noise	Matching a clip recorded offline once the network returns
+2	linkedin	LinkedIn	Social networks	How two people discover a mutual connection	How one job reaches a matching candidate
+2	rapido	Rapido	Maps and rides	Matching a bike captain across a busy junction	What happens when a captain cancels mid-pickup
+2	google-drive	Google Drive	Search, email and files	A large upload interrupted at 99 percent	What changes when a file owner revokes access
+2	google-chrome	Google Chrome	Search, email and files	Opening a hundred tabs on limited memory	A bookmark appearing on your other computer
+2	pubg-mobile	PUBG Mobile	Games and communities	Keeping distant players in sync while a vehicle moves	Two players reaching the same item
+2	zepto	Zepto	Food and delivery	Which warehouse gets your basket	How pickers could shorten a walk through the aisles
+2	airbnb	Airbnb	Travel and tickets	Two travellers requesting overlapping nights	How moving the map changes the home results
+2	flipkart	Flipkart	Shopping and marketplaces	A flash sale countdown reaching zero	Showing a delivery date before checkout
+3	google-photos	Google Photos	Search, email and files	Finding a dog among a decade of photos	Freeing phone storage without losing the cloud copy
+3	find-my	Find My	Everyday apps	How a lost device can appear while offline	Distinguishing a last known location from a live update
+3	imessage	iMessage	Messaging	One conversation shared by a Mac and iPhone	What happens when an edit arrives after the original
+3	threads	Threads	Social networks	A reply crossing into another social app	Opening a populated feed on a cold start
+3	cricbuzz	Cricbuzz	India and live events	A single ball reaching millions of scoreboards	A corrected score changing the whole over
+3	roblox	Roblox	Games and communities	A crowd of friends joining one world	A player carrying an avatar across experiences
+3	stripe	Stripe	Payments and finance	How a checkout survives a lost confirmation	What happens when payment events arrive out of order
+3	paytm	Paytm	Payments and finance	One merchant receiving money at multiple counters	A refund arriving after a failed order
+3	figma	Figma	Work and collaboration	A cursor moving on ten teammates’ screens	One component change updating many designs
+3	vercel	Vercel	Developer platforms	Two deployments competing for one production domain	A broken release rolled back while users are online
+3	where-is-my-train	Where is My Train	India and live events	Following a train through a mobile data blackout	Estimating arrival after a long unscheduled stop
+3	supabase	Supabase	Developer platforms	Two editors changing the same row live	How a returning subscriber could catch up after a disconnect
+3	zoom	Zoom	Work and collaboration	How the loudest speaker becomes the main tile	Why video can freeze while audio keeps playing
+3	minecraft	Minecraft	Games and communities	How terrain appears as a player walks	Two players mining the same block
+3	prime-video	Prime Video	Video and live streaming	How a scene reveals the actors on screen	An offline download reaching its expiry time
+3	messenger	Messenger	Messaging	Recovering chat history on a new phone	A group call that survives a network switch
+3	google-lens	Google Lens	Everyday apps	Copying a sentence from a street sign	Searching for a product from a camera crop
+3	cloudflare	Cloudflare	Developer platforms	A surprise burst of visitors hitting one webpage	Purging an old image from many locations
+3	tinder	Tinder	Everyday apps	Two right swipes turning into one match	Finding nearby profiles as you travel
+3	digilocker	DigiLocker	India and live events	An issued document appearing in your account	How a verifier checks a shared certificate
+4	perplexity	Perplexity	AI products	Following a citation back to a sentence	How several web searches can answer one question
+4	apple-maps	Apple Maps	Maps and rides	Finding the right level of a multistorey interchange	How a route survives a mobile data outage
+4	wechat	WeChat	Messaging	Opening a shop inside a chat	How a group splits a digital red packet
+4	google-meet	Google Meet	Work and collaboration	Removing background noise during a live call	Showing captions to participants in different languages
+4	firebase	Firebase	Developer platforms	Several offline edits reaching the database at once	Sending one push notification across time zones
+4	duolingo	Duolingo	Everyday apps	Keeping a streak through a time-zone change	Choosing which forgotten word to show again
+4	aadhaar	Aadhaar	India and live events	Sharing a limited set of identity details	Checking an offline QR code without a network
+4	icloud	iCloud	Search, email and files	Getting a new phone to resemble the old one	Why a full-resolution picture loads after its thumbnail
+4	notion	Notion	Work and collaboration	Dragging a block while a colleague edits it	Searching across thousands of nested pages
+4	shopify	Shopify	Shopping and marketplaces	Thousands of shoppers hitting one creator’s store	A merchant changing a price during checkout
+4	paypal	PayPal	Payments and finance	A buyer and seller seeing different currencies	Following a disputed order through the ledger
+4	meesho	Meesho	Shopping and marketplaces	Matching identical products from different sellers	How inexpensive orders get grouped for delivery
+4	slack	Slack	Work and collaboration	How a mention finds you across many workspaces	Searching a conversation from years ago
+4	pinterest	Pinterest	Social networks	Finding a chair inside a room photo	One Pin saved to thousands of boards
+4	zerodha-kite	Zerodha Kite	Payments and finance	Turning a stream of trades into a candle	How a price alert survives a closed app
+4	ticketmaster	Ticketmaster	Travel and tickets	A stadium of fans entering a waiting room	A ticket transferred minutes before entry
+4	twitch	Twitch	Video and live streaming	A live chat moving faster than you can read	Turning a stream into a shareable clip
+4	youtube-music	YouTube Music	Music and audio	Switching between a song and its music video	How an offline mix refreshes
+4	chess-com	Chess.com	Games and communities	How the clock settles a last-second move	Matching two strangers with similar ratings
+4	outlook	Outlook	Search, email and files	Spotting a free slot across busy calendars	An invitation changing after attendees already accepted
+5	espncricinfo	ESPNcricinfo	India and live events	Building a live win prediction after each ball	How one match updates a player’s career stats
+5	disney-plus	Disney+	Video and live streaming	Keeping audio tracks aligned when switching languages	A new episode appearing across time zones
+5	meta-ai	Meta AI	AI products	Invoking an assistant inside a group conversation	Changing one detail in a generated image
+5	razorpay	Razorpay	Payments and finance	One payment split across marketplace sellers	A payment link opened twice
+5	canva	Canva	Work and collaboration	Turning one design into exports of different sizes	Two teammates editing the same template
+5	flightradar24	Flightradar24	Maps and rides	One aircraft dot moving across borders	Why a flight might disappear and reappear
+5	stack-overflow	Stack Overflow	Developer platforms	A duplicate question pointing to one canonical answer	How edits to an old answer stay reviewable
+5	apple-music	Apple Music	Music and audio	Keeping lyrics in sync after a seek	Two friends editing one playlist
+5	deepseek	DeepSeek	AI products	Why a long answer arrives in pieces	What happens when many prompts have the same opening
+5	google-messages	Google Messages	Messaging	A photo sent over RCS to an offline phone	What changes when a message falls back to SMS
+5	fortnite	Fortnite	Games and communities	How a match fills before the bus takes off	A live concert playing across many game sessions
+5	makemytrip	MakeMyTrip	Travel and tickets	Why a fare can change between search and checkout	A flight cancellation reaching every passenger
+5	google-calendar	Google Calendar	Everyday apps	A recurring meeting crossing daylight saving time	A shared invitation arriving at different local times
+5	google-translate	Google Translate	Everyday apps	Replacing a sign’s text inside a live camera view	Translating on a phone in airplane mode
+5	google-flights	Google Flights	Travel and tickets	Searching hundreds of date combinations	How a fare drop becomes an alert
+5	myntra	Myntra	Shopping and marketplaces	Finding a similar outfit from one photo	Why stock can vanish when you change size
+5	clash-of-clans	Clash of Clans	Games and communities	A village attacked while its owner sleeps	Replaying a battle after it ends
+5	character-ai	Character.AI	AI products	How a character keeps its voice over a long chat	What happens when a user rewinds a conversation
+5	soundcloud	SoundCloud	Music and audio	A comment pinned to a split second of audio	Turning a long upload into a zoomable waveform
+5	groww	Groww	Payments and finance	A price chart changing for millions of phones	An order filling in several pieces
+6	microsoft-teams	Microsoft Teams	Work and collaboration	Switching an active call from laptop to phone	Finding a decision inside a meeting recording
+6	docker-hub	Docker Hub	Developer platforms	Why an image pull skips most layers	What happens when a tag starts pointing to a new build
+6	trello	Trello	Work and collaboration	Two people reordering cards in one column	A deadline triggering an automation
+6	cred	CRED	Payments and finance	Connecting several cards to one bill calendar	Why card payment and bank confirmation can arrive separately
+6	npm	npm	Developer platforms	Why one install pulls hundreds of packages	How two teams reproduce the same dependency tree
+6	booking-com	Booking.com	Travel and tickets	One hotel room listed on multiple sites	How a free cancellation reopens a date
+6	signal	Signal	Messaging	How a message reaches the right linked devices	What a disappearing message timer has to track
+6	grok	Grok	AI products	Turning a breaking story into a time-sensitive answer	How to handle conflicting live sources
+6	uber-eats	Uber Eats	Food and delivery	A group building one lunch order	When a courier reaches a restaurant too early
+6	dropbox	Dropbox	Search, email and files	Changing one line in a huge synced file	How two offline versions become a conflict
+6	pok-mon-go	Pokémon GO	Games and communities	A creature appearing at one street corner	A group joining the same raid
+6	wikipedia	Wikipedia	Search, email and files	Two volunteers editing the same paragraph	How a breaking news edit reaches readers worldwide
+6	waze	Waze	Maps and rides	One driver reporting a hazard to the next hundred	When an old road alert should disappear
+6	myjio	MyJio	India and live events	How a data balance catches up with a stream	When a recharge becomes an active plan
+6	postman	Postman	Developer platforms	Turning a saved request into a scheduled check	How a mock API works before the backend exists
+6	redbus	redBus	Travel and tickets	How the seat map stays in sync across sellers	Tracking a bus after it leaves the depot
+6	ola	Ola	Maps and rides	How a driver’s location reaches a waiting passenger	A scheduled cab approaching pickup time
+6	notebooklm	NotebookLM	AI products	Turning several documents into an audio discussion	Jumping from an answer to the exact supporting passage
+6	steam	Steam	Games and communities	Millions of downloads on launch day	A save file changing on two computers
+6	free-fire	Free Fire	Games and communities	How a shrinking zone stays consistent	Rejoining a live match after a network drop
+7	gitlab	GitLab	Developer platforms	A pipeline that runs only the affected jobs	How a runner picks up a waiting job
+7	hinge	Hinge	Everyday apps	Attaching a like to one exact profile prompt	How to keep removed profiles out of a new batch
+7	crunchyroll	Crunchyroll	Video and live streaming	A new episode dropping in many countries	How subtitles stay aligned after a seek
+7	jira	Jira	Work and collaboration	Moving one issue across multiple boards	What happens when two workflow rules fire together
+7	bigbasket	BigBasket	Food and delivery	Two families choosing the last delivery slot	An out-of-stock substitution changing the bill
+7	microsoft-copilot	Microsoft Copilot	AI products	An email becoming a suggested reply	Keeping a work search within a user’s permissions
+7	grab	Grab	Maps and rides	Switching from a ride to a food order on one map	How a busy pickup zone assigns meeting points
+7	airtel	Airtel	India and live events	One family plan shared across several SIMs	How an outage report reaches the right local team
+7	onedrive	OneDrive	Search, email and files	Opening a file that looks local but lives online	Restoring a folder after a mistaken bulk edit
+7	clash-royale	Clash Royale	Games and communities	Both players dropping a card at once	How an arena stays playable on uneven connections
+7	audible	Audible	Music and audio	Keeping your place across two devices	Downloading one chapter on a weak connection
+7	mcdonalds	McDonald’s	Food and delivery	A mobile order appearing on a kitchen display	Redeeming the same reward at two kiosks
+7	ebay	eBay	Shopping and marketplaces	Two bids arriving in the final second	How an automatic bid wins below its maximum
+7	bumble	Bumble	Everyday apps	A match countdown across two time zones	A messaging window extended just before expiry
+7	dominos	Domino’s	Food and delivery	A pizza moving from oven to delivery tracker	How an address selects a store
+7	strava	Strava	Everyday apps	How a bike ride becomes a segment ranking	Why two watches record different distances
+7	jiosaavn	JioSaavn	Music and audio	Matching a song title typed in a different script	Building radio from a single track
+7	doordash	DoorDash	Food and delivery	Matching a driver to food that is still cooking	Predicting the wait at a busy restaurant
+7	apple-tv	Apple TV	Video and live streaming	Moving a movie from a phone to a television	Finding a scene by its dialogue
+7	wise	Wise	Payments and finance	Tracking one cross-border transfer	What happens when an exchange-rate quote expires
+8	bluesky	Bluesky	Social networks	How a post travels between servers	Two custom feeds built from the same posts
+8	line	LINE	Messaging	Sending a sticker across languages	A shop broadcasting one coupon to followers
+8	viber	Viber	Messaging	Handing a call from phone to desktop	How a community handles a sudden flood of replies
+8	sonyliv	SonyLIV	Video and live streaming	A viewer switching between two live matches	How a live match becomes a replay
+8	bilibili	Bilibili	Video and live streaming	Thousands of timed comments flying across a video	What happens to those comments when you rewind
+8	amazon-music	Amazon Music	Music and audio	Asking a speaker to play an ambiguous song title	Keeping multiple rooms in time
+8	pocket-fm	Pocket FM	Music and audio	Unlocking the next audio episode on two phones	Restoring a listener’s place after reinstalling
+8	bandlab	BandLab	Music and audio	Layering a remote collaborator’s recording over a beat	Restoring yesterday’s version of a song
+8	lyft	Lyft	Maps and rides	How two riders can share a route	Recalculating pickup time after a wrong turn
+8	indrive	inDrive	Maps and rides	Several drivers offering a price for one ride	What happens when the chosen driver goes offline
+8	instacart	Instacart	Food and delivery	Approving a replacement from inside the supermarket	How produce sold by weight changes the final total
+8	agoda	Agoda	Travel and tickets	Comparing the same room across currencies	A late hotel confirmation arriving after a retry
+8	expedia	Expedia	Travel and tickets	Combining a hotel and flight into one booking	What to do when only half the trip confirms
+8	etsy	Etsy	Shopping and marketplaces	One handmade item selling to a global audience	Matching a custom search to a small seller
+8	aliexpress	AliExpress	Shopping and marketplaces	A package switching carriers at a border	Combining different sellers’ goods for delivery
+8	walmart	Walmart	Shopping and marketplaces	How a store pickup slot meets shelf inventory	A barcode connecting the shelf to an online basket
+8	nykaa	Nykaa	Shopping and marketplaces	Trying a lipstick shade on a moving face	Tracking a launch across stores and the app
+8	urban-company	Urban Company	India and live events	Assigning a professional to a neighbourhood slot	Rescheduling a visit without losing the booking
+8	naukri	Naukri	India and live events	One uploaded résumé becoming searchable	How a job alert finds matching candidates
+8	samsung-health	Samsung Health	Everyday apps	Two devices counting the same walk	Turning a stream of overnight readings into a sleep chart

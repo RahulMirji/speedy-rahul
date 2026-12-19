@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product system design · 160 products · Speedy Rahul</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#171c26;--paper:#f8f7f2;--blue:#173eda;--line:#d7d8d3;--muted:#515866}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body>header,main,footer{width:min(1160px,91%);margin:auto}
+[hidden]{display:none!important}
+a{color:var(--blue);text-underline-offset:3px}
+.brand,.label,.num,small{font:600 12px/1.35 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0 17px;border-bottom:2px solid var(--ink)}
+.brand span:first-child{color:var(--blue)}
+header h1{font-size:clamp(39px,6.8vw,88px);font-weight:750;line-height:1.02;letter-spacing:-.066em;margin:32px 0 14px}
+em{font-family:Georgia,serif;font-weight:400;color:var(--blue)}
+p{margin:0}
+header p{font-size:clamp(16px,1.8vw,21px);letter-spacing:-.02em;max-width:780px}
+aside{margin:22px 0 8px;border-left:3px solid var(--blue);padding-left:14px}
+aside .label{color:var(--blue);margin-right:12px}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-bottom:15px}
+input,button,select{color:inherit;border:1px solid #b9bdbf;background:#fff;border-radius:7px;padding:12px;font:inherit;min-height:46px}
+input{flex:1;min-width:160px}button,select,summary{cursor:pointer}
+button[aria-pressed=true],button:hover{background:var(--blue);border-color:var(--blue);color:white}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#stats{font-size:14px;color:var(--muted);margin-bottom:21px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:43px 44px}
+h2{margin:0;letter-spacing:-.038em;font-size:clamp(20px,2.4vw,28px);line-height:1.16;padding:15px 0;border-bottom:1px solid var(--line);border-top:2px solid var(--ink)}
+h2 span{color:var(--blue);margin-left:12px;vertical-align:middle}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:13px;list-style:none;font-weight:600;font-size:17px;line-height:1.3;letter-spacing:-.025em;padding:12px 4px}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{color:var(--blue)}
+summary:after{content:'+';font-weight:400;font-size:20px;margin-left:auto;color:var(--blue)}
+details[open] summary:after{content:'−'}
+.num{color:var(--muted);font-weight:400}
+small{font-size:10px;color:var(--blue);text-align:right;margin-left:auto}
+
+details p{display:flex;gap:12px;padding:0 22px 10px 40px;font-size:15px}
+details p:before{content:'A';font:600 13px/1.75 ui-monospace,Menlo,monospace;color:var(--blue)}
+details p+p:before{content:'B'}
+details p:last-child{padding-bottom:18px}
+footer{border-top:2px solid var(--ink);margin-top:48px;padding:21px 0 48px;color:var(--muted);font-size:14px}
+footer p{margin-bottom:9px;max-width:880px}
+@media(max-width:780px){#grid{grid-template-columns:1fr;gap:27px}input,select{width:100%;flex:auto}button{flex:1;font-size:14px}.brand{font-size:10px}header h1{margin-top:24px}aside .label{display:block;margin-bottom:5px}summary{font-size:16px}details p{padding-left:24px}}
+@media print{nav,#stats,summary:after{display:none}#grid{display:block}details{break-inside:avoid}h2{break-after:avoid}section{margin-bottom:22px}body{background:white}}
+details[data-covered="1"] small,details strong{color:#17683b}
+details strong{display:inline-block;margin-left:6px}
+#grid.single{grid-template-columns:1fr}
+@media(max-width:780px){select{min-width:0;width:auto;flex:1 1 40%}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}input,#status{grid-column:1/-1}small{max-width:68px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span>Speedy Rahul · @@KIT@@</span><span>Product index</span></div>
+<h1>Product <em>system design</em></h1>
+<p>@@COUNT@@</p>
+<aside><span class="label">@@LABEL@@</span>@@LEAD@@</aside>
+</header>
+<main>
+<nav aria-label="Explore products" hidden>
+<input type="search" id="query" placeholder="Search products or stories" aria-label="Search products or stories">
+<select id="tier" aria-label="Priority tier"><option value="">All tiers</option></select>
+<select id="category" aria-label="Category"><option value="">All categories</option></select>
+<select id="status" aria-label="Coverage"><option value="">All products</option><option value="0">Uncovered</option><option value="1">Covered</option></select>
+<button id="expand" aria-pressed="false">Show all ideas</button>
+<button id="clear">Reset</button>
+</nav>
+<p id="stats" role="status">Select any product for both episode ideas.</p>
+<div id="grid">
+@@GRID@@
+</div>
+</main>
+<footer>
+<p>Each tier has 20 products. One generated master covers the product. The other story stays open. These are research leads. Check current reach and product behaviour before recording. Label any backend design the company has not documented as an example. The picks reflect editorial judgment. Views will vary.</p>
+<p>Audience context from <a href="https://datareportal.com/reports/digital-2027-global-overview-report">DataReportal’s global report</a> and <a href="https://sensortower.com/blog/state-of-india-mobile-app-market-2026">Sensor Tower’s India report</a>.</p>
+<p>Start the Instagram episode with Meta’s engineering notes on <a href="https://engineering.fb.com/2022/11/04/video-engineering/instagram-video-processing-encoding-reduction/">video encoding</a> and <a href="https://engineering.fb.com/2025/05/21/production-engineering/journey-to-1000-models-scaling-instagrams-recommendation-system/">recommendations</a>.</p>
+</footer>
+<script>
+const byId=id=>document.getElementById(id);
+const query=byId('query'),category=byId('category'),tier=byId('tier'),coverage=byId('status'),expand=byId('expand');
+const sections=[...document.querySelectorAll('section')];
+for(const section of sections) tier.add(new Option('Tier '+section.dataset.tier,section.dataset.tier));
+for(const name of [...new Set([...document.querySelectorAll('details')].map(row=>row.dataset.category))].sort()){
+ category.add(new Option(name,name));
+}
+let expanded=false;
+function update(){
+ const term=query.value.trim().toLowerCase();
+ let count=0,groups=0;
+ for(const section of sections){
+  let visible=0;
+  for(const row of section.querySelectorAll('details')){
+   const matches=(row.dataset.category+' '+row.textContent).toLowerCase().includes(term);
+   row.hidden=!!((tier.value&&tier.value!==section.dataset.tier)||
+    (category.value&&category.value!==row.dataset.category)||
+    (coverage.value&&coverage.value!==row.dataset.covered)||!matches);
+   if(!row.hidden) visible++;
+   row.open=!row.hidden && expanded;
+  }
+  section.hidden=visible===0;
+  if(visible)groups++;
+  count+=visible;
+ }
+ byId('grid').classList.toggle('single',groups===1);
+ expand.textContent=expanded?'Hide ideas':'Show all ideas';
+ expand.setAttribute('aria-pressed',String(expanded));
+ byId('stats').textContent=count ? count+' of 160 products · '+(count*2)+' episode ideas. Select a product to see both ideas.' : 'No matches. Try a different keyword or reset the filters.';
+}
+query.addEventListener('input',()=>{expanded=!!query.value.trim();update()});
+for(const filter of [category,tier,coverage])filter.addEventListener('change',update);
+expand.onclick=()=>{expanded=!expanded;update()};
+byId('clear').onclick=()=>{category.value=tier.value=coverage.value=query.value='';expanded=false;update();query.focus()};
+document.querySelector('nav').hidden=false;update();
+</script>
+</body>
+</html>

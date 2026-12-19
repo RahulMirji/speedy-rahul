@@ -77,11 +77,16 @@ def snapshot(db):
     return db
 
 @contextmanager
-def edit():
+def locked():
     state=state_path()
     state.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with (state.parent/'series.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        yield state
+
+@contextmanager
+def edit():
+    with locked() as state:
         db = read()
         previous = json.dumps(db, sort_keys=True)
         yield db
@@ -120,14 +125,26 @@ def pitch(title, pillar=None):
         db['pitch'] = title.strip()
     return view(db)
 
-def record(key, title, pillar, filename, sha, baseline=False):
+def record(key, title, pillar, filename, sha, baseline=False, *, design=None):
     """Track only one entry per episode, even for renamed or revised exports."""
     key = identity(key)
     title = title.strip()
     if not title:
         raise ValueError('A completed episode needs a title')
+    if design is not None:
+        from products import validate_key
+        validate_key(design, pillar)
+        if baseline:
+            raise ValueError('Previous releases cannot seed the product series')
     with edit() as db:
         for e in db['history']:
+            if e['id'] == key and e.get('design') != design:
+                raise ValueError('This episode ID already belongs to a different story. Preserve series.design on revisions.')
+            if design is not None:
+                if e['id'] != key and e.get('design') == design:
+                    raise ValueError(f"Use the original series.id {e['id']} for this product revision")
+                if sha in e['versions'] and e.get('design') != design:
+                    raise ValueError('This master already belongs to a different story')
             if sha in e['versions']:
                 return 'identical master already recorded'
         for e in db['history']:
@@ -143,9 +160,11 @@ def record(key, title, pillar, filename, sha, baseline=False):
         counted = not baseline and pillar in db['order']
         entry = dict(id=key,title=title,pillar=pillar,file=filename,versions=[sha],
                      created=datetime.now(timezone.utc).isoformat(timespec='seconds'),counted=counted)
+        if design is not None:
+            entry['design'] = design
         if counted:
             entry.update(cycle=db['cycle'],slot=db['next']['slot'])
-            if pillar == db['next']['pillar']:
+            if pillar == db['next']['pillar'] and design is None:
                 entry['pitch'] = db['next']['idea'] or ''
                 db.pop('pitch',None)
                 db.pop('pitch_pillar',None)
@@ -175,7 +194,7 @@ def register(source, dest, checksum, *, pillar=None, episode=None, title=None):
     if not category:
         raise ValueError('Library copy saved. Rerun archive_video.py with --pillar and --episode-id to complete tracking.')
     result = record(key, title or meta.get('title') or data.get('app') or stem,
-                    category, dest.name, checksum.hex())
+                    category, dest.name, checksum.hex(), design=meta.get('design'))
     return result
 
 if __name__=='__main__':

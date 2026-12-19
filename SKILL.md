@@ -1,9 +1,11 @@
 ---
 name: speedy-rahul
-description: "Rahul Mirji’s developer videos, scripts, topic research, 3D demos, captions, recuts and series tracking. Default to Insta-Kit for Facebook and Instagram Reels. Choose YouTube-Kit for explicit YouTube tutorials and long-form uploads. In this series design [app] means a researched explainer. Exclude ordinary product implementation."
+description: "Rahul Mirji’s developer videos, scripts, topic research, 3D demos, captions, recuts and series tracking. Default to Insta-Kit for Facebook and Instagram Reels. Choose YouTube-Kit for explicit YouTube tutorials and long-form uploads. Use the Let's Design product system design queue for tiers, progress and design [app] explainers. Exclude ordinary product implementation."
 ---
 
 # Speedy Rahul
+
+Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. Preserve genuine source footage. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
 
 ## Choose one kit before researching or writing
 
@@ -16,6 +18,12 @@ Resolve this file through symlinks. Set S to the directory holding this file. Ke
 | Both formats explicitly requested | Each kit in its own project | Share research and original evidence. Recompose the shots, script, CTA, captions and ending for each destination. |
 
 A YouTube link, reference clip, API, product or competitor is a subject or source. “Design YouTube” is still an Insta-Kit Reel. “Design YouTube for my YouTube channel” uses YouTube-Kit. “Go build it” inherits the chosen draft. Respect explicit length, format and scope. X is deferred. Do not route requests for X posts to a video workflow.
+
+## Research and product system design
+
+Require fresh [web research](references/research.md#mandatory-search-for-each-new-video) for every new video in either kit, before the pitch or script. Verify material changes before production. A list or progress check needs no new episode research.
+
+For “Let's Design”, product system design, tiers, or “next app”, follow the [product series prompt](references/product-design.md) and run `python3 "$S/scripts/products.py"`. The series starts with Instagram, independent of older Day lessons and the general rotation. Check progress before choosing. Keep the requested scope. Planning alone never triggers production. For product explainers, [follow the same item through the interface and bring the named layer forward](references/product-design.md#follow-the-action-and-bring-the-named-layer-forward) at the corresponding voice cues.
 
 ## Shared editorial direction
 

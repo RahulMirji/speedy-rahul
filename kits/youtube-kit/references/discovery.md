@@ -8,7 +8,7 @@ Run a live scan whenever Rahul asks for the next YouTube video, even if the queu
 2. Search today in Rahul’s local time, then the last 24–72 hours and the past week. Record the date, zone, original event time and check time. Separate launch, announcement, rollout and general access. Search the original sources below across all categories before narrowing the choice. A breaking release can outrank the next scheduled idea.
 3. Open primary sources and independent evidence. A post repeating a press release counts as the same source. Check developer discussions, issue reports, recent demonstrations and related searches. A launch only hours old can qualify on confirmed availability and a strong reproducible result before view data accumulates. Label early interest as such.
 4. Compare at least three credible options when available, including the strongest new event, a hands-on experiment and a durable alternative. If one launch clearly matters most, compare three angles on it. A major confirmed launch with a useful demo gets same-day priority. If a launch is still inaccessible, report what is available and test a reachable alternative, or choose the next provable story.
-5. If live search is unavailable, disclose the gap. Give a provisional evergreen choice only when useful. Avoid presenting a saved lead as current news. No background monitoring, scheduling or uploading follows from this research instruction.
+5. If live search is unavailable, disclose the gap and retry with accessible sources. Hold the recommendation, script and production until the mandatory search succeeds. No background monitoring, scheduling or uploading follows from this research instruction.
 
 ## Search across these areas
 

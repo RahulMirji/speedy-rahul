@@ -28,7 +28,7 @@ function detail(x,y,w,h,content,{zoom=1,fx=.5,fy=.5}={}){
 function phone(x,y,w,h,content,{zoom=1,fx=.5,fy=.5}={}){
   if(w>=h||zoom<1)throw Error('Use portrait dimensions and a valid inner focus');
   const dx=(1-zoom)*(w-24)*clamp(fx),dy=(1-zoom)*(h-24)*clamp(fy);
-  return '<div class="shell" data-guard style="'+pos(x,y,w,h)+'"><div class="glass"><div class="inside" style="transform:translate('+dx+'px,'+dy+'px) scale('+zoom+')">'+content+'</div></div></div>';
+  return '<div class="shell" data-device="iPhone 18 Pro Max" data-guard style="'+pos(x,y,w,h)+'"><div class="glass"><div class="inside" style="transform:translate('+dx+'px,'+dy+'px) scale('+zoom+')">'+content+'</div></div></div>';
 }
 function route(a,b,p,color,curve=0,token=''){
   const x=lerp(a[0],b[0],p), y=lerp(a[1],b[1],p)-curve*4*p*(1-p);

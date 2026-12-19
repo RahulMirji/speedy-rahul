@@ -5,9 +5,13 @@ description: "Use for Speedy Rahul’s explicit YouTube long-form requests, incl
 
 # YouTube-Kit
 
+Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. Preserve genuine source footage. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
+
 Help a developer decide what is worth trying today and show them how to do it. Before recommending the next video, check what changed today. For a tutorial, say what the viewer will be able to do, introduce the tool and show it working before installation.
 
 Resolve symlinks. Set S to the speedy-rahul directory two levels above the resolved kit folder. On Rahul's machine use `S="$HOME/.codex/skills/speedy-rahul"`. Set K to `"$S/kits/youtube-kit"`. Share rendering, voice, evidence and assets with Speedy Rahul. This kit owns long-form story, pacing, presentation and ending.
+
+Apply [mandatory live search](../../references/research.md#mandatory-search-for-each-new-video) before each new video, including user-selected subjects. For explicit product system design episodes, use the [product series prompt](../../references/product-design.md) with `--kit youtube-kit`. Preserve the landscape rules, duration and separate history below.
 
 ## Match the request
 

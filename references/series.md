@@ -8,6 +8,8 @@ Build trust through things the audience can reproduce. Each episode should leave
 
 ## Pick the ledger first
 
+For a product system design request use [Let's Design](product-design.md) to choose the next product and angle, even when the next general slot is different. Read the ordinary ledger to choose a fresh release ID. Keep the product episode number separate. A completed product story counts toward its own series even if it falls outside the current systems quota. Skip the general pitch replacement step for these requests.
+
 The default commands below operate on Insta-Kit. Facebook and Instagram share one short-form episode. For explicit YouTube long-form, append `--kit youtube-kit` to every series command, including pitch, status and history. The YouTube kit uses the same creator priorities and 4/3/2/1 proportions in its own ten-video cycle. It reads its leads from [YouTube research seeds](../kits/youtube-kit/assets/topics.json) and keeps state under private/youtube/. Check [the YouTube build guide](../kits/youtube-kit/references/production.md) for long-form setup, publishing materials and release checks. Avoid treating existing untracked draft directories as posted work.
 
 ## Start from the current release

@@ -175,6 +175,9 @@ def main():
             print(f'Prepared {path}. Research the topic and author plan.json, sources.md and draw.js.')
             return
     plan=load(path/'plan.json')
+    if args.step in ('voice','render'):
+        from products import check_sources
+        check_sources(path,plan)
     from series import KITS
     require(plan.get("kit",KITS[0]) in KITS,"Unknown kit in plan.json")
     wide=plan.get("kit")=="youtube-kit"
