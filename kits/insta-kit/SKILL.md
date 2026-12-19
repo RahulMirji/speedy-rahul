@@ -21,6 +21,8 @@ For **Let’s Design Reels**, follow the Instagram episode’s developer-first s
 
 ## Match the picture to the narration
 
+Use [fast cuts within one action and a steady view of its result](../../references/direction.md#cut-on-action-and-hold-the-result). Plan the edit, camera, lighting and contact sound with the spoken cue. The 10–20 second story rhythm governs new stakes. Cut as soon as the next view explains more, even within a sentence.
+
 When explaining a layer, show where it sits, ease it forward on its spoken name and let the other layers recede. Show what the component does. A label changing colour alone leaves the mechanism unclear.
 
 For an action that crosses screens, stage the initiating tap inside the app. Keep the same item recognisable through the journey, show it arriving, then trigger the receiving action. Follow the [Send to Play example](../../references/product-design.md#follow-the-action-and-bring-the-named-layer-forward) when planning and reviewing a handoff. Check the sequence muted at phone size, then listen for each tap on its spoken word.

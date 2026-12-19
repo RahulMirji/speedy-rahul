@@ -43,6 +43,7 @@ These are checkpoints in the agent's work. Inspect proof/sheet-*.jpg and the rel
 
 ## Release checks
 
+- Check the [cut and reading hold](direction.md#cut-on-action-and-hold-the-result) on the encoded film. Compare the frames either side of each fast handoff, then play at normal speed muted. If the eye has to search, align the subject or widen the shot. If the result disappears too soon, reclaim frames from the approach. Listen again in mono for contact, the spoken cue and clear numbers.
 - Inspect every added label, changing counter, status, legend, invitation and reveal at phone size through its entrance, hold and exit. Reject pills, boxed data, badges, separators and floating UI bars. Restore the same information as [unboxed type](portrait.md#data-and-lower-thirds) before release. Check alignment, contrast, readability and a clear view of the evidence. Preserve the approved spoken-word outline, actual product UI and shared creator cards.
 
 - Compare a bright live shot and a dark 3D or UI shot with the [caption and vignette reference](portrait.md#captions-and-vignette). Check Plus Jakarta Sans 500 and 800, the 72 px and 82 px sizes, both handles, unshaded foreground labels and a clear center. Look for a doubled gradient on pre-rendered clips and keep the edge shading continuous at the loop.

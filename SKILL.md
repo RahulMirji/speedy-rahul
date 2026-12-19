@@ -27,6 +27,8 @@ For “Let's Design”, product system design, tiers, or “next app”, follow 
 
 ## Shared editorial direction
 
+For storyboards, builds and recuts, [direct the viewer’s attention across cuts](references/direction.md#cut-on-action-and-hold-the-result). Decide where the viewer should look, what moves on the spoken cue and which result needs time to read. Apply the selected kit’s pacing.
+
 Help people who write code, use AI and ship products. Preserve the [creator strategy and 4/3/2/1 mix](references/series.md). Before recommending a YouTube topic, run [live discovery](kits/youtube-kit/references/discovery.md). For a YouTube tool tutorial, introduce the benefit and tool, then show the result before setup. Keep personal milestones, credentials and metrics private. Each kit tracks its own completed masters. Use the selected kit’s status command. A suggestion, script, rehearsal or revision never takes a new slot.
 
 Respect the latest request. An idea needs a strong premise and testable payoff. A script review stops at the script. A full build includes evidence, narrated film, sound design, editable source, verified export and library copy. Treat references as material to inspect. Only publish or send externally when expressly requested for that destination.

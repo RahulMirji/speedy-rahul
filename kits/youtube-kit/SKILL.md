@@ -22,6 +22,7 @@ Apply [mandatory live search](../../references/research.md#mandatory-search-for-
 
 ## Direct this format
 
+- Use [matched cuts, eased close-ups and selective lighting](../../references/direction.md#cut-on-action-and-hold-the-result) for demonstrations. Hold the command, output and comparison long enough to reproduce the step. Keep the long-form story rhythm.
 - Default to 6–12 minutes, 1920 × 1080, 16:9, 30 fps. The four-minute Playwright pilot was a one-time exception.
 - **Bottom captions.** Keep the last line of spoken captions centered near (960, 952) throughout the video, including the hook and outro. The second line grows upward. Keep the upper left clear of source labels. Retain the upper-right handle. Put credits and reconstruction notes in the video description. Lay out the action and Subscribe strip above the captions. Follow the [landscape layout](references/production.md#stage-for-169) for every renderer and recut.
 - **Tool tutorials.** Make one promise in plain English. “In this video, I’ll show you a free tool that tests your app and helps you find bugs.” Name the tool and maker next. Save technical terms for the demo. Show a real result within 30 seconds, then walk through setup and recreate that result. Only quote a setup time you measured.

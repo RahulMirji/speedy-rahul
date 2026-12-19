@@ -46,6 +46,8 @@ The four openings share a composition with different starting shapes. GitHub ope
 
 ### Follow the action and bring the named layer forward
 
+Apply [the cut and lighting guide](direction.md#cut-on-action-and-hold-the-result) to the opening handoff, each layer and the return to the app. Mark what the eye follows into the next shot and what stays still to prove the result.
+
 **When a layer is named**, start with its position in the stack. Ease that same board toward the camera as its name is spoken. Dim its neighbours, keep the label readable and show the part doing its job. In WhatsApp, the Signal Protocol board lifts forward and the padlock clicks shut. Keep the opening overview and final recap easy to scan.
 
 **When the narration describes a journey**, mark the initiating gesture, the item to follow, its arrival and the resulting action in the shot notes. Preserve the item’s identity across views. Choose a path that fits the product. A map can keep the same destination pin in view as traffic changes the route.

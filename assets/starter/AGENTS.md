@@ -6,6 +6,8 @@ Read Speedy Rahul’s SKILL.md and its linked story, voice, direction, portrait,
 
 ## Match each shot to its voice cue
 
+Use the installed Speedy Rahul guide `references/direction.md`, section “Cut on action and hold the result”. In each handoff's action notes, name the object that carries across the cut, its lighting or focus change, the sound cue and the result that needs a pause.
+
 For a layered explanation, mark the active component in the shot notes. Ease that layer out of the stack on its name, dim its neighbours and show it working. For an interaction, identify the control, the item that travels and the visible result. Animate the tap inside the app. Check the exported sequence muted and confirm that the item arrives before anyone acts on it. See the installed Speedy Rahul product guide for the WhatsApp example.
 
 ## Keep the series in sequence

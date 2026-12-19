@@ -11,6 +11,28 @@ Use this check for new productions, revisions, trims, sound edits and caption pa
 3. Play with sound. Match the word, contact and reaction. Preserve silence during a test if a hit would give the answer away. A clear hold earns its time when the audience is doing something.
 4. Put the choice and the viewer-visible result in the existing shot notes. Inspect the encoded cut. Fix and recheck any screen that loses its purpose or merely repeats the last one. Respect locks and narrow edits. Never manufacture proof or promise a view count.
 
+## Cut on action and hold the result
+
+Before animating, use the existing beat's `action` or shot notes to specify the object, spoken cue, change of view, sound and readable end state. A new caption alone needs no camera move. When a scene drags, shorten the approach first. Keep the moment when viewers can verify what changed.
+
+1. **Cut through a familiar action.** Try a wide view, a tight cut at contact and the result. Keep the subject near the same screen position and moving in the same direction across the cut. A new location or actor may need a wider view first. Prefer a direct cut to a full-screen flash. Save a change of light for a meaningful event, such as power returning.
+2. **Ease toward one target.** Let a press compress before release. Accelerate through the middle of a push and decelerate into the detail. A secondary part can settle a few frames later. For 3D, move the camera or the named part so depth changes naturally. For an app, anchor the zoom on the control inside the clipped screen. Keep the shell, chrome and editorial overlay steady. Preserve constant speeds when comparing travel times.
+3. **Light the decision.** Shape a physical object with a broad side key, weaker fill and a narrow rim where edges merge. Ground it with a contact shadow. As the active layer moves forward, lower the contrast of its neighbours. In real UI preserve native colours. Use framing, line weight and position to isolate the change. Test at phone size in grayscale. Keep both values equally readable during a comparison.
+4. **Give sound a job.** Put the strongest contact sound on the actual change. Let a sound from the next view lead the cut (J-cut), or let the previous sound decay into it (L-cut). Keep names and numbers clear. Drop redundant whooshes and listen in mono. A silent comparison can give the viewer space to decide.
+
+At 30 fps, try 3–4 frames of anticipation, a 12–18 frame eased push and 12–18 steady frames for a simple result. Adapt to the spoken word, distance and weight. Give code, choices and arithmetic longer. Keep the camera still while the viewer compares. Avoid overshooting numerical values or moving every layer at once.
+
+### Two edits from the WhatsApp study
+
+| Beat | What to keep or try | How to check it |
+| --- | --- | --- |
+| Send to Play | In V2 the same thumbnail travelled for 0.97 s, then rested in the incoming bubble for 0.49 s before Play. Trim the approach to Send first. Preserve the landing. | On mute, identify the sender, recipient and moment the video becomes playable. |
+| Signal Protocol | V2 used pale transitions about 2.12 s apart. Try cutting directly into the lock close-up, then match the silver key to the next view. Carry the latch sound over the exit. | Step across each cut. The eye can stay on the key. The lock has closed before the next explanation. |
+
+These are editing observations and proposed changes. They establish no watch-time effect. To test pace, compare a continuous move with matched cuts. Hold the hook, voice, captions, runtime and outcome fixed. Check both continuation past the decision and whether viewers can explain it. Avoid inferring causation from separate posts.
+
+For background, see [related and unrelated cuts](https://journals.sagepub.com/doi/10.1177/009365093020001001), [animation principles in 3D](https://users.cs.northwestern.edu/~animation/Lasseter_1987.pdf), [Disney lighting](https://www.disneyanimation.com/process/lighting/) and [Walter Murch on sound](https://transom.org/2005/walter-murch/).
+
 ## Reference studies
 
 These are studies of the supplied films' staging. Their product claims need independent verification for any new episode. Their pacing informs decisions. The timings below describe the originals.
