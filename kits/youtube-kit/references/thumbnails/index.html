@@ -1,0 +1,1529 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumbnail study · Rahul Mirji</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f7f2;color:#161819;margin:0 auto;padding:26px 4vw 60px;max-width:1490px;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+:root{--ink:#161819;--accent:#304ad9;--muted:#555a64;--rule:#dadcd8;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+button{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0}
+button:hover{color:var(--accent)}button:focus-visible,.stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mast,.toolbar,.split,.eyebrow,.labels,.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:14px;letter-spacing:.04em;font-weight:750}.mark{width:29px;height:20px;background:var(--accent);border-radius:6px;display:grid;place-items:center}.mark:after{content:'';border-left:8px solid white;border-block:5px solid transparent;margin-left:2px}
+.mast{border-bottom:1px solid var(--rule);padding-bottom:16px}.caps,.pill,small,th,.eyebrow,.small{font:600 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.mast span:last-child,.small,small{color:var(--muted)}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{letter-spacing:-.045em;line-height:1.06}
+h1{font-size:clamp(34px,4.3vw,64px);margin:24px 0 12px;font-weight:780}.intro{color:var(--muted);max-width:76ch;margin-bottom:23px}
+nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:13px;padding-bottom:23px;border-bottom:1px solid var(--rule)}
+nav button img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;border-radius:8px}
+nav button span{display:block;text-align:left;font-weight:650;font-size:13px;white-space:nowrap;margin:10px 0 0}
+nav button b{font:500 11px var(--mono);padding-right:5px;color:#777}
+nav button[aria-pressed=true] img{outline:3px solid var(--accent);outline-offset:3px}nav button[aria-pressed=true] span,nav button[aria-pressed=true] b,.eyebrow{color:var(--accent)}
+.main{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(320px,1fr);gap:clamp(22px,3vw,60px);margin:24px 0 7px;align-items:start}
+.toolbar{margin-bottom:14px}.tabs{display:inline-flex;border-radius:9px;background:#e8eae6;padding:3px;gap:3px;flex-shrink:0}.tabs button{border-radius:7px;padding:6px 13px;font-size:13px;font-weight:600}.tabs button[aria-pressed=true]{background:var(--ink);color:white}
+.stage{position:relative;width:100%;background:white;line-height:0;isolation:isolate;outline:1px solid #17171715}
+.stage>img{width:100%;display:block}.stage svg{height:100%;width:100%;position:absolute;inset:0;pointer-events:none;overflow:visible}
+#loupe{position:absolute;width:152px;height:152px;border:3px solid #fff;border-radius:50%;box-shadow:0 2px 16px #0005;pointer-events:none;background:#111}
+.hint{min-height:34px;color:var(--muted);font-size:13px;display:flex;gap:9px 16px;flex-wrap:wrap;align-items:center;margin:7px 0}
+.hint b{font-family:var(--mono);color:#101115}.hint span{display:inline-flex;align-items:center;gap:5px}
+i{display:inline-block;width:12px;height:12px;border:1px solid #0002;border-radius:3px;vertical-align:middle}
+aside{padding-top:5px}.eyebrow{margin-bottom:14px}.arrow{font:500 18px/1 -apple-system,Arial;padding:5px 10px;border:1px solid #bbb;border-radius:7px;min-width:34px}
+h2{font-size:clamp(30px,3.5vw,50px);margin-bottom:15px}aside p{font-size:17px;color:#424549;line-height:1.45}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:21px 0 15px;border-block:1px solid var(--rule);padding:15px 0}.specs strong{display:block;font-size:clamp(22px,2.2vw,31px);font-weight:670;letter-spacing:-.04em}.specs small{font-size:10.5px}
+#mini{display:block;width:160px;height:90px;object-fit:cover;box-shadow:0 0 0 1px #1618190c}
+.phone{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.phone p{flex:1 1 120px;color:var(--muted);font-size:13px}.phone small{color:var(--ink);display:block;margin-bottom:4px}
+.copy{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;margin-top:23px}
+h3{font-size:25px;margin:7px 0 10px}article{border-top:1px solid var(--rule);padding-top:14px}
+article p{font-size:16px;line-height:1.58;color:#414450}
+section{margin:35px 0 0}.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(103px,1fr));gap:10px}
+.palette button{text-align:left;font-size:13px;font-weight:600}.palette i{display:block;width:100%;height:49px;margin-bottom:6px;border-radius:7px}.palette code{display:block;color:var(--muted);font:12px var(--mono);margin-top:5px}
+.table{overflow:auto;margin-top:13px}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:10px 13px;border-bottom:1px solid var(--rule)}td{font:14px var(--mono)}th{color:var(--muted)}td:first-child,th:first-child{text-align:left;padding-left:0}td:first-child{font-family:inherit;font-weight:650}
+details{border-top:1px solid #bbbfbe;margin-top:25px;padding-top:15px;font-size:14px}details p{margin:9px 0;max-width:95ch}summary{cursor:pointer;font-weight:650}
+@media(max-width:980px){nav{display:flex;overflow-x:auto;padding:5px 5px 18px}nav button{flex:0 0 124px}.main{grid-template-columns:1fr}aside{padding-top:0}.split,.toolbar{flex-wrap:wrap}.mast span:last-child{display:none}.copy{grid-template-columns:1fr;gap:17px}.tabs button{padding:6px 9px}.main{gap:6px}aside p{font-size:16px}.specs{margin:15px 0}.hint{line-height:1.4}body{padding-top:17px}h1{margin-top:18px}#loupe{width:114px;height:114px}}
+</style></head>
+<body>
+<header class="mast"><div class="brand"><span class="mark"></span>RAHUL MIRJI &nbsp; / &nbsp; YOUTUBE KIT</div><span class="caps">08 references &nbsp; · &nbsp; 1,267,228 pixels</span></header>
+<h1>Thumbnail study</h1>
+<p class="intro">Pick a reference. Compare the lettering, eye line and product placement, then check what survives at phone size.</p>
+<nav aria-label="Reference photos" id="nav"></nav>
+<main class="main">
+<figure><div class="toolbar"><div class="tabs" id="modes"><button data-v="clean">Original</button><button data-v="guides">Guides</button><button data-v="pixels">Pixels</button></div><small id="dims"></small></div>
+<div class="stage" id="stage" tabindex="0" aria-label="Reference. In Pixels mode move the pointer or use the arrow keys for individual pixels."><img id="shot" alt=""><svg id="guide" aria-hidden="true"></svg><canvas id="loupe" hidden width="189" height="189"></canvas></div>
+<figcaption id="hint" class="hint" aria-live="polite"></figcaption></figure>
+<aside><div class="eyebrow"><span id="key"></span><div><button aria-label="Previous reference" id="prev" class="arrow">‹</button> <button aria-label="Next reference" id="next" class="arrow">›</button></div></div>
+<h2 id="title"></h2><p id="reason"></p>
+<div class="specs" id="spec"></div>
+<div class="phone"><img id="mini" alt="Phone-size preview"><p><small>160 × 90 check</small>Can you read the main words and identify the object in a glance?</p></div>
+</aside></main>
+<div class="copy" id="notes"></div>
+<section><h3>Color samples</h3><p class="hint">Letter colors show median ink. Select a 5 × 5 sample to inspect its location.</p><div class="palette" id="palette"></div></section>
+<section><div class="split"><h3>Placement &amp; scale</h3><div class="tabs" id="units"><button data-v="px">Source px</button><button data-v="ratio">Art %</button><button data-v="wide">1920 × 1080</button></div></div>
+<div class="table"><table><thead><tr><th>Element</th><th>Left</th><th>Top</th><th>Width</th><th>Height</th><th>Ink</th></tr></thead><tbody id="rows"></tbody></table></div><p class="hint" id="basis"></p></section>
+<details><summary>How the measurements work</summary>
+<p id="stats"></p>
+<p>Source coordinates start at the top left of the supplied screenshot. The art window removes the captured margins and visible progress rows. The timer rectangle is excluded from the color counts. Rounded corners may include a few edge pixels. Never include the player interface in a new cover.</p>
+<p>Head, eye and object positions are visual estimates. Letter bounds are the outermost selected pixels in hand-marked text regions. Ink is the share of that box that met the color test, including any similarly colored edges. The arch in reference 04 makes its ink coverage unusually low. Its box height differs from a flat capital height.</p>
+<p>Approximate sRGB channels run from 0 to 255. The first screenshot uses sRGB and the other seven use Display P3. Brightness uses weights 0.2126, 0.7152 and 0.0722 for red, green and blue. Dark pixels fall below 60. Bright pixels exceed 210. Letter swatches show channel medians of the selected ink. The loupe reports a single browser-decoded sRGB pixel, which can vary slightly by device.</p>
+<p>For new artwork use the relative positions as starting points, preserving object proportions. Keep key details out of the lower-right fifth and bottom 5%. Use the references for design. Their product, pricing and performance claims require separate verification.</p></details>
+<canvas hidden id="source"></canvas>
+<script id="data" type="application/json">[
+  {
+    "art": [
+      6,
+      2,
+      498,
+      268
+    ],
+    "ui": [
+      413,
+      230,
+      490,
+      268
+    ],
+    "head": [
+      19,
+      2,
+      217,
+      240
+    ],
+    "eyes": [
+      99,
+      111,
+      161,
+      116
+    ],
+    "type": [
+      "OpenAI",
+      "SKYDIVE",
+      "Live Demo"
+    ],
+    "items": [
+      [
+        294,
+        143,
+        415,
+        266,
+        "Live demo mark"
+      ]
+    ],
+    "samples": [
+      [
+        459,
+        21
+      ],
+      [
+        234,
+        168
+      ],
+      [
+        453,
+        188
+      ],
+      [
+        354,
+        205
+      ],
+      [
+        367,
+        172
+      ]
+    ],
+    "name": "01-live-demo",
+    "all": 134000,
+    "w": 500,
+    "h": 268,
+    "processed": 127946,
+    "white": 25.4,
+    "dark": 9.3,
+    "vivid": 52.9,
+    "median": 155,
+    "zones": [
+      {
+        "box": [
+          293,
+          12,
+          417,
+          41
+        ],
+        "ink": 1055,
+        "median": "#e8fdfe"
+      },
+      {
+        "box": [
+          223,
+          46,
+          486,
+          105
+        ],
+        "ink": 9836,
+        "median": "#f6f36c"
+      },
+      {
+        "box": [
+          287,
+          111,
+          422,
+          131
+        ],
+        "ink": 867,
+        "median": "#e5fdfe"
+      }
+    ],
+    "patches": [
+      [
+        459,
+        21,
+        "#2f6cf3"
+      ],
+      [
+        234,
+        168,
+        "#67b5f9"
+      ],
+      [
+        453,
+        188,
+        "#3274f3"
+      ],
+      [
+        354,
+        205,
+        "#123074"
+      ],
+      [
+        367,
+        172,
+        "#8eddf7"
+      ]
+    ],
+    "title": "Live demo",
+    "tag": "OpenAI · Skydive",
+    "patch": [
+      "Outer blue",
+      "Center light",
+      "Right edge",
+      "Core",
+      "Glow"
+    ],
+    "strategy": "The name wins the first glance. The direct gaze introduces the person who will demonstrate it. The logo completes the right-hand column.",
+    "shape": "Crop the left shoulder and top of the hair. The oversized head ends just before the first yellow letter. The head is about 40% wide, while the light shirt spreads to about 61% of the frame at the base. Keep the screen-right shoulder below the lettering. The eyes sit almost level with the small line under the product name.",
+    "typeRule": "Center three tiers near 71% width. In the 500 × 268 screenshot the maker, name and demo cue measure 29, 59 and 20 px high. Only 5 and 6 px separate them. The condensed yellow name has 4–5 px between most letters and fills about 63% of its box with ink. Keep the small white lines softer and rounder. A tiny red dot after the demo cue is optional.",
+    "depth": "Start with saturated blue at the outside and lift the blue near the shoulder. Center the soft, pale product mark under the text with about 12 px between the cue and the mark. Preserve the dark core. A glow around the object provides separation without outlining the entire portrait. Place the mark’s identifying center left of the timer.",
+    "adapt": "For a hands-on coding demo, try “Meta” over “GLIMMER” over “30B on 16 GB?” with the real product mark. The title can explain the laptop and the test. Keep the approved photo on the left.",
+    "uiCount": 2926
+  },
+  {
+    "art": [
+      0,
+      0,
+      492,
+      269
+    ],
+    "ui": [
+      407,
+      229,
+      484,
+      269
+    ],
+    "head": [
+      316,
+      3,
+      424,
+      190
+    ],
+    "eyes": [
+      349,
+      87,
+      393,
+      87
+    ],
+    "type": [
+      "MUSE",
+      "REVIEW"
+    ],
+    "items": [
+      [
+        73,
+        98,
+        207,
+        264,
+        "Mascot"
+      ],
+      [
+        18,
+        98,
+        74,
+        148,
+        "Upper left"
+      ],
+      [
+        8,
+        161,
+        73,
+        216,
+        "Lower left"
+      ],
+      [
+        174,
+        90,
+        227,
+        132,
+        "Upper right"
+      ],
+      [
+        215,
+        126,
+        266,
+        175,
+        "Mid right"
+      ],
+      [
+        208,
+        181,
+        256,
+        222,
+        "Lower right"
+      ]
+    ],
+    "samples": [
+      [
+        22,
+        67
+      ],
+      [
+        265,
+        99
+      ],
+      [
+        459,
+        67
+      ],
+      [
+        145,
+        207
+      ],
+      [
+        94,
+        141
+      ]
+    ],
+    "name": "02-review",
+    "all": 139440,
+    "w": 498,
+    "h": 280,
+    "processed": 129268,
+    "white": 14.7,
+    "dark": 35.5,
+    "vivid": 60.8,
+    "median": 111,
+    "zones": [
+      {
+        "box": [
+          46,
+          17,
+          229,
+          49
+        ],
+        "ink": 3293,
+        "median": "#fae115"
+      },
+      {
+        "box": [
+          30,
+          53,
+          271,
+          84
+        ],
+        "ink": 4269,
+        "median": "#fafbfb"
+      }
+    ],
+    "patches": [
+      [
+        22,
+        67,
+        "#03266a"
+      ],
+      [
+        265,
+        99,
+        "#00449e"
+      ],
+      [
+        459,
+        67,
+        "#013a9d"
+      ],
+      [
+        145,
+        207,
+        "#efccb1"
+      ],
+      [
+        94,
+        141,
+        "#f8f0e2"
+      ]
+    ],
+    "title": "Hands-on review",
+    "tag": "Muse Review",
+    "patch": [
+      "Navy edge",
+      "Electric blue",
+      "Right edge",
+      "Mascot",
+      "Fur highlight"
+    ],
+    "strategy": "The face supplies emotion. A single bright mascot turns five small app icons into one connected story.",
+    "shape": "Use a real hands-to-cheeks reaction when available. Head center is near 75% width. The hands flank the eyes and bracket the mouth. Arms and torso widen the silhouette from 22% head width to roughly 53% of the picture. Leave the mouth fully visible. The elbow can pass behind the timer.",
+    "typeRule": "Stack a yellow italic product over a white italic verdict. Their visible heights are 32 and 31 px with a 4 px gap. The second line is 58 px wider. Give both a common optical center near 29% width. Use a compact dark shadow below the strokes and keep both italic slopes consistent.",
+    "depth": "Frame a luminous warm mascot with two app tiles on its left and three on its right. Their apparent widths range from 48 to 65 px. Stagger their heights, rotate each slightly and run thin cyan arcs behind them. The mascot overlaps the arcs. Its feet touch a bright blue horizon with a compact contact shadow. Keep the deep navy corners dark.",
+    "adapt": "Use this only when the video demonstrates multiple integrations. Represent the real set. If the product has no mascot, use one dominant product object instead. When the small tiles are illegible, reduce their number first.",
+    "uiCount": 3080
+  },
+  {
+    "art": [
+      0,
+      5,
+      492,
+      273
+    ],
+    "ui": [
+      407,
+      233,
+      484,
+      273
+    ],
+    "head": [
+      220,
+      79,
+      270,
+      147
+    ],
+    "eyes": [
+      238,
+      108,
+      254,
+      108
+    ],
+    "type": [
+      "MUSE",
+      "VIDEO 2"
+    ],
+    "items": [
+      [
+        117,
+        99,
+        193,
+        181,
+        "Left object"
+      ],
+      [
+        311,
+        114,
+        381,
+        183,
+        "Right object"
+      ],
+      [
+        131,
+        78,
+        365,
+        273,
+        "Sitter"
+      ]
+    ],
+    "samples": [
+      [
+        348,
+        16
+      ],
+      [
+        36,
+        118
+      ],
+      [
+        261,
+        177
+      ],
+      [
+        368,
+        241
+      ],
+      [
+        372,
+        156
+      ]
+    ],
+    "name": "03-launch",
+    "all": 137760,
+    "w": 492,
+    "h": 280,
+    "processed": 128776,
+    "white": 18.4,
+    "dark": 11.4,
+    "vivid": 31.9,
+    "median": 179,
+    "zones": [
+      {
+        "box": [
+          23,
+          28,
+          208,
+          105
+        ],
+        "ink": 8868,
+        "median": "#fafbfb"
+      },
+      {
+        "box": [
+          223,
+          28,
+          468,
+          105
+        ],
+        "ink": 10087,
+        "median": "#1466cd"
+      }
+    ],
+    "patches": [
+      [
+        348,
+        16,
+        "#74a7d8"
+      ],
+      [
+        36,
+        118,
+        "#b3ceec"
+      ],
+      [
+        261,
+        177,
+        "#17161a"
+      ],
+      [
+        368,
+        241,
+        "#57612c"
+      ],
+      [
+        372,
+        156,
+        "#1661c2"
+      ]
+    ],
+    "title": "Launch or comparison",
+    "tag": "Muse Video 2",
+    "patch": [
+      "Sky",
+      "Lower sky",
+      "Clothing",
+      "Grass",
+      "Blue tile"
+    ],
+    "strategy": "This is the exception to the close-up rule. The centered person connects two floating objects while a single huge line names the release.",
+    "shape": "Use a genuine seated or open-palms photo. The person spans about 48% of the width from hand to hand and reaches the bottom. The head is only 10% wide. Center it at x 50%, in front of the line’s lower edge. The head and hair obscure about the lower 26 px of a few letters. Preserve enough of the letters to read instantly.",
+    "typeRule": "Use one tall condensed, slightly slanted line from x 5% to 95%. The white and deep-blue halves both measure 77 px high and share a baseline. The color switch separates the name from its version. Let the head overlap only where the word stays obvious.",
+    "depth": "Balance the soft left object and glossy right tile above upturned palms, about 15% and 14% of frame width. They face forward with small opposing turns. Their bottoms sit within two pixels of each other. Keep the sky clear behind the name, place clouds low at the sides and grass near the bottom fifth. A dark shirt separates the person from sky and grass.",
+    "adapt": "Use the two props for related tools or two sides of the same launch. Avoid forcing a contest or adding “VS” without a real comparison. With only a headshot, retain the color-split lettering in a compatible portrait layout.",
+    "uiCount": 3080
+  },
+  {
+    "art": [
+      2,
+      4,
+      494,
+      272
+    ],
+    "ui": [
+      409,
+      232,
+      486,
+      272
+    ],
+    "head": [
+      290,
+      47,
+      475,
+      209
+    ],
+    "eyes": [
+      340,
+      161,
+      396,
+      169
+    ],
+    "type": [
+      "FOUND IT"
+    ],
+    "items": [
+      [
+        194,
+        114,
+        300,
+        215,
+        "Primary tile"
+      ],
+      [
+        35,
+        155,
+        108,
+        228,
+        "Outer left"
+      ],
+      [
+        122,
+        153,
+        189,
+        218,
+        "Inner left"
+      ],
+      [
+        311,
+        172,
+        377,
+        226,
+        "Inner right"
+      ],
+      [
+        402,
+        179,
+        473,
+        240,
+        "Outer right"
+      ],
+      [
+        92,
+        37,
+        249,
+        116,
+        "Pointing hand"
+      ]
+    ],
+    "samples": [
+      [
+        34,
+        22
+      ],
+      [
+        301,
+        95
+      ],
+      [
+        250,
+        201
+      ],
+      [
+        390,
+        256
+      ],
+      [
+        268,
+        118
+      ]
+    ],
+    "name": "04-discovery",
+    "all": 140436,
+    "w": 498,
+    "h": 282,
+    "processed": 128776,
+    "white": 32.9,
+    "dark": 16.1,
+    "vivid": 39,
+    "median": 179,
+    "zones": [
+      {
+        "box": [
+          60,
+          8,
+          436,
+          91
+        ],
+        "ink": 8146,
+        "median": "#f9fcfc"
+      }
+    ],
+    "patches": [
+      [
+        34,
+        22,
+        "#4398f2"
+      ],
+      [
+        301,
+        95,
+        "#c08765"
+      ],
+      [
+        250,
+        201,
+        "#e16026"
+      ],
+      [
+        390,
+        256,
+        "#e6e8f1"
+      ],
+      [
+        268,
+        118,
+        "#57bd2c"
+      ]
+    ],
+    "title": "Discovery",
+    "tag": "Found It",
+    "patch": [
+      "Sky",
+      "Warm hair",
+      "Main tile",
+      "Table",
+      "Small badge"
+    ],
+    "strategy": "The eye line, fingertip and larger orange tile all identify one choice. The two-word headline creates a question that the objects can answer.",
+    "shape": "The face peeks over the tabletop on the right. The eyes sit near y 60%, far lower than in the other close-ups. Look inward toward the hero tile. The opposite sleeve comes in from the left edge and the hand curves over the center. The fingertip stops near (247,110), only a few pixels above the winning tile.",
+    "typeRule": "Put a tall, broad white reveal behind both head and hand across about 76% of the frame. The visible bounding extent is 83 px. The letters follow a shallow arch, so this is not a uniform cap height. Keep the upper silhouettes of the words legible. A faint blue-gray edge separates them from the sky.",
+    "depth": "Set a glossy tabletop near y 76%. Place the dominant warm tile at x 50% with four supporting marks on either side in two pairs. The hero is 106 px wide. Neighbors measure about 66–73 px. Step their bottom edges down toward the outside and angle them inward. Cast compact shadows and fade reflections quickly into the white surface. The central mark stays fully visible.",
+    "adapt": "Use only products featured in the selection. Include a “Free” tab only on individually verified free options. Place outer marks clear of the timer. Without a suitable gesture, use the size difference and a genuine inward gaze to select the winner.",
+    "uiCount": 3080
+  },
+  {
+    "art": [
+      2,
+      0,
+      494,
+      269
+    ],
+    "ui": [
+      424,
+      229,
+      486,
+      269
+    ],
+    "head": [
+      330,
+      2,
+      465,
+      195
+    ],
+    "eyes": [
+      364,
+      109,
+      410,
+      109
+    ],
+    "type": [
+      "30B TOKENS",
+      "GPT 6 Astra",
+      "FREE"
+    ],
+    "items": [
+      [
+        193,
+        94,
+        311,
+        212,
+        "Held tile"
+      ],
+      [
+        57,
+        181,
+        167,
+        239,
+        "Arrow"
+      ],
+      [
+        12,
+        68,
+        202,
+        110,
+        "Name capsule"
+      ]
+    ],
+    "samples": [
+      [
+        20,
+        55
+      ],
+      [
+        319,
+        124
+      ],
+      [
+        245,
+        73
+      ],
+      [
+        236,
+        111
+      ],
+      [
+        128,
+        215
+      ]
+    ],
+    "name": "05-offer",
+    "all": 140000,
+    "w": 500,
+    "h": 280,
+    "processed": 129868,
+    "white": 17.1,
+    "dark": 51.5,
+    "vivid": 12.3,
+    "median": 58,
+    "zones": [
+      {
+        "box": [
+          29,
+          19,
+          321,
+          64
+        ],
+        "ink": 7199,
+        "median": "#fbfcfa"
+      },
+      {
+        "box": [
+          25,
+          77,
+          192,
+          101
+        ],
+        "ink": 1834,
+        "median": "#0b1f0c"
+      },
+      {
+        "box": [
+          24,
+          119,
+          171,
+          174
+        ],
+        "ink": 5556,
+        "median": "#fcfdfc"
+      }
+    ],
+    "patches": [
+      [
+        20,
+        55,
+        "#022d02"
+      ],
+      [
+        319,
+        124,
+        "#036e00"
+      ],
+      [
+        245,
+        73,
+        "#004c01"
+      ],
+      [
+        236,
+        111,
+        "#15171a"
+      ],
+      [
+        128,
+        215,
+        "#f50501"
+      ]
+    ],
+    "title": "Measured offer",
+    "tag": "30B Tokens · Free",
+    "patch": [
+      "Forest edge",
+      "Green light",
+      "Mid green",
+      "Glossy tile",
+      "Arrow"
+    ],
+    "strategy": "The large number establishes the promise. The product sits in the hand. The arrow ties the benefit to that object.",
+    "shape": "Frame a tight direct gaze on the right. The reference uses a quiet gesture at the lips. The opposite hand grips the black product tile at center. Preserve visible fingertips in front of the rim and a thumb below it. Keep an uninterrupted gap between the tile and cheek. A genuine expression can replace the gesture.",
+    "typeRule": "Stack a long white quantity, a smaller dark product name reversed in a white capsule and one large white payoff. Their ink heights are 45, 24 and 55 px. The first line stretches nearly to the face. The lower two contract to let the product occupy the center. The payoff uses particularly dense type, about 69% ink coverage.",
+    "depth": "Use green falloff behind the center tile and deep forest edges. Dark clothing contributes to the silhouette. The tile is roughly 24% wide, with a crisp white mark and a tight top-edge gloss. Curve one red arrow with a thin light edge from beneath the payoff toward the gripping hand. Stop before the object. No other callout needs red.",
+    "adapt": "Lead with a number whose unit is clear, such as “30B MODEL” and “16 GB?” for a local inference test. The displayed example’s product, quantity and price are unverified design material. Never transfer a token grant or a free claim to a new product by analogy.",
+    "uiCount": 2480
+  },
+  {
+    "art": [
+      6,
+      0,
+      498,
+      265
+    ],
+    "ui": [
+      428,
+      225,
+      490,
+      265
+    ],
+    "head": [
+      300,
+      0,
+      460,
+      190
+    ],
+    "eyes": [
+      351,
+      86,
+      406,
+      94
+    ],
+    "type": [
+      "SHOULDN’T",
+      "EXIST.",
+      "Qwen 4"
+    ],
+    "items": [
+      [
+        74,
+        129,
+        182,
+        232,
+        "Tilted product"
+      ],
+      [
+        206,
+        96,
+        286,
+        123,
+        "Arrow"
+      ],
+      [
+        19,
+        59,
+        202,
+        117,
+        "Red block"
+      ]
+    ],
+    "samples": [
+      [
+        17,
+        177
+      ],
+      [
+        226,
+        166
+      ],
+      [
+        31,
+        62
+      ],
+      [
+        98,
+        181
+      ],
+      [
+        169,
+        172
+      ]
+    ],
+    "name": "06-verdict",
+    "all": 138552,
+    "w": 502,
+    "h": 276,
+    "processed": 127900,
+    "white": 44.8,
+    "dark": 20.5,
+    "vivid": 15.5,
+    "median": 195,
+    "zones": [
+      {
+        "box": [
+          21,
+          13,
+          307,
+          49
+        ],
+        "ink": 5135,
+        "median": "#0f0f0e"
+      },
+      {
+        "box": [
+          32,
+          70,
+          189,
+          105
+        ],
+        "ink": 2516,
+        "median": "#fbf9f7"
+      },
+      {
+        "box": [
+          53,
+          230,
+          199,
+          260
+        ],
+        "ink": 1743,
+        "median": "#0f1013"
+      }
+    ],
+    "patches": [
+      [
+        17,
+        177,
+        "#f0f1ed"
+      ],
+      [
+        226,
+        166,
+        "#f1f1ed"
+      ],
+      [
+        31,
+        62,
+        "#ef2735"
+      ],
+      [
+        98,
+        181,
+        "#613ad4"
+      ],
+      [
+        169,
+        172,
+        "#2f344b"
+      ]
+    ],
+    "title": "Verdict",
+    "tag": "Shouldn’t Exist · Qwen 4",
+    "patch": [
+      "Warm white",
+      "Near white",
+      "Signal red",
+      "Violet",
+      "Tile edge"
+    ],
+    "strategy": "The short red verdict interrupts a white field. One arrow joins the headline to a calm, credible face. A separate logo and label identify the subject.",
+    "shape": "A front-facing head fills about a third of the width. Its eye line sits in the upper third. Keep the natural hair edge against off-white and a restrained shadow behind the outside shoulder. The torso enters the lower left of the portrait space but stays clear of the product label.",
+    "typeRule": "Set a heavy black first line at x 3%. Reverse a shorter second line in a red rectangle with modest corner rounding and about 11 px of horizontal padding. The ink is 36 and 35 px tall with the punctuation inside the red field. Start a slim, curved black arrow just past the box. It ends near the cheek with a clear gap.",
+    "depth": "Place one dark rounded-square tile below the verdict. Its top edge rises about 10° toward the right. Use a restrained purple halo and one black product label immediately underneath. The original label sits within 5 px of the progress strip. Raise the label in new work so its baseline survives playback UI. Keep the rest of the field quiet.",
+    "adapt": "A good match for Rahul’s current headshot. Use a claim the episode can demonstrate, such as “IT RUNS” over “OFFLINE.” when the exact offline behavior was tested. Let the logo label name the tool.",
+    "uiCount": 2480
+  },
+  {
+    "art": [
+      4,
+      0,
+      496,
+      264
+    ],
+    "ui": [
+      411,
+      224,
+      488,
+      264
+    ],
+    "head": [
+      323,
+      0,
+      481,
+      225
+    ],
+    "eyes": [
+      376,
+      91,
+      427,
+      91
+    ],
+    "type": [
+      "ELEVENLABS",
+      "IS OVER?"
+    ],
+    "items": [
+      [
+        110,
+        152,
+        221,
+        263,
+        "Challenger"
+      ],
+      [
+        19,
+        190,
+        90,
+        262,
+        "Incumbent"
+      ],
+      [
+        94,
+        122,
+        195,
+        172,
+        "Crown"
+      ],
+      [
+        190,
+        224,
+        248,
+        269,
+        "Price tag"
+      ],
+      [
+        16,
+        4,
+        307,
+        48,
+        "Name block"
+      ]
+    ],
+    "samples": [
+      [
+        283,
+        111
+      ],
+      [
+        209,
+        8
+      ],
+      [
+        220,
+        144
+      ],
+      [
+        182,
+        187
+      ],
+      [
+        226,
+        237
+      ]
+    ],
+    "name": "07-challenger",
+    "all": 135456,
+    "w": 498,
+    "h": 272,
+    "processed": 126808,
+    "white": 45.2,
+    "dark": 17.1,
+    "vivid": 21.6,
+    "median": 195,
+    "zones": [
+      {
+        "box": [
+          31,
+          12,
+          292,
+          40
+        ],
+        "ink": 4008,
+        "median": "#fdfaf6"
+      },
+      {
+        "box": [
+          21,
+          53,
+          262,
+          91
+        ],
+        "ink": 5028,
+        "median": "#030303"
+      }
+    ],
+    "patches": [
+      [
+        283,
+        111,
+        "#fefefe"
+      ],
+      [
+        209,
+        8,
+        "#db6245"
+      ],
+      [
+        220,
+        144,
+        "#f07335"
+      ],
+      [
+        182,
+        187,
+        "#362031"
+      ],
+      [
+        226,
+        237,
+        "#1ec920"
+      ]
+    ],
+    "title": "Challenger",
+    "tag": "ElevenLabs Is Over?",
+    "patch": [
+      "White",
+      "Orange band",
+      "Rays",
+      "Dark tile",
+      "Price accent"
+    ],
+    "strategy": "An incumbent name gives context. The larger rival object and reaction suggest a possible upset. The video must contain the actual comparison.",
+    "shape": "Give the face the right third, with a close crop at the hair and a light hoodie blending into the field. In this reference raised brows, wide eyes and an open mouth convey discovery. Use only a real compatible expression. Shoulder mass can extend under the right end of the object group.",
+    "typeRule": "The white incumbent name sits inside an orange-red strip spanning 58% of the frame. The strip is about 43 px tall with 28 px white ink. A black question sits only 5 px below the strip and grows to 38 px high. Align the left edges optically and let the second line end before the face.",
+    "depth": "Use a white top fading to warm orange near the floor. Behind the larger dark product, short orange rays spread from one center. The 111 px tile is about 1.56× the width of the pale incumbent tile. Their bases align. The crown overlaps the large tile’s upper rim. The green tag overlaps only its bottom-right edge. Lift the props above the progress strip when adapting.",
+    "adapt": "A crown implies a winner and a price tag implies a verified cost. Omit unsupported cues. Use the asymmetry and the question to raise curiosity. Under a neutral comparison, keep both objects equally large and remove the winner signal.",
+    "uiCount": 3080
+  },
+  {
+    "art": [
+      0,
+      0,
+      727,
+      412
+    ],
+    "ui": [
+      647,
+      358,
+      711,
+      398
+    ],
+    "head": [
+      168,
+      198,
+      548,
+      412
+    ],
+    "eyes": [
+      301,
+      384,
+      410,
+      383
+    ],
+    "type": [
+      "This is",
+      "Insane",
+      "Star",
+      "163K"
+    ],
+    "items": [
+      [
+        207,
+        129,
+        504,
+        185,
+        "Evidence strip"
+      ],
+      [
+        339,
+        31,
+        585,
+        108,
+        "Red block"
+      ],
+      [
+        153,
+        123,
+        196,
+        160,
+        "Curved arrow"
+      ],
+      [
+        228,
+        140,
+        259,
+        171,
+        "Star"
+      ],
+      [
+        334,
+        138,
+        421,
+        176,
+        "Count"
+      ],
+      [
+        451,
+        140,
+        485,
+        174,
+        "GitHub mark"
+      ],
+      [
+        0,
+        209,
+        727,
+        412,
+        "Timeline"
+      ]
+    ],
+    "samples": [
+      [
+        97,
+        18
+      ],
+      [
+        568,
+        54
+      ],
+      [
+        309,
+        134
+      ],
+      [
+        239,
+        154
+      ],
+      [
+        628,
+        258
+      ],
+      [
+        612,
+        325
+      ],
+      [
+        550,
+        364
+      ]
+    ],
+    "name": "08-proof",
+    "all": 301584,
+    "w": 732,
+    "h": 412,
+    "processed": 296964,
+    "white": 31.5,
+    "dark": 34.6,
+    "vivid": 12.4,
+    "median": 142,
+    "zones": [
+      {
+        "box": [
+          123,
+          40,
+          334,
+          101
+        ],
+        "ink": 5359,
+        "median": "#000002"
+      },
+      {
+        "box": [
+          350,
+          43,
+          573,
+          101
+        ],
+        "ink": 5817,
+        "median": "#fefefd"
+      },
+      {
+        "box": [
+          271,
+          147,
+          323,
+          166
+        ],
+        "ink": 351,
+        "median": "#faf9fe"
+      },
+      {
+        "box": [
+          349,
+          148,
+          407,
+          166
+        ],
+        "ink": 378,
+        "median": "#fafaff"
+      }
+    ],
+    "patches": [
+      [
+        97,
+        18,
+        "#fefefe"
+      ],
+      [
+        568,
+        54,
+        "#da0301"
+      ],
+      [
+        309,
+        134,
+        "#27282c"
+      ],
+      [
+        239,
+        154,
+        "#fdc803"
+      ],
+      [
+        628,
+        258,
+        "#55565b"
+      ],
+      [
+        612,
+        325,
+        "#68d3b8"
+      ],
+      [
+        550,
+        364,
+        "#1f2022"
+      ]
+    ],
+    "title": "Proof above the eyes",
+    "tag": "This is Insane · Repository",
+    "patch": [
+      "Top field",
+      "Red emphasis",
+      "Evidence strip",
+      "Star",
+      "Timeline",
+      "Track",
+      "Lower field"
+    ],
+    "strategy": "Use this optional layout for a verified result that fits in one compact UI control. The headline, arrow and rising gaze all send the eye to the same evidence.",
+    "shape": "Center the visible upper head at x 49%. Its hair reaches y 48%. Let it overlap the tool workspace from below. Crop through the upper cheeks, keeping both irises, brows and a sliver of cheek visible. The eyes sit unusually low, with about 28 px left below the pupils. Use an authentic upward-looking photo. With only a front-facing portrait, use the crop and arrow for direction or choose another layout. Never redraw the pupils.",
+    "typeRule": "One tight line occupies x 17–80% and y 8–26%. Pair near-black sentence case with a single white adjective on a hard-edged red block. The two ink heights are 61 and 58 px with a shared baseline at y 101. The red backing measures 246 × 77 px. Keep about 6 px of space from the preceding black glyph to the red edge. Use a short, specific payoff, such as “It’s Offline” only for a verified offline result.",
+    "depth": "Fade from white at the top through silver into the actual dark editor timeline. The cyan, violet and orange tracks stay legible around the head. Center one 297 × 56 px control between headline and hair, with 21 px above and 13 px below. A small red curved arrow (43 × 37 px) points in from the left, ending about 11 px before the control. Keep a single yellow icon, a readable value and the real source mark. The “7:00” corner belongs to YouTube.",
+    "adapt": "For a repository story, fetch the actual project and verify its current star count before using a captured control. “163K” and “This is Insane” are sample content. For code, substitute one tested output, benchmark or passing test from the episode. Use real evidence, avoid manufactured counters and enlarge the critical digits if small type vanishes at 160 × 90. The headline block and source control belong to this cover only. Video captions and the handle stay unboxed.",
+    "uiCount": 2560
+  }
+]</script>
+<script>
+const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent)
+const clip=(v,max)=>Math.min(max,Math.max(0,v))
+let cur=0, mode='clean',unit='px',sx=0,sy=0
+const navNames=['Demo','Review','Launch','Discovery','Offer','Verdict','Challenger','Proof']
+const color={head:'#00effe',txt:'#ffef39',obj:'#44ff8e',ui:'#ff5975'}
+const fmt=x=>x.toLocaleString('en-US')
+const box=([x,y,r,b],c,dash='')=>'<rect x="'+x+'" y="'+y+'" width="'+(r-x)+'" height="'+(b-y)+'" stroke="'+c+'" fill="none" stroke-dasharray="'+dash+'"/>'
+const sw=(c)=>'<i style="background:'+c+'"></i>'
+// A checkout can use the measured layouts without distributing the source photos.
+function diagram(d){
+ const c=document.createElement('canvas'),g=c.getContext('2d')
+ c.width=d.w;c.height=d.h
+ const light=['03-launch','04-discovery','06-verdict','07-challenger','08-proof'].includes(d.name)
+ const bg=g.createLinearGradient(0,0,0,d.h)
+ bg.addColorStop(0,d.patches[0][2]);bg.addColorStop(1,d.name==='08-proof'?'#121522':d.patches[1][2])
+ g.fillStyle=bg;g.fillRect(0,0,d.w,d.h)
+ function paint([x,y,X,Y],color,rad=0){
+  g.fillStyle=color;g.beginPath();g.roundRect(x,y,X-x,Y-y,rad);g.fill()
+ }
+ const [x,y,r,b]=d.head,[x1,y1,x2,y2]=d.eyes
+ for (const a of d.items.slice().reverse()){
+  const label=a[4]
+  if(label.toLowerCase().includes('arrow')){
+   const [left,top,right,bottom]=a
+   g.save();g.translate(left,top);g.scale((right-left)/100,(bottom-top)/100)
+   g.strokeStyle=d.name==='06-verdict'?'#18191c':'#f62135'
+   g.lineWidth=d.name==='08-proof'?7:12
+   g.lineCap='round';g.lineJoin='round'
+   g.beginPath()
+   if(d.name==='08-proof'){
+    g.moveTo(13,5);g.bezierCurveTo(-8,80,31,99,92,73)
+   }else{
+    g.moveTo(8,12);g.quadraticCurveTo(33,79,92,73)
+   }
+   g.lineTo(68,57);g.moveTo(92,73);g.lineTo(82,93);g.stroke();g.restore()
+   continue
+  }
+  const shade=label.includes('Red')?'#d80612':label==='Name block'?'#e36838':label==='Name capsule'?'#fff':label==='Evidence strip'?'#26282e':label==='Timeline'?'#282d38':label==='Star'?'#ffc901':light?'#4055a0':'#9fbcff'
+  paint(a,shade,label.includes('block')?2:8)
+ }
+ if(d.name==='08-proof'){
+  g.fillStyle='#ffc905';g.beginPath()
+  for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rad=i%2?8:16;g.lineTo(243+Math.cos(a)*rad,156+Math.sin(a)*rad)}
+  g.closePath();g.fill();paint(d.items[4],'#5b5e67',18);paint(d.items[5],'#fefefe',15)
+  for(let i=0;i<6;i++)paint([45+i*39,236+i*27,677-i*23,246+i*27],['#a880dd','#62b4d2','#68d3b8'][i%3],4)
+ }
+ for(const [i,z] of d.zones.entries()){
+  const [lx,ty,rx,by]=z.box,word=d.type[i]
+  g.save();g.translate(lx,ty);g.font='900 80px Arial, sans-serif';g.fillStyle=z.median;g.textBaseline='alphabetic'
+  const m=g.measureText(word)
+  g.scale((rx-lx)/m.width,(by-ty)/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent))
+  g.fillText(word,0,m.actualBoundingBoxAscent);g.restore()
+ }
+ g.fillStyle='#20263e';g.beginPath();g.ellipse((x+r)/2,d.h,(r-x)*.9,Math.max(1,d.h-b+25),0,0,Math.PI*2);g.fill()
+ paint([x,y,r,d.name==='08-proof'?b+90:b],'#303855',(r-x)*.43)
+ for(const [cx,cy] of [[x1,y1],[x2,y2]]){g.fillStyle='#f6f7fb';g.beginPath();g.arc(cx,cy,Math.max(2,(r-x)*.047),0,Math.PI*2);g.fill()}
+ return c.toDataURL()
+}
+const hasPhotos=Array.isArray(window.thumbnailSamples)&&window.thumbnailSamples.length===D.length
+D.forEach((d,i)=>{d.src=hasPhotos?window.thumbnailSamples[i]:diagram(d)})
+if(!hasPhotos){
+ document.querySelector('#modes [data-v=clean]').textContent='Diagram'
+ document.querySelector('.intro').textContent='Study eight measured layouts. Diagrams show relative placement. Color samples and measurements come from the source screenshots.'
+}
+
+function selectButtons(id,v){for(const e of $(id).querySelectorAll('button'))e.setAttribute('aria-pressed',String(e.dataset.v===String(v)))}
+function byMode(){
+ const d=D[cur], g=$('guide'),[x,y,r,b]=d.eyes
+ selectButtons('modes',mode)
+ $('stage').style.cursor=mode==='pixels'?'crosshair':'default'
+ $('stage').style.touchAction=mode==='pixels'?'none':'auto'
+ $('loupe').hidden=mode!=='pixels'
+ g.setAttribute('viewBox','0 0 '+d.w+' '+d.h)
+ g.innerHTML=''
+ if(mode==='guides'){
+ const lines=box(d.head,color.head)+d.zones.map(z=>box(z.box,color.txt)).join('')+d.items.map((a,i)=>box(a,color.obj,i?'3 2':'')).join('')+box(d.ui,color.ui,'5 3')+'<path d="M'+d.head[0]+' '+y+'L'+x+' '+y+'L'+r+' '+b+'L'+d.head[2]+' '+b+'" stroke="'+color.head+'" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="2.75" fill="'+color.head+'"/><circle cx="'+r+'" cy="'+b+'" r="2.75" fill="'+color.head+'"/>'
+ g.innerHTML='<g stroke-width="3.2" style="filter:brightness(0);opacity:0.5">'+lines+'</g><g stroke-width="1.5">'+lines+'</g>'
+ $('hint').innerHTML=['Head & eyes','Lettering','Objects & cues','Player overlay'].map((n,i)=>'<span>'+sw(Object.values(color)[i])+n+'</span>').join('')
+ }else if(mode==='pixels'){if($('shot').complete)pixel(sx,sy)}
+ else $('hint').textContent=hasPhotos?'The time badge, white margins and playback line belong to the screenshot.':'Placement diagram · Portrait and UI are schematic. Pixel inspection reads the diagram.'
+}
+function pixel(x,y){
+ const d=D[cur],src=$('source'),c=$('loupe'),ctx=c.getContext('2d')
+ if(!src.width||src.width!==d.w||src.height!==d.h)return
+ sx=clip(Math.floor(x),d.w-1);sy=clip(Math.floor(y),d.h-1)
+ let rgb=src.getContext('2d').getImageData(sx,sy,1,1).data
+ let col='#'+[...rgb].slice(0,3).map(a=>a.toString(16).padStart(2,'0')).join('').toUpperCase()
+ ctx.fillStyle='#15181a';ctx.fillRect(0,0,189,189);ctx.imageSmoothingEnabled=false
+ ctx.drawImage(src,sx-10,sy-10,21,21,0,0,189,189)
+ ctx.strokeStyle='black';ctx.lineWidth=3;ctx.strokeRect(89.5,89.5,10,10);ctx.strokeStyle='white';ctx.lineWidth=1;ctx.strokeRect(89.5,89.5,10,10)
+ c.style.left=(sx<d.w/2?$('stage').clientWidth-c.offsetWidth-10:10)+'px';c.style.top='10px'
+ $('guide').innerHTML='<circle cx="'+(sx+.5)+'" cy="'+(sy+.5)+'" r="5" fill="none" stroke="#111" stroke-width="3"/><circle cx="'+(sx+.5)+'" cy="'+(sy+.5)+'" r="5" fill="none" stroke="white" stroke-width="1.5"/>'
+ $('hint').innerHTML='<span>'+sw(col)+'<b>'+col+'</b></span> <b>x '+sx+' &nbsp; y '+sy+'</b> <span>'+(hasPhotos?'Original pixels':'Diagram pixels')+' · Arrow keys move one pixel.</span>'
+}
+function table(){
+ const d=D[cur],[l,t,r,b]=d.art
+ selectButtons('units',unit)
+ let a=[['Head',d.head],...d.zones.map((z,i)=>[d.type[i],z.box,z.ink]),...d.items.map(z=>[z[4],z]),['Duration badge',d.ui]]
+ $('rows').innerHTML=a.map(([title,[x,y,X,Y],k])=>{
+ let w=X-x,h=Y-y,scale=unit==='ratio'?[100,100]:[1920,1080]
+ let row=unit==='px'?[x,y,w,h]:[(x-l)/(r-l),(y-t)/(b-t),w/(r-l),h/(b-t)].map((n,i)=>(n*scale[i%2]).toFixed(unit==='ratio'?1:0))
+ return '<tr><td>'+title+'</td>'+row.map(n=>'<td>'+n+'</td>').join('')+'<td>'+(k?(k*100/(w*h)).toFixed(1)+'%':'—')+'</td></tr>'
+ }).join('')
+ $('basis').textContent=unit==='px'?'Original screenshot coordinates. Ink measures the share of a text box covered by its selected color.':'Scaled from the visible art window. Preserve proportions and keep key details away from the timer.'
+}
+function placeNav(){const bar=$('nav'),tab=bar.children[cur];if(!tab||bar.scrollWidth<=bar.clientWidth)return;const l=tab.getBoundingClientRect().left-bar.getBoundingClientRect().left;if(l<0||l+tab.offsetWidth>bar.clientWidth)bar.scrollLeft+=l+(tab.offsetWidth-bar.clientWidth)/2}
+function select(n){
+ cur=(n+D.length)%D.length
+ const d=D[cur],[l,t,r,b]=d.art,h=b-t,w=r-l,eyes=((d.eyes[1]+d.eyes[3])/2-t)/h
+ sx=d.items[0][0]+(d.items[0][2]-d.items[0][0])/2
+ sy=d.items[0][1]+(d.items[0][3]-d.items[0][1])/2
+ $('key').textContent='0'+(cur+1)+' / 08    ·    '+d.tag
+ $('title').textContent=d.title
+ $('reason').textContent=d.strategy
+ $('dims').textContent=d.w+' × '+d.h+' px'
+ $('spec').innerHTML=[['Eye line',eyes],['Head width',(d.head[2]-d.head[0])/w],['Object width',(d.items[0][2]-d.items[0][0])/w]].map(([a,n])=>'<div><small>'+a+'</small><strong>'+(100*n).toFixed(1)+'%</strong></div>').join('')
+ $('notes').innerHTML=['Crop & gaze','Lettering','Light & depth','For Rahul'].map((v,i)=>'<article><h3>'+v+'</h3><p>'+[d.shape,d.typeRule,d.depth,d.adapt][i]+'</p></article>').join('')
+ $('stats').textContent=fmt(d.all)+' source pixels. The art window begins at ('+l+', '+t+') and measures '+w+' × '+h+' px. After excluding '+fmt(d.uiCount)+' pixels in the timer area, '+fmt(d.processed)+' remain. '+d.dark+'% are dark and '+d.white+'% are bright.'
+ $('palette').innerHTML=d.zones.map((z,i)=>'<div>'+sw(z.median)+'<b style="font-size:13px">'+d.type[i]+'</b><code>'+z.median.toUpperCase()+'</code></div>').join('')+d.patches.map(([x,y,c],i)=>'<button data-xy="'+x+','+y+'" title="Inspect ('+x+', '+y+')">'+sw(c)+d.patch[i]+'<code>'+c.toUpperCase()+'</code></button>').join('')
+ for(const e of $('palette').querySelectorAll('button')) e.onclick=()=>{[sx,sy]=e.dataset.xy.split(',').map(Number);mode='pixels';byMode();$('stage').focus({preventScroll:true});$('stage').scrollIntoView({block:'center'})}
+ $('source').width=0
+ $('shot').onload=()=>{const c=$('source');c.width=d.w;c.height=d.h;c.getContext('2d',{willReadFrequently:true}).drawImage($('shot'),0,0);byMode()}
+ $('shot').alt=d.tag+' reference';$('mini').src=$('shot').src=d.src
+ $('stage').style.aspectRatio=d.w+' / '+d.h
+ selectButtons('nav',cur);placeNav();table();byMode()
+}
+function move(e){if(mode!=='pixels')return;let a=$('stage').getBoundingClientRect();pixel((e.clientX-a.left)*D[cur].w/a.width,(e.clientY-a.top)*D[cur].h/a.height)}
+$('stage').onpointermove=move
+$('stage').onpointerdown=move
+$('stage').onkeydown=e=>{if(mode!=='pixels')return;let d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];if(d){pixel(sx+d[0],sy+d[1]);e.preventDefault()}}
+function go(i){let n=(i+D.length)%D.length;location.hash=String(n+1)}
+function readHash(){let n=Number(location.hash.slice(1))-1;select(Number.isInteger(n)&&n>=0&&n<D.length?n:0)}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1)
+$('nav').innerHTML=D.map((d,i)=>'<button data-v="'+i+'"><img alt="" src="'+d.src+'"><span><b>0'+(i+1)+'</b>'+navNames[i]+'</span></button>').join('')
+for(const e of $('nav').children)e.onclick=()=>go(Number(e.dataset.v))
+for(const e of $('modes').children)e.onclick=()=>{mode=e.dataset.v;byMode();if(mode==='pixels')$('stage').focus({preventScroll:true})}
+for(const e of $('units').children)e.onclick=()=>{unit=e.dataset.v;table()}
+window.addEventListener('hashchange',readHash)
+window.addEventListener('resize',()=>{placeNav();if(mode==='pixels')pixel(sx,sy)})
+readHash()
+</script>
+</body></html>

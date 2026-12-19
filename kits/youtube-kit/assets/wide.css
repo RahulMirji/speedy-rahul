@@ -4,6 +4,16 @@
 #canvas .caption.hero { font-size:54px }
 #canvas .caption>div, #canvas .caption.balance>div { width:1252px }
 #canvas .brand { top:43px; right:65px; font-size:31px }
+/* Let the scene show through. Only the active word's child i owns a fill. */
+#canvas .caption, #canvas .caption > div, #canvas .caption .spoken,
+#canvas .caption .selection, #canvas .brand {
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  text-shadow:0 2px 4px rgba(5,12,28,.56);
+}
+#canvas .caption .selection i { background:#195cd8; border-color:#438cff }
 #canvas .selection i:before,#canvas .selection i:after { width:13px; height:13px; border-width:2px }
 #canvas .selection i:before { left:-10px; top:-10px }
 #canvas .selection i:after { right:-10px; bottom:-10px }

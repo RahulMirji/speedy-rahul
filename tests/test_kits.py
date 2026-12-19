@@ -136,6 +136,26 @@ class Kits(unittest.TestCase):
         self.assertEqual(px('left')*2+px('width'),1920)
         self.assertEqual(px('bottom')+px('padding-bottom'),94)
         self.assertGreaterEqual(px('height')-px('padding-bottom'),144)
+        self.assertEqual((self.base/'youtube-overlays.js').read_bytes(),
+                         (widescreen.ASSETS/'youtube-overlays.js').read_bytes())
+        transparent=next(selectors for selectors,props in re.findall(r'([^{}]+)\{([^}]*)\}',css)
+                         if 'background:transparent' in props)
+        for selector in ('.caption', '.brand', '.caption > div'):
+            self.assertIn('#canvas '+selector,transparent)
+        self.assertNotIn('.selection i',transparent)
+
+    def test_repetitive_visuals_flagged_without_blocking(self):
+        shots=[dict(visual=dict(mode=m)) for m in ['chip','terminal','key']*3]
+        for i in (0,3,6):
+            shots[i]['section']=str(i)
+        score=dict(duration=90, beats=[dict(chapter=i,start=10*i,at=10*i) for i in range(9)])
+        plan=dict(chapters=shots,omitSubscribe=True,runtimeSeconds=[60,110])
+        report=widescreen.timeline(plan,score)
+        self.assertEqual(report['errors'],[])
+        self.assertTrue(any('9 of 9 shots' in w for w in report['warnings']))
+        for i in (1,3,5):
+            shots[i]['visual']['mode']='proof'
+        self.assertFalse(any('presets' in w for w in widescreen.timeline(plan,score)['warnings']))
 
     def test_example_and_subscription(self):
         src=produce.load(widescreen.ASSETS/'example.json')
@@ -191,6 +211,7 @@ class Kits(unittest.TestCase):
         widescreen.check(self.base,dict(plan,rehearsal=True),score)
 
     def test_portable_kit_links(self):
+        self.assertTrue((ROOT/'kits/youtube-kit/SKILL.md').is_file())
         docs=[ROOT/'SKILL.md',*ROOT.glob('kits/**/*.md')]
         for f in docs:
             for link in re.findall(r'\]\(([^)]+)\)',f.read_text()):

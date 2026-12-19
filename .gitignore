@@ -1,4 +1,6 @@
 /private/
+/kits/youtube-kit/references/thumbnails/local-images.js
+/kits/youtube-kit/references/thumbnails/*.png
 /assets/series-voice.json
 .env*
 .DS_Store

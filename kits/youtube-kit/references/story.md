@@ -22,6 +22,12 @@ Use Rahul’s everyday English. Give the viewer one simple promise they can repe
 
 Use conversational variations. “So let’s dive in” is fine when it goes straight to a visible action. Keep the lead short enough to say naturally. Avoid a mystery cold open, channel introduction, generic hype or feature list for tutorials. Explain a technical term when the viewer sees the need for it. Show commands in full and explain what they do aloud. Never promise “setup takes a minute” from the length of an edited sequence. If timing matters, clock a clean run and state the environment and any downloads or prior setup.
 
+### A concrete hook for a coding challenge
+
+Lead with the outcome and the constraint in one breath. “You can run a 30 billion parameter AI model on a laptop with 16 gigs of RAM. Listen to what it built.” Play the real beat, then ask “Can we build this app in one go?” Show the exact machine and file. Explain that local prompts have no provider quota, while speed, memory and context still limit the work. Adapt the numbers and wording to evidence from that episode.
+
+Write for a viewer who uses English as a second language. Give one action at a time. Say “Look at this number” while pointing to it. Explain technical words with a small example. Give the viewer time to hear or see the result. Use one natural Subscribe invitation after the first useful win. When offering a setup guide, ask viewers to comment SETUP near the end. Repeat that keyword in the pinned comment and package the guide, command, prompt and tested files. Never promise an automatic reply without an actual delivery method.
+
 ### Playwright example in Rahul’s voice
 
 “In this video, I’ll show you a free tool that tests your app and helps you find bugs.

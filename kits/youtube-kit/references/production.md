@@ -32,6 +32,14 @@ Pitching uses zero slots. The next build uses the selected pillar. Confirm the b
 
 4. Pick contact frames and one change per spoken clause. A question about a second request should visibly add a second request with the same order ID. Let users predict the count. Leave results readable before moving. Do a muted pass at 640 × 360, then listen without the picture.
 
+## Edit around the result
+
+- Open on a meaningful change. For an app, tap the control and let viewers see or hear the output. Leave a short gap in the narration for the sound. Return to that same task after setup and test one more thing the viewer cares about.
+- Capture the maker’s actual announcement, product interface and download or version page. Highlight the exact line on the word that explains it. Zoom from the surrounding page into the relevant number, row or control. Verify the highlight in the exported frame. Use the correct brand asset. Credit sources in the description.
+- Build the demonstration from connected actions. A click should lead to a visible change. A command should lead to its recorded output. A comparison should keep the subject in the same place. Use a timer for a shortened run, disclose time compression and distinguish a browser preview from a physical phone. Label recreations and any hand-edited fixes.
+- Check the sequence muted at phone size. Each cut should add evidence, teach a step or answer a question. A cursor, new subtitle, slow zoom or fresh camera angle on an unchanged chip, keyboard or terminal does not count as a new demonstration. Inspect repeated preset warnings in the estimate and timed review. Replace filler with a source, interaction, result, failure or retry. Let useful code and complex actions stay readable.
+- Match production to the laptop. Reuse verified captures and measured runs. Avoid launching a large local model or repeating inference during an edit. Respect stop requests immediately. If an outcome is unknown, state the limit or change the claim. Use source material and the app itself as the main visual subjects. Keep the presenter avatar out.
+
 ## Stage for 16:9
 
 The original materials, secondary lights, shadows, typography, real UI and source conventions carry over. Recompose positions and the camera for landscape. Do not stretch a vertical master to fill a wide frame or center a narrow Reel between blurred copies.
@@ -49,7 +57,16 @@ The original materials, secondary lights, shadows, typography, real UI and sourc
 
 Use bottom-center speech captions throughout the intro, demonstrations, subscription beat and outro. At 1080p anchor the text block 94 px above the lower edge and wrap upward. In a custom Canvas render, center a single line at (960, 952). Keep a second line above it near y 880. Leave breathing room under the focus handles and above player controls. Use the lower gradient for contrast, with a lighter top shade under the brand. The upper caption examples in the shared portrait references apply only to Insta-Kit.
 
-Check at phone size on light and dark frames. Inspect the widest spoken group, both handle extremes, prices, device bottoms, the Subscribe entrance, its click and exit. If content conflicts, adjust the action or split a long group at a spoken boundary. Keep the caption anchor stable across cuts. When changing only caption position, reuse existing voice, timing, SFX, episode ID and measured chapter times.
+**Caption and handle backgrounds stay transparent.** Keep the timed blue word selection and its two handles. Remove the rounded dark sentence box and the backing behind `rahul_mirji.ai`. Use a soft glyph shadow, change text color or use a continuous frame-wide gradient when needed. Never add a localized panel, outline, blur or opaque strip under either label. The separate Subscribe card, genuine product UI and thumbnail headline treatments retain their own styling.
+
+HTML projects inherit [wide.css](../assets/wide.css). For a custom 1920 × 1080 Canvas master, use [youtube-overlays.js](../assets/youtube-overlays.js), supplied in each new project. Replace prior caption and brand drawing entirely. Draw the overlay once after the scene. Provide the current timed group, split across at most two lines. Keep the full group fixed as the word changes. Hide the handle during the Subscribe card. Use `light: true` on a bright frame without a vignette.
+
+```js
+const {paint} = require('./youtube-overlays.js')
+paint(ctx, {lines: [currentGroup.tokens], time: seconds, hideHandle: showingSubscribe})
+```
+
+Check at phone size on light and dark frames. Inspect the widest spoken group, both handle extremes, prices, device bottoms, the Subscribe entrance, its click and exit. Compare the pixels just outside the letters with the underlying scene. Only the active word may have a blue fill. If content conflicts, adjust the action or split a long group at a spoken boundary. Keep the caption anchor stable across cuts. When changing only caption position, reuse existing voice, timing, SFX, episode ID and measured chapter times.
 
 Use one continuous edge shade. No chapter bar, decorative dashboard, floating stat pills or bottom character. Keep real controls in their product. Use custom 3D sets when the preset cannot show the mechanism. Each object needs a reason to exist and a physical action tied to the narration. A first-click setup, surprising failure and final replay often deserve bespoke scenes. Keep separate voice and contact sounds. Do not import the music or voice defaults of another template.
 
@@ -89,6 +106,8 @@ python3 "$S/scripts/series.py" status --kit youtube-kit
 Use the studio entry point for a new landscape episode. The standard init command creates a portrait starter. For approved existing audio, supply voice/narration.wav and voice/words.json and skip synthesis. Recompile after timing changes. Inspect youtube-estimate.json before recording, then use youtube-review.json from the actual voice. It lists duration, transitions, invitation timing, chapter errors and intervals over 75 seconds to review. A warning calls for editorial judgment. A marker alone cannot make a line interesting. Check each claim and frame against the voice. Verify joins, caption placement, cutaways, readable type, actual proof, sound levels and the last frame before release.
 
 Use the measured youtube-chapters.txt. [YouTube chapter rules](https://support.google.com/youtube/answer/9884579?hl=en) require the first at 00:00, at least three ascending starts and at least ten seconds per chapter. Prepare a selected title, alternative title and thumbnail tests, a 16:9 thumbnail, concise description with chapters, source links and relevant code, pinned comment, SRT, evidence notes and editable files. Keep the end purposeful. There is no forced loop.
+
+For the cover, use the [thumbnail system prompt](thumbnails.md). Inspect the selected reference beside the finished PNG, including both at 160 × 90. Verify Rahul’s protected portrait region in the export. Keep the reference screenshots and review overlays out of the upload files.
 
 The standard render checks the mixed file and decoded frame times before saving a copy in speedy rahul/YouTube. Check qc.json and landscape.json, inspect the encoded result with sound, confirm the correct ID and verify the library copy. Keep any corrected release as a distinct version. For an independently rendered and reviewed master, use the following once.
 

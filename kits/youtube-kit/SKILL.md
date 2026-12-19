@@ -1,6 +1,6 @@
 ---
 name: youtube-kit
-description: "Use for Speedy Rahul’s explicit YouTube long-form requests, including trend research, AI launches, coding tutorials, numbered explainers, titles, scripts, production and edits. Default to 6–12 minutes in 16:9. Use Insta-Kit for Shorts and unspecified new Speedy Rahul videos."
+description: "Use for Speedy Rahul’s long-form YouTube thumbnails, covers, thumbnail critiques and title pairings, trend research, AI launches, coding tutorials, numbered explainers, scripts, production and edits. Default to 6–12 minutes in 16:9. Use Insta-Kit for Shorts and unspecified new Speedy Rahul videos."
 ---
 
 # YouTube-Kit
@@ -15,16 +15,22 @@ Apply [mandatory live search](../../references/research.md#mandatory-search-for-
 
 ## Match the request
 
+- **Thumbnail or cover.** Follow the [thumbnail system prompt](references/thumbnails.md) for title pairings, upload packages and revisions. Choose the closest of eight layouts. Use [proof above the eyes](references/thumbnails.md#08-proof-above-the-eyes) as an option when a verified count or outcome is the attraction. For a thumbnail-only request, stay with the artwork. Leave the video, voice, model and episode tracking alone.
 - **Next YouTube idea.** Read [discovery](references/discovery.md) before giving any recommendation, including a suggestion after finishing another episode. Run a fresh web search across releases, legitimate free access, useful builds, open-source alternatives, local inference and hardware. Compare today’s best verified opportunity with the queued idea. Ask “Could this reach a million viewers, and what would make developers share it?” Pitch one winner with evidence, first line, proof shot and timing. Stop at the pitch. A stored candidate is a lead.
 - **Script or outline.** Use [discovery](references/discovery.md) to choose an angle within Rahul’s subject. Follow the [narrator prompt](references/story.md), especially the [tutorial opening](references/story.md#tutorial-opening). Give the spoken script and estimated runtime. Keep visuals separate. Stop before synthesis when asked for review.
 - **Build.** If choosing the subject yourself, run the full pitch research first. Respect approved choices. Refresh availability and claims, follow [story](references/story.md) and [production](references/production.md), and use the [YouTube ledger](../../references/series.md). Deliver the verified film, chapters, upload materials, proof and editable files. Confirm the library copy.
-- **Edit or continue.** Preserve approved audio, framing, episode ID and working master unless the request changes them. A narrow edit needs only the relevant checks. A new topic recommendation always needs fresh research. Send an explicit Short to [Insta-Kit](../insta-kit/SKILL.md). Publish only on an explicit request to do so.
+- **Edit or continue.** Preserve approved audio, framing, episode ID and working master unless the request changes them. A narrow edit needs only the relevant checks. A new topic recommendation always needs fresh research. Use the separate Insta-Kit skill for an explicit Short. Publish only on an explicit request to do so.
+
+## Thumbnail direction
+
+Design around one verified reason to click, Rahul’s real face and a product the viewer can recognize at 160 × 90. Match the chosen reference’s crop, lettering, gaze, depth and color. Keep Rahul’s face pixels intact. Give the headline one dominant phrase. Reserve the bottom right for YouTube’s timer. Apply the [eight layouts and review checks](references/thumbnails.md) to the separate 16:9 cover. The caption, handle and presenter rules below apply to the film.
 
 ## Direct this format
 
 - Use [matched cuts, eased close-ups and selective lighting](../../references/direction.md#cut-on-action-and-hold-the-result) for demonstrations. Hold the command, output and comparison long enough to reproduce the step. Keep the long-form story rhythm.
 - Default to 6–12 minutes, 1920 × 1080, 16:9, 30 fps. The four-minute Playwright pilot was a one-time exception.
-- **Bottom captions.** Keep the last line of spoken captions centered near (960, 952) throughout the video, including the hook and outro. The second line grows upward. Keep the upper left clear of source labels. Retain the upper-right handle. Put credits and reconstruction notes in the video description. Lay out the action and Subscribe strip above the captions. Follow the [landscape layout](references/production.md#stage-for-169) for every renderer and recut.
+- **Unboxed text.** For new episodes, place spoken captions directly over the picture at (960, 952), wrapping upward. Keep the upper-right `rahul_mirji.ai` handle as plain text. Both backgrounds are transparent. Never paint a box, pill, border or backing strip behind either. Keep the blue word highlight and two selection handles. Use subtle text shadows or a continuous edge gradient for contrast. Keep the upper left clear. Follow the [landscape layout](references/production.md#stage-for-169) in HTML, Canvas and custom edits. Leave existing masters unchanged unless an edit is requested.
+- **Show the proof.** In everyday English, lead with a concrete benefit, name the tool, and let viewers see or hear the result before setup. Show the real announcement with a timed highlight and authentic brand marks. Cut between source, action, output and test as the story changes. Review repeated shots using the [editing checks](references/production.md#edit-around-the-result).
 - **Tool tutorials.** Make one promise in plain English. “In this video, I’ll show you a free tool that tests your app and helps you find bugs.” Name the tool and maker next. Save technical terms for the demo. Show a real result within 30 seconds, then walk through setup and recreate that result. Only quote a setup time you measured.
 - **Other stories.** A numbered lesson can promise eight distinct payoffs. A search explainer can answer a question using one example. A release video should demonstrate a change the viewer can use today.
 - Keep one example through the story. Resolve a question and introduce another roughly every minute. Give one brief subscription invitation after viewers learn something. Use the shared creator-cards.js Rahul Mirji photo strip with a cursor click and pop timed to “subscribe”. Keep the demo moving. End on the answer and one practical next move.

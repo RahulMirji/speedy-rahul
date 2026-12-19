@@ -47,7 +47,7 @@ def prepare(brief,plan):
         plan['omitSubscribe']=True
 
 def install(folder):
-    for name in ['AGENTS.md','wide.css']:
+    for name in ['AGENTS.md','wide.css','youtube-overlays.js']:
         shutil.copyfile(ASSETS/name,folder/name)
     p=folder/'index.html'
     p.write_text(p.read_text().replace('content="width=1080"','content="width=1920"')
@@ -98,6 +98,13 @@ def timeline(plan,score):
         errors.append('Keep each published chapter at least ten seconds long')
     calls=[round(b['at'],3) for b in score['beats'] if b.get('subscribe')]
     warnings=[]
+    # A plain-script fallback can silently alternate the same props for minutes.
+    # Flag the pattern for editorial review without blocking legitimate demos.
+    modes=[ch.get('visual',{}).get('mode') for ch in plan['chapters']]
+    props=sum(m in ('chip','key','terminal') for m in modes)
+    if len(modes)>=6 and props/len(modes)>=.75:
+        warnings.append(f'{props} of {len(modes)} shots use chip, key or terminal presets. '
+                        'Check for repeated filler. Show the source, real interaction and tested result.')
     if gaps:
         warnings.append('Review unresolved stretches over 75 seconds. Close a question and introduce fresh stakes.')
     if not plan.get('omitSubscribe') and (len(calls)!=1 or not .25*stop<=calls[0]<=.75*stop):
