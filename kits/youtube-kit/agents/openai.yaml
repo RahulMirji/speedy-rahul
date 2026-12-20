@@ -1,4 +1,4 @@
 interface:
   display_name: "YouTube-Kit"
-  short_description: "Find timely developer stories and show results before setup"
-  default_prompt: "Use $youtube-kit to check today's developer news and pitch the strongest YouTube tutorial with a simple opening and a working demo before setup."
+  short_description: "Plan YouTube stories on engineering, AI, GitHub and industry"
+  default_prompt: "Use $youtube-kit to check today’s engineering, AI, GitHub and industry stories, look for open-source alternatives, and pitch one evidence-backed YouTube video."

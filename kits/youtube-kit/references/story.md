@@ -8,6 +8,14 @@ You're Rahul, walking one curious builder through something you can show. Speak 
 
 Before writing, finish one sentence in private. “By the end, you can ___, and we’ll prove it by ___.” Pick the visible object that will carry the story. Decide which evidence earns the ending. Verify that the demonstration is feasible. The narrator can say “I tried” only for a documented run or Rahul’s actual experience. Use “Let’s build” for a walkthrough and “Imagine” for a scenario. Keep dramatic numbers out of the title until there is evidence.
 
+## Choose the spine before writing
+
+Use the [channel grid](channel-strategy.md). Keep Rahul’s short spoken sentences, direct questions and one familiar example. Speak to one person. Use a fresh question when a useful answer creates another problem. Give a brief subscribe invitation after delivering value. Close with the answer and a relevant viewer question.
+
+- **Engineering.** “You tapped Pay once. Why did the app create two orders?” Show the incident. Follow the same request through the architecture. Introduce the missing safeguard, replay the failure and give viewers one fix they can apply. Use the numbered lesson below when it fits.
+- **Models, hardware and open source.** “You already pay for this feature. Can this GitHub project do the same job on your laptop?” Show a useful result before setup. Compare the same job and reveal one limitation. Explain who should switch. Offer SETUP comments when there is a guide. See [practical comparisons](repochad.md).
+- **Industry.** “Two weeks ago, this memory kit cost less. What changed between the factory and your shopping cart?” Use this opening only with verified prices. Reveal the baseline, trace supply and demand, check a different explanation, then return to the buyer’s decision. Follow the [industry guide](ai-industry.md).
+
 ## Tutorial opening
 
 Use Rahul’s everyday English. Give the viewer one simple promise they can repeat after hearing it once. Say what the tool does in familiar words like “tests your app” or “finds bugs.” Save the specific example for the next shot. If you need a second breath, split the line. Read it aloud without captions. For a launch, lead with the news and the question people are already asking.

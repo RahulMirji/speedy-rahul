@@ -11,15 +11,21 @@ python3 "$S/scripts/series.py" status --kit youtube-kit
 python3 "$S/scripts/series.py" history --kit youtube-kit
 ```
 
-Use the [shared series strategy](../../../references/series.md) for privacy and the 4/3/2/1 mix. Append `--kit youtube-kit` to status, history and pitch. The two ledgers are independent. Insta-Kit uses private/series.json. YouTube-Kit uses private/youtube/series.json. A single cross-post to Facebook and Instagram counts once. Only a separately produced YouTube master enters the YouTube ledger. Keep all ledgers and voice settings local.
+Use the [shared series strategy](../../../references/series.md) for privacy and the [YouTube grid](channel-strategy.md) for the 3/4/3 mix. Append `--kit youtube-kit` to status, history and pitch. The two ledgers are independent. Insta-Kit uses private/series.json. YouTube-Kit uses private/youtube/series.json. A single cross-post to Facebook and Instagram counts once. Only a separately produced YouTube master enters the YouTube ledger. Keep all ledgers and voice settings local.
 
-For an open choice, run [live discovery](discovery.md) before saving the strongest candidate. Use the real pillar from the remaining mix. A same-day release can take its open slot early. Replace `ai` with `dev`, `vibe` or `systems` as applicable.
+For an open choice, run [live discovery](discovery.md) before saving the strongest candidate. Use the real pillar from the remaining mix. A same-day release can take its open slot early. Use `ai` for models, GPU setup, agents, trending repositories and alternatives to any product. Use `systems` for engineering and `industry` for the business or technology story.
 
 ```sh
 python3 "$S/scripts/series.py" pitch "Chosen YouTube idea" --kit youtube-kit --pillar ai
 ```
 
 Pitching uses zero slots. The next build uses the selected pillar. Confirm the brief and plan agree with the actual lesson. A new pitch without a pillar returns to the usual rotation. Respect an explicit topic even if the default slot differs. Only register a completed, checked release. Do not assume a video was posted.
+
+## Choose the visual evidence
+
+- Engineering. Track one request across a real interface, a labelled architecture model, the failing state and the corrected replay. Keep the same request identifier visible.
+- Practical AI and open source. Follow the [Glimmer edit](glimmer-edit.md). Show the actual announcement, official repository and release, then the same task on both options. Mark simulated sequences. Distinguish RAM, VRAM, file size, speed, quality and cost. Hold the correct download and fallback long enough to use them.
+- Industry. Follow [documentary checks](ai-industry.md). Highlight dated evidence, animate proportional charts and timelines, then show the real-world effect. Use original charts or custom scenes instead of generic terminal shots. Leave tutorial milestones off documentaries.
 
 ## Plan the viewer experience
 

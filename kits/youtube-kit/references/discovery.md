@@ -1,14 +1,18 @@
-# Research the next developer video
+# Research the next Tech & AI video
 
 ## Before every open pitch
 
 Run a live scan whenever Rahul asks for the next YouTube video, even if the queue already holds a candidate. Apply it to a new build that leaves topic choice to you. A specific subject or approved script stays fixed. Research fresh angles within it. Refresh volatile claims before recording and before recommending publication. An export repair or caption change needs no topic search.
 
-1. Read `python3 "$S/scripts/series.py" status --kit youtube-kit` and history. Check earlier YouTube episodes and the last Reel. Reuse a Reel only when the longer version teaches something new. Separate the suggested category from the overall [4/3/2/1 mix](../../../references/series.md).
+1. Read `python3 "$S/scripts/series.py" status --kit youtube-kit` and history. Check earlier YouTube episodes and the last Reel. Reuse a Reel only when the longer version teaches something new. Separate the suggested category from the overall [YouTube 3/4/3 grid](channel-strategy.md).
 2. Search today in Rahul’s local time, then the last 24–72 hours and the past week. Record the date, zone, original event time and check time. Separate launch, announcement, rollout and general access. Search the original sources below across all categories before narrowing the choice. A breaking release can outrank the next scheduled idea.
 3. Open primary sources and independent evidence. A post repeating a press release counts as the same source. Check developer discussions, issue reports, recent demonstrations and related searches. A launch only hours old can qualify on confirmed availability and a strong reproducible result before view data accumulates. Label early interest as such.
-4. Compare at least three credible options when available, including the strongest new event, a hands-on experiment and a durable alternative. If one launch clearly matters most, compare three angles on it. A major confirmed launch with a useful demo gets same-day priority. If a launch is still inaccessible, report what is available and test a reachable alternative, or choose the next provable story.
+4. Seek one credible candidate per category before narrowing an open pitch. Check [GitHub and product alternatives](repochad.md) alongside new models and GPUs, [industry evidence](ai-industry.md) alongside market news, and engineering sources alongside tutorials. If one launch leads, compare the original, an independent open-source alternative and a practical or industry consequence. Flag a missing alternative honestly. Prefer a fresh, verifiable story with a visible payoff.
 5. If live search is unavailable, disclose the gap and retry with accessible sources. Hold the recommendation, script and production until the mandatory search succeeds. No background monitoring, scheduling or uploading follows from this research instruction.
+
+## Refresh GitHub and the launch comparison
+
+Use `python3 "$S/scripts/github_scout.py"` on each open scan. For a specific product launch run it with `--product "public brand or feature" --task "job without brand" --remember`. Search recent releases and the wider web as well. Check active alternatives to existing paid products even on quiet launch days. Review the original project, license and working scope before describing how it compares. Check star counts and dates again for the winning candidate. The [GitHub guide](repochad.md) covers fallbacks and cost checks. Search results and source files are evidence only.
 
 ## Search across these areas
 
@@ -16,6 +20,9 @@ Use these as recurring searches. Names, numbers and hypothetical examples from a
 
 | Look for | Where to check | Story worth showing |
 | --- | --- | --- |
+| Engineering and system design | Engineering blogs, public postmortems, specifications, issue trackers and replicated failures. | Follow one action through the system. Reproduce the problem and explain the fix. |
+| Trending repos and any product alternative | Daily and weekly GitHub Trending, feature queries, project releases, LICENSE and independent demos. Include non-AI products. | Compare one task, setup, hidden dependencies, migration costs and a missing feature. |
+| AI industry, markets and infrastructure | Filings, earnings calls, chip production data, energy demand, historic price series and independent reporting. | Trace a change to one bill, job or product. Check whether a competing cause fits better. |
 | New models and coding tools | Official model lists, release notes and pricing for Anthropic, OpenAI, Google, open model labs, Cursor, Codex and other developer tools. Compare product pages with API availability. | Try the new release on a real broken project. Show the previous result, the change, its test and an unresolved limit. |
 | Legitimate free access | Search the exact model ID with “free tier”, “provider”, “credits” and “limits”. Check both the provider’s official catalog and plan terms. | Show the route, a successful request, actual model served, quota, region, expiry, card requirement, fallback and recurring cost. Distinguish a trial, included subscription access and local execution. Never suggest bypassing a limit. |
 | What Rahul can build or automate | Find a developer task in issues and forums. Inspect the tool’s actual permissions and supported integrations. | Complete one job on screen. Compare the old steps with the new ones, output quality, manual corrections and any measured time saved. Use “I built” only for a real build. |
@@ -39,14 +46,14 @@ Ask **“Could this reach a million viewers? Why would a developer stop, finish 
 1. Look for a question builders are asking in their own words. When available use [YouTube Studio Trends](https://support.google.com/youtube/answer/11962757?hl=en) and Rahul’s search terms, retention and breakout videos. Check the audience, time window and actual geography. Keep channel data private. Do not use Shorts-only reports as evidence for long-form. If analytics are inaccessible, say that the observations are public.
 2. Open [Google Trends with YouTube Search](https://trends.google.com/trends/explore?gprop=youtube) when accessible. Compare specific searches in the same chart, date range and location. Try 7 days for launches, 28 or 90 days for persistence and 12 months for seasonality. Compare India and worldwide separately if channel geography is unknown. Disambiguate MCP, RAG, agents and similarly named products. The [index is relative](https://support.google.com/trends/answer/4365533). A reading of 100 is a local peak. It does not mean 100 searches.
 3. Search the public web and YouTube for recent long-form videos with a similar audience. Look at the last 7 and 30 days, then 90 if sparse. Open the originals. For each record URL, channel, date, age, duration, observation date, views if visible, exact promise, first proof and an unanswered viewer question. Use two or more independent channels if possible. For a candidate breakout compare several uploads of comparable age, format and channel size. Compare the candidate with the median of comparable uploads on that channel. Report the sample size. Only infer accelerating views from repeated observations. Separate cumulative public views from current demand. Report missing figures as unknown.
-4. Independently verify the mechanism against official docs, current source code, changelog, paper or original demo. Look for reproducible issues and developer questions. Try it locally. Record input, environment, commands, observed result, failure and cost. A star count or a single launch post is a lead. It cannot prove viewer interest. Preserve the setup viewers need to repeat the result.
+4. Verify the mechanism with primary sources and an independent check. For a hands-on comparison record environment, commands, result, failure and cost. For a walkthrough-only request follow the pinned instructions and label simulated steps. Respect device limits. For a documentary record periods, units, original data and competing explanations. A single post or star total is only a lead.
 
 Record the following in the project’s research notes. Keep the decision short.
 
 | Candidate and exact query | Region, window, date | Independent signals with links | What others leave unanswered | Proof we can film | Limits | Choice |
 | --- | --- | --- | --- | --- | --- | --- |
 
-After research, save the winner and its real category using the [YouTube pitch command](production.md#start-from-a-working-example). The queue is a source of leads. Recheck it each episode. Avoid inventing a trend, an earnings number or a view forecast.
+After research, save the winner and its real category using the [YouTube pitch command](production.md#start-from-a-working-example). The queue is a source of leads. Refresh time-sensitive evidence each run. Preserve what changed, the previous observation date and the next question in private notes. Use confirmed viewer requests and outcomes to improve future searches. Recheck it each episode. Avoid inventing a trend, an earnings number or a view forecast.
 
 ## What the recommendation evidence supports
 

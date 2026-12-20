@@ -10,7 +10,7 @@ Build trust through things the audience can reproduce. Each episode should leave
 
 For a product system design request use [Let's Design](product-design.md) to choose the next product and angle, even when the next general slot is different. Read the ordinary ledger to choose a fresh release ID. Keep the product episode number separate. A completed product story counts toward its own series even if it falls outside the current systems quota. Skip the general pitch replacement step for these requests.
 
-The default commands below operate on Insta-Kit. Facebook and Instagram share one short-form episode. For explicit YouTube long-form, append `--kit youtube-kit` to every series command, including pitch, status and history. The YouTube kit uses the same creator priorities and 4/3/2/1 proportions in its own ten-video cycle. It reads its leads from [YouTube research seeds](../kits/youtube-kit/assets/topics.json) and keeps state under private/youtube/. Check [the YouTube build guide](../kits/youtube-kit/references/production.md) for long-form setup, publishing materials and release checks. Avoid treating existing untracked draft directories as posted work.
+The default commands below operate on Insta-Kit. Facebook and Instagram share one short-form episode. For explicit YouTube long-form, append `--kit youtube-kit` to every series command, including pitch, status and history. YouTube runs its own [Tech & AI grid](../kits/youtube-kit/references/channel-strategy.md). In each ten, plan three engineering and system design episodes (`systems`), four practical AI, hardware and GitHub episodes (`ai`), and three industry documentaries (`industry`). It reads its leads from [YouTube research seeds](../kits/youtube-kit/assets/topics.json) and keeps state under private/youtube/. Check [the YouTube build guide](../kits/youtube-kit/references/production.md) for long-form setup, publishing materials and release checks. Avoid treating existing untracked draft directories as posted work.
 
 ## Start from the current release
 
@@ -23,7 +23,7 @@ python3 "$S/scripts/series.py" history
 
 Check last, next, slot and remaining before recommending or building. Compare recent releases with the library. If a custom export is missing, verify it against its episode before registering it. A new install starts empty. Never assume an example video or a scheduled idea shipped.
 
-## Every ten new episodes
+## Every ten new Insta-Kit episodes
 
 | Key | Slots | What the audience gets | Minimum visual evidence |
 | --- | ---: | --- | --- |
@@ -38,7 +38,7 @@ The default interleaved order is **dev, vibe, ai, dev, vibe, dev, systems, ai, d
 
 ## Pick the next video
 
-For YouTube use [live discovery](../kits/youtube-kit/references/discovery.md) instead of the short-form comparison below. Compare across categories. A timely winner may take any remaining slot of its own kind using the [YouTube pitch command](../kits/youtube-kit/references/production.md). The 4/3/2/1 totals stay fixed. Check today’s evidence before recommending a stored candidate. An unresearched queue entry is internal planning only.
+For YouTube use [live discovery](../kits/youtube-kit/references/discovery.md) instead of the short-form comparison below. Compare across categories. A timely winner may take any remaining slot of its own kind using the [YouTube pitch command](../kits/youtube-kit/references/production.md). Keep the long-form 3/4/3 totals. Trending repos and open-source replacements for any product use `ai`. Check today’s evidence before recommending a stored candidate. An unresearched queue entry is internal planning only.
 
 For Insta-Kit use the following steps.
 
@@ -55,7 +55,7 @@ The starter leads in [rotation.json](../assets/rotation.json) are prompts for re
 
 ## On every new master or revision
 
-Set `plan.json` → `series` to a stable ID and primary pillar. For example, `{"id":"18","pillar":"dev"}`. Keep that same ID for alternate lengths and revisions. A leading episode number such as `18.tool-short` resolves to 18. For a fresh film use a fresh ID. A project name can serve as the ID for an unnumbered film.
+Set `plan.json` → `series` to a stable ID and primary pillar. For Insta-Kit use entries such as `{"id":"18","pillar":"dev"}`. For YouTube use `systems`, `ai` or `industry` and include `"kit":"youtube-kit"` at the plan root. Keep that same ID for alternate lengths and revisions. A leading episode number such as `18.tool-short` resolves to 18. For a fresh film use a fresh ID. A project name can serve as the ID for an unnumbered film.
 
 - The installed render command archives and registers a new verified master. For a custom or copied renderer, use the [archive helper](production.md#save-the-finished-video) once after review. If metadata is missing, supply the proper overrides. The archive can retry an identical file safely.
 - The helper locks the ledger and replaces last, next and remaining together. Revisions update the file and checksum history without consuming another slot. An older recut stays in its original history entry. Repeated hashes, rehearsal plans, mobile copies, previews and separate sound edits consume zero slots. The tenth counted release opens a fresh cycle. A generated video does not mean it was posted.
@@ -66,4 +66,4 @@ python3 "$S/scripts/archive_video.py" "$E/final.mp4" --episode-id 18 --pillar de
 python3 "$S/scripts/series.py" status
 ```
 
-If actual Facebook data is available, compare saves and shares per reach, completion, returning viewers, developer questions and reports of people using the demo. Review by pillar after ten. Compare like-length videos on the same platform. Missing metrics are unknown. Keep the 4/3/2/1 mix until Rahul changes it.
+If actual Facebook data is available, compare saves and shares per reach, completion, returning viewers, developer questions and reports of people using the demo. Review by pillar after ten. Compare like-length videos on the same platform. Missing metrics are unknown. Keep the Insta-Kit 4/3/2/1 mix until Rahul changes it.

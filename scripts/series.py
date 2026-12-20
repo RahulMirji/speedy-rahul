@@ -22,6 +22,11 @@ ORDER = CONFIG['order']
 TARGET = {'dev':4, 'vibe':3, 'ai':2, 'systems':1}
 if Counter(ORDER) != TARGET:
     raise ValueError('Expected four dev, three vibe, two AI and one systems slot.')
+YOUTUBE = json.loads((SKILL / 'kits/youtube-kit/assets/topics.json').read_text())
+YOUTUBE_TARGET = {'systems': 3, 'ai': 4, 'industry': 3}
+if Counter(YOUTUBE['order']) != YOUTUBE_TARGET or set(YOUTUBE['ideas']) != set(YOUTUBE_TARGET):
+    raise ValueError('Expected three engineering, four AI and open-source, three industry slots.')
+PILLARS = tuple(dict.fromkeys((*TARGET, *YOUTUBE_TARGET)))
 STATE = HOME / 'series.json'
 
 KITS = ('insta-kit', 'youtube-kit')
@@ -50,11 +55,34 @@ def identity(value):
         raise ValueError('Supply a stable episode ID')
     return slug
 
+def primary(pillar, kit):
+    """Accept old production briefs without relabelling recorded episodes."""
+    if kit == 'youtube-kit':
+        pillar = {'dev': 'systems', 'vibe': 'ai'}.get(pillar, pillar)
+        allowed = YOUTUBE_TARGET
+    else:
+        allowed = TARGET
+    if pillar not in allowed:
+        raise ValueError(f"Choose a {kit} pillar from {', '.join(allowed)}")
+    return pillar
+
+
 def snapshot(db):
     history = db['history']
-    done = [e for e in history if e.get('counted')]
+    wide = _current.get() == 'youtube-kit'
+    config, target = (YOUTUBE, YOUTUBE_TARGET) if wide else (CONFIG, TARGET)
+    start = 0
+    if wide:
+        # Keep earlier entries, including their original slot and category, intact.
+        # Reads are side-effect free. The next normal edit persists this boundary.
+        start = db.setdefault('youtube_grid_start', len(history))
+        if not isinstance(start, int) or not 0 <= start <= len(history):
+            raise ValueError('Invalid YouTube history boundary')
+        if db.get('pitch_pillar'):
+            db['pitch_pillar'] = primary(db['pitch_pillar'], 'youtube-kit')
+    done = [e for e in history[start:] if e.get('counted')]
     # Each explicit choice takes the earliest still-free slot of its own kind.
-    free = ORDER.copy()
+    free = config['order'].copy()
     for e in done[len(done)//10*10:]:
         free.remove(e['pillar'])
     # An editorial choice can bring an open slot forward. Only a released master
@@ -65,13 +93,13 @@ def snapshot(db):
     pillar = free[0]
     used = {e['title'].casefold() for e in history}
     used.update(e.get('pitch','').casefold() for e in history)
-    ideas = CONFIG['ideas']
-    if _current.get()=='youtube-kit':
-        ideas = json.loads((SKILL / 'kits/youtube-kit/assets/topics.json').read_text())
+    ideas = config['ideas']
     idea = db.get('pitch') or next((v for v in ideas[pillar] if v.casefold() not in used), None)
     seq = max([int(e['id']) for e in history if e['id'].isdigit()] or [0])+1
-    db.update(last=last, cycle=1+len(done)//10, completed=len(done),
-              remaining={k:free.count(k) for k in TARGET}, order=free,
+    if wide:
+        db['grid_completed'] = len(done)
+    db.update(last=last, cycle=1+len(done)//10, completed=sum(bool(e.get('counted')) for e in history),
+              remaining={k:free.count(k) for k in target}, order=free,
               next={'episode':seq, 'slot':1+len(done)%10, 'pillar':pillar,
                     'idea':idea, 'status':'candidate' if idea else 'research a fresh topic'})
     return db
@@ -108,7 +136,7 @@ def read():
     return snapshot(db)
 
 def view(db):
-    return {k:db[k] for k in ('last','cycle','completed','remaining','order','next')}
+    return {k:db[k] for k in ('last','cycle','completed','grid_completed','remaining','order','next') if k in db}
 
 def pitch(title, pillar=None):
     if not title.strip():
@@ -155,8 +183,8 @@ def record(key, title, pillar, filename, sha, baseline=False, *, design=None):
                 return 'revision saved, quota unchanged'
         if baseline and db['history']:
             raise ValueError('Can only seed a new ledger')
-        if pillar not in TARGET and not baseline and pillar != 'extra':
-            raise ValueError('Set the primary pillar to dev, vibe, ai, systems or extra')
+        if not baseline and pillar != 'extra':
+            pillar = primary(pillar, _current.get())
         counted = not baseline and pillar in db['order']
         entry = dict(id=key,title=title,pillar=pillar,file=filename,versions=[sha],
                      created=datetime.now(timezone.utc).isoformat(timespec='seconds'),counted=counted)
@@ -202,7 +230,7 @@ if __name__=='__main__':
     parser.add_argument('command',choices=['status','history','pitch'],nargs='?',default='status')
     parser.add_argument('idea',nargs='?')
     parser.add_argument('--kit',choices=KITS,default=KITS[0])
-    parser.add_argument('--pillar',choices=tuple(TARGET),help='Bring an open YouTube category forward for this pitch')
+    parser.add_argument('--pillar',choices=tuple(YOUTUBE_TARGET),help='Bring an open YouTube category forward for this pitch')
     args=parser.parse_args()
     if args.command=='pitch' and not args.idea:
         parser.error('Supply one short candidate title')

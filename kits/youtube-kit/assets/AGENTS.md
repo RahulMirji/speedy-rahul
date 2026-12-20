@@ -1,5 +1,7 @@
 # Speedy Rahul YouTube episode
 
+Read YouTube-Kit references/channel-strategy.md. Use `systems` for engineering, `ai` for models, GPU setup, trending repos and alternatives to any product, or `industry` for business and technology shifts. Follow references/repochad.md for live GitHub and alternative checks, or references/ai-industry.md for a documentary. Preserve the chosen category and ID through release. Keep private data out of public examples.
+
 Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. Preserve genuine source footage. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
 
 Use the installed Speedy Rahul references/research.md live search for every new video. For a Let's Design product episode follow references/product-design.md in that skill and preserve series.design. Check products.py --kit youtube-kit after archiving.

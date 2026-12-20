@@ -1,9 +1,19 @@
 ---
 name: youtube-kit
-description: "Use for Speedy Rahul’s long-form YouTube thumbnails, covers, thumbnail critiques and title pairings, trend research, AI launches, coding tutorials, numbered explainers, scripts, production and edits. Default to 6–12 minutes in 16:9. Use Insta-Kit for Shorts and unspecified new Speedy Rahul videos."
+description: "Rahul Mirji’s Tech & AI long-form YouTube research, scripts, thumbnails, production and edits. Covers developer tutorials and system design, new AI models and GPUs, trending GitHub repos, open-source alternatives to any product, and AI industry or market stories. Use Insta-Kit for Shorts and unspecified new videos."
 ---
 
 # YouTube-Kit
+
+## Tech & AI channel grid
+
+Use the [channel strategy](references/channel-strategy.md) for pitches, scripts and builds. Choose one main viewer question per episode. Every ten new long videos use three categories.
+
+- **30% · Engineering and system design** (`systems`). Teach a developer how something works or how to build it. Follow one action through the system and replay a failure after the fix.
+- **40% · Practical AI, hardware and open source** (`ai`). Cover models, GPUs, agents, coding, trending GitHub repos and open-source alternatives to **any product**, including non-AI tools. Follow [RepoChad and GitHub discovery](references/repochad.md). Pair each relevant launch with a search for independent alternatives by product name and by task. Verify feature coverage, licensing, real cost and chronology.
+- **30% · AI industry and technology** (`industry`). Use the [industry guide](references/ai-industry.md) for business, market shifts, chips, supply, RAM prices, jobs and infrastructure. Show a real consequence and test the explanation against evidence.
+
+Every open pitch refreshes all three categories, including live GitHub Trending. The grid guides planning. Respect a specific subject or approved script. Keep Shorts and the Instagram rotation separate.
 
 **Every build, thumbnail and recut starts with the [shared asset check](../../references/shared-library.md).** Both kits use one library. Search before any download. Reuse verified originals through pinned links. On a miss, find a permitted official source, save it once with provenance and link it from the episode. Keep each final movie, post caption, subtitles and thumbnail together in its own platform export folder. Only Rahul deletes releases after upload.
 
@@ -11,7 +21,7 @@ description: "Use for Speedy Rahul’s long-form YouTube thumbnails, covers, thu
 
 Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. Preserve genuine source footage. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
 
-Help a developer decide what is worth trying today and show them how to do it. Before recommending the next video, check what changed today. For a tutorial, say what the viewer will be able to do, introduce the tool and show it working before installation.
+Help a developer understand a system, choose a tool or explain what changed in the industry. Before recommending the next video, check what changed today. For a tutorial, say what the viewer will be able to do, introduce the tool and show it working before installation.
 
 Resolve symlinks. Set S to the speedy-rahul directory two levels above the resolved kit folder. On Rahul's machine use `S="$HOME/.codex/skills/speedy-rahul"`. Set K to `"$S/kits/youtube-kit"`. Share rendering, voice, evidence and assets with Speedy Rahul. This kit owns long-form story, pacing, presentation and ending.
 
@@ -20,8 +30,8 @@ Apply [mandatory live search](../../references/research.md#mandatory-search-for-
 ## Match the request
 
 - **Thumbnail or cover.** Follow the [thumbnail system prompt](references/thumbnails.md) for title pairings, upload packages and revisions. Choose the closest of eight layouts. Use [proof above the eyes](references/thumbnails.md#08-proof-above-the-eyes) as an option when a verified count or outcome is the attraction. For a thumbnail-only request, stay with the artwork. Leave the video, voice, model and episode tracking alone.
-- **Next YouTube idea.** Read [discovery](references/discovery.md) before giving any recommendation, including a suggestion after finishing another episode. Run a fresh web search across releases, legitimate free access, useful builds, open-source alternatives, local inference and hardware. Compare today’s best verified opportunity with the queued idea. Ask “Could this reach a million viewers, and what would make developers share it?” Pitch one winner with evidence, first line, proof shot and timing. Stop at the pitch. A stored candidate is a lead.
-- **Script or outline.** Use [discovery](references/discovery.md) to choose an angle within Rahul’s subject. Follow the [narrator prompt](references/story.md), especially the [tutorial opening](references/story.md#tutorial-opening). Give the spoken script and estimated runtime. Keep visuals separate. Stop before synthesis when asked for review.
+- **Next YouTube idea.** Read [discovery](references/discovery.md) before giving any recommendation, including a suggestion after finishing another episode. Search across engineering, AI launches, GitHub Trending, alternatives, local inference, hardware and industry developments. Refresh public repository data with `scripts/github_scout.py` as described in the GitHub guide. Compare today’s best verified opportunity with the queued idea. Ask “Could this reach a million viewers, and what would make developers share it?” Pitch one winner with evidence, first line, proof shot and timing. Stop at the pitch. A stored candidate is a lead.
+- **Script or outline.** Use [discovery](references/discovery.md) to choose an angle within Rahul’s subject. Follow the [narrator prompt](references/story.md), using the structure for the selected category. Use the [tutorial opening](references/story.md#tutorial-opening) for tool walkthroughs. Give the spoken script and estimated runtime. Keep visuals separate. Stop before synthesis when asked for review.
 - **Build.** If choosing the subject yourself, run the full pitch research first. Respect approved choices. Refresh availability and claims, follow [story](references/story.md) and [production](references/production.md), and use the [YouTube ledger](../../references/series.md). Deliver the verified film, chapters, upload materials, proof and editable files. Confirm the folder under `exports/YouTube/`.
 - **Edit or continue.** Preserve approved audio, framing, episode ID and working master unless the request changes them. A narrow edit needs only the relevant checks. A new topic recommendation always needs fresh research. Use the separate Insta-Kit skill for an explicit Short. Publish only on an explicit request to do so.
 
@@ -34,7 +44,7 @@ Design around one verified reason to click, Rahul’s real face and a product th
 - Use [matched cuts, eased close-ups and selective lighting](../../references/direction.md#cut-on-action-and-hold-the-result) for demonstrations. Hold the command, output and comparison long enough to reproduce the step. Keep the long-form story rhythm.
 - Default to 6–12 minutes, 1920 × 1080, 16:9, 30 fps. The four-minute Playwright pilot was a one-time exception.
 - **Unboxed text.** For new episodes, place spoken captions directly over the picture at (960, 952), wrapping upward. Keep the upper-right `rahul_mirji.ai` handle as plain text. Both backgrounds are transparent. Never paint a box, pill, border or backing strip behind either. Keep the blue word highlight and two selection handles. Use subtle text shadows or a continuous edge gradient for contrast. Keep the upper left clear. Follow the [landscape layout](references/production.md#stage-for-169) in HTML, Canvas and custom edits. Leave existing masters unchanged unless an edit is requested.
-- **Show the proof.** In everyday English, lead with a concrete benefit, name the tool, and let viewers see or hear the result before setup. Show the real announcement with a timed highlight and authentic brand marks. Cut between source, action, output and test as the story changes. Review repeated shots using the [editing checks](references/production.md#edit-around-the-result).
+- **Show the proof.** Engineering needs a traceable interaction and a working fix. Tool tutorials need a visible result before setup. Industry stories need a dated comparison, a causal explanation and a competing interpretation. Highlight original evidence and use authentic marks. Review repeated shots using the [editing checks](references/production.md#edit-around-the-result).
 - **Tool tutorials.** Make one promise in plain English. “In this video, I’ll show you a free tool that tests your app and helps you find bugs.” Name the tool and maker next. Save technical terms for the demo. Show a real result within 30 seconds, then walk through setup and recreate that result. Only quote a setup time you measured.
 - **Other stories.** A numbered lesson can promise eight distinct payoffs. A search explainer can answer a question using one example. A release video should demonstrate a change the viewer can use today.
 - Keep one example through the story. Resolve a question and introduce another roughly every minute. Give one brief subscription invitation after viewers learn something. Use the shared creator-cards.js Rahul Mirji photo strip with a cursor click and pop timed to “subscribe”. Keep the demo moving. End on the answer and one practical next move.

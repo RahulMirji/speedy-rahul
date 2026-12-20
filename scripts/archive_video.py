@@ -8,7 +8,7 @@ import shutil
 import tempfile
 import sys
 
-from series import PROJECT, register, read, TARGET, series_for, KITS
+from series import PROJECT, register, read, PILLARS, primary, series_for, KITS
 import json
 
 from release_folder import publish, retire_working_copy
@@ -46,6 +46,9 @@ def archive(source, section="master", library=None, *, pillar=None, episode=None
         raise ValueError("Destination conflicts with the episode kit")
     kit = kit or picked or KITS[0]
     with series_for(kit):
+        category = pillar or data.get('series', {}).get('pillar')
+        if category and category != 'extra':
+            primary(category, kit)
         if product:
             from products import check_master, check_sources, dashboard, progress
             if not (episode or data['series'].get('id')):
@@ -123,7 +126,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video", type=Path, nargs="+", help="Verified full-length release files")
     parser.add_argument("--section", choices=SECTIONS, default="master")
-    parser.add_argument("--pillar", choices=[*TARGET,"extra"])
+    parser.add_argument("--pillar", choices=[*PILLARS,"extra"])
     parser.add_argument("--episode-id", help="Stable ID shared by all versions of one film")
     parser.add_argument("--title")
     parser.add_argument("--kit", choices=KITS)

@@ -55,7 +55,7 @@ class Kits(unittest.TestCase):
             series.pitch('Long episode only')
             for i in range(2,11):
                 series.record(str(i),str(i),series.read()['next']['pillar'],'test.mp4',str(i))
-            self.assertEqual(series.read()['remaining'],series.TARGET)
+            self.assertEqual(series.read()['remaining'],series.YOUTUBE_TARGET)
         self.assertEqual(before,series.STATE.read_bytes())
         self.assertEqual(series.state_path(),series.STATE)
         self.assertEqual(series.read()['completed'],1)
@@ -65,31 +65,33 @@ class Kits(unittest.TestCase):
 
     def test_early_youtube_release_keeps_mix_and_resumes_rotation(self):
         with series.series_for('youtube-kit'):
-            series.record('1','Checkout','dev','pilot.mp4','pilot')
+            series.record('1','Checkout','systems','pilot.mp4','pilot')
             before=series.read()
-            self.assertEqual(before['next']['pillar'],'vibe')
-            selected=series.pitch('Run a new model locally','ai')
+            self.assertEqual(before['next']['pillar'],'ai')
+            selected=series.pitch('Chip production ramps','industry')
             self.assertEqual(selected['remaining'],before['remaining'])
-            self.assertEqual(selected['next']['pillar'],'ai')
-            self.assertEqual(series.read()['order'][0],'ai')
-            series.record('2','New model','ai','second.mp4','second')
-            self.assertEqual(series.read()['last']['pitch'],'Run a new model locally')
-            self.assertEqual(series.read()['next']['pillar'],'vibe')
+            self.assertEqual(selected['next']['pillar'],'industry')
+            self.assertEqual(series.read()['order'][0],'industry')
+            series.record('2','Chip production ramps','industry','second.mp4','second')
+            self.assertEqual(series.read()['last']['pitch'],'Chip production ramps')
+            self.assertEqual(series.read()['next']['pillar'],'ai')
             self.assertNotIn('pitch_pillar',series.read())
             for i in range(3,11):
                 series.record(str(i),str(i),series.read()['next']['pillar'],'test.mp4',str(i))
-            self.assertEqual(series.Counter(r['pillar'] for r in series.read()['history']),series.TARGET)
+            self.assertEqual(series.Counter(r['pillar'] for r in series.read()['history']),series.YOUTUBE_TARGET)
         self.assertFalse(series.STATE.exists())
 
     def test_pitch_replacement_and_full_category(self):
         with series.series_for('youtube-kit'):
             series.pitch('Breaking model','ai')
-            self.assertEqual(series.pitch('Back to the regular idea')['next']['pillar'],'dev')
+            self.assertEqual(series.pitch('Back to the regular idea')['next']['pillar'],'systems')
             series.pitch('Outage analysis','systems')
             series.record('1','Outage','systems','outage.mp4','first')
+            for i in (2, 3):
+                series.record(str(i),'Systems','systems','test.mp4',str(i))
             before=series.state_path().read_bytes()
             with self.assertRaises(ValueError):
-                series.pitch('Second outage','systems')
+                series.pitch('Fourth outage','systems')
             self.assertEqual(before,series.state_path().read_bytes())
         with self.assertRaises(ValueError):
             series.pitch('Accidental Reel override','ai')

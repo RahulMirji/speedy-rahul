@@ -1,6 +1,25 @@
 {
-  "dev": ["Which free tools catch a checkout bug before a customer does?", "Can a local model replace one paid API in a real app?", "Three ways to trace one slow request", "Run the same browser test against three real regressions"],
-  "vibe": ["Build a first coding agent that must pass one test", "Can a coding agent repair a checkout without changing the test?", "What MCP changes when two assistants need the same tool"],
-  "ai": ["What is RAG? Follow one wrong answer back to its source", "What is an AI agent? Build one loop and give it a stop condition"],
-  "systems": ["Eight engineering decisions behind a single checkout"]
+  "order": ["systems", "ai", "industry", "ai", "systems", "industry", "ai", "systems", "ai", "industry"],
+  "ideas": {
+    "systems": [
+      "How does a message reach two devices when one goes offline?",
+      "How can a checkout recover from a lost reply without charging twice?",
+      "What changes when a database query goes from a thousand rows to a million?",
+      "Where does a queued message go when a worker crashes?"
+    ],
+    "ai": [
+      "Which trending GitHub project can replace a paid workflow this week?",
+      "Which open-source project already covers the key feature of today's launch?",
+      "Which model file fits a 16 GB laptop while the editor and browser stay open?",
+      "Can a local coding agent fix a reproducible app bug with the same tests?",
+      "Which setting improves time to a correct answer on the same GPU?",
+      "Can you move a real project from a subscription product to a self-hosted alternative?"
+    ],
+    "industry": [
+      "Why did the price of the same RAM kit change in one market?",
+      "If AI spending is growing, where does the money go?",
+      "What would count as evidence of an AI market slowdown?",
+      "How does a chip production ramp affect what buyers can actually get?"
+    ]
+  }
 }

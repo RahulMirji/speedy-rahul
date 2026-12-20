@@ -11,7 +11,7 @@ import wave
 import textwrap
 
 from produce import ASSETS, HERE, compile_score, init, load, save, script_from
-from series import TARGET, read, KITS, series_for
+from series import PILLARS, primary, read, KITS, series_for
 from shared_assets import Library, attach, digest
 
 THREE = '0.178.0'
@@ -28,7 +28,8 @@ DEFAULTS = {
     'dev': ['key','terminal','key','terminal'],
     'vibe': ['key','terminal','key','terminal'],
     'ai': ['chip','terminal','chip','terminal'],
-    'systems': ['request','terminal','reply','terminal']
+    'systems': ['request','terminal','reply','terminal'],
+    'industry': ['chip','terminal','request','reply']
 }
 def need(ok,msg):
     if not ok:
@@ -91,8 +92,7 @@ def norm(word):
     return word.strip('.,!?:“”"').casefold()
 
 def build(brief):
-    cat=brief['pillar']
-    need(cat in TARGET,'Use one primary pillar')
+    cat=primary(brief['pillar'], brief.get('kit', KITS[0]))
     rows=brief['shots']
     need(len(rows)>=2,'Split the script at camera changes. Use one thought per line.')
     out=[]
@@ -229,7 +229,7 @@ def main():
     p.add_argument('input',type=Path,help='JSON brief or plain text with one spoken thought per line')
     p.add_argument('--kit',choices=KITS)
     p.add_argument('--topic')
-    p.add_argument('--pillar',choices=TARGET)
+    p.add_argument('--pillar',choices=PILLARS)
     p.add_argument('--three',type=Path,help='Existing three package for offline setup')
     p.add_argument('--preview',action='store_true',help='Also make silent contact sheets at estimated times')
     a=p.parse_args()
@@ -250,7 +250,7 @@ def main():
     wide = kit=='youtube-kit'
     with series_for(kit):
         upcoming=read()['next']
-        brief['pillar']=a.pillar or brief.get('pillar') or upcoming['pillar']
+        brief['pillar']=primary(a.pillar or brief.get('pillar') or upcoming['pillar'], kit)
         if wide:
             brief.setdefault('id',str(upcoming['episode']))
     if wide:
