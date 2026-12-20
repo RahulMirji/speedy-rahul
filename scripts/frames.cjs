@@ -49,9 +49,18 @@ async function proof(browser){
   for(const b of score.beats) for(const n of [b.frame-1,b.frame,Math.round((b.end+b.at)*.5*score.fps)])frames.add(Math.min(score.frames-1,Math.max(n,0)));
   for(const n of score.inspectFrames||[])frames.add(n);
   const ids=[...frames].sort((a,b)=>a-b);
-  for(let i=0;i<ids.length;i++)fs.writeFileSync(F("proof/"+String(i).padStart(5,"0")+".jpg"),await capture(ids[i]));
+  const stamps = {};
+  for(let i=0;i<ids.length;i++){
+    const name = String(i).padStart(5,"0")+".jpg", file = F("proof/"+name);
+    const data = await capture(ids[i]);
+    if(fs.existsSync(file) && (!fs.lstatSync(file).isFile() || fs.statSync(file).nlink!==1))
+      throw Error("Expected an unlinked preview image: "+file);
+    fs.writeFileSync(file,data);
+    stamps[name] = require("node:crypto").createHash("sha256").update(data).digest("hex");
+  }
   fs.writeFileSync(F("proof/index.json"),JSON.stringify(ids.map((frame,i)=>({i,frame,sec:frame/score.fps})),null,2));
   ff(["-framerate","30","-start_number","0","-i","proof/%05d.jpg","-vf","trim=end_frame="+ids.length+(wide?",scale=384:216,tile=4x5":",scale=216:384,tile=5x4")+":padding=5:margin=6:color=0x777777","-q:v","2","-frames:v",String(Math.ceil(ids.length/20)),"proof/sheet-%03d.jpg"]);
+  fs.writeFileSync(F("proof/.generated-frames.json"),JSON.stringify(stamps));
   console.log("Review",ids.length,"frames on",Math.ceil(ids.length/20),"sheets in proof/. Use index.json for timing.");
 }
 async function render(browsers){

@@ -47,8 +47,10 @@ def prepare(brief,plan):
         plan['omitSubscribe']=True
 
 def install(folder):
-    for name in ['AGENTS.md','wide.css','youtube-overlays.js']:
-        shutil.copyfile(ASSETS/name,folder/name)
+    from shared_assets import attach
+    shutil.copyfile(ASSETS/'AGENTS.md',folder/'AGENTS.md')
+    for name in ['wide.css','youtube-overlays.js']:
+        attach(folder, name, 'components', ASSETS/name)
     p=folder/'index.html'
     p.write_text(p.read_text().replace('content="width=1080"','content="width=1920"')
                  .replace('</head>','<link rel="stylesheet" href="wide.css"></head>'))

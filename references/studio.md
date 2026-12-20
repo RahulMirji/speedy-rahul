@@ -11,7 +11,7 @@ Use this path for new developer videos. Follow [3D scenes only](insta-3d.md) acr
 
 ### Quick start
 
-Set S to this skill and run in the project folder. See [production](production.md) for dependencies and Cartesia setup. The template uses Python 3.9+, Chrome with WebGL2, local puppeteer-core, Node, FFmpeg and FFprobe. The first template creation installs only three@0.178.0 with lifecycle scripts disabled in the local cache. For offline creation pass `--three /path/to/node_modules/three` with that version. Every generated episode gets a local copy of the required modules and their license.
+Set S to this skill and run in the project folder. See [production](production.md) for dependencies and Cartesia setup. The template uses Python 3.9+, Chrome with WebGL2, local puppeteer-core, Node, FFmpeg and FFprobe. The first template creation installs only three@0.178.0 with lifecycle scripts disabled in the local cache. For offline creation pass `--three /path/to/node_modules/three` with that version. The [shared asset library](shared-library.md) supplies pinned relative links to the required modules and license. A full cache hit skips package installation.
 
 ```sh
 S="$HOME/.codex/skills/speedy-rahul"
@@ -41,7 +41,7 @@ python3 "$S/scripts/produce.py" render "$E" --jobs 2
 python3 "$S/scripts/series.py" status
 ```
 
-Use align in place of voice for an existing approved take. Each command rebuilds timing from the actual voice. The preview never passes silent audio to render. Verify the master and library copy under [release checks](production.md#release-checks). Never auto-post.
+Use align in place of voice for an existing approved take. Each command rebuilds timing from the actual voice. The preview never passes silent audio to render. Verify the packaged master and its companions under [release checks](production.md#release-checks). Never auto-post.
 
 ## Choose the picture from the verb
 

@@ -59,7 +59,7 @@ Set `plan.json` → `series` to a stable ID and primary pillar. For example, `{"
 
 - The installed render command archives and registers a new verified master. For a custom or copied renderer, use the [archive helper](production.md#save-the-finished-video) once after review. If metadata is missing, supply the proper overrides. The archive can retry an identical file safely.
 - The helper locks the ledger and replaces last, next and remaining together. Revisions update the file and checksum history without consuming another slot. An older recut stays in its original history entry. Repeated hashes, rehearsal plans, mobile copies, previews and separate sound edits consume zero slots. The tenth counted release opens a fresh cycle. A generated video does not mean it was posted.
-- Recheck status against the actual library filename. After a new master show progress briefly. For YouTube share a new candidate only after the current discovery pass. For Insta-Kit show the next pillar and candidate. Keep a backup of the private folder when moving machines. Use one authoritative ledger across installations. Never push the live ledger to a public repo.
+- Recheck status against the actual export filename. After a new master show progress briefly. For YouTube share a new candidate only after the current discovery pass. For Insta-Kit show the next pillar and candidate. Keep a backup of the private folder when moving machines. Use one authoritative ledger across installations. Never push the live ledger to a public repo.
 
 ```sh
 python3 "$S/scripts/archive_video.py" "$E/final.mp4" --episode-id 18 --pillar dev --title "Find the broken commit"

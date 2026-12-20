@@ -20,13 +20,13 @@ Use the installed skill’s references/series.md and references/studio.md. Run s
 
 ## Save every completed render
 
-Every agent must save a verified copy of the finished master and each completed revision in the project's `speedy rahul/` folder. Keep the episode and exports. The installed Speedy Rahul render command handles this automatically. For custom renders and local episode scripts, run the following after final checks with the path to the finished movie.
+Follow references/shared-library.md in the installed Speedy Rahul skill. Check shared assets first and link verified originals. Package each master and revision with its thumbnail, captions and post text under exports/Instagram in its own folder. Only Rahul deletes finished releases. The installed render command handles packaging. For custom renders run the following after final checks.
 
 ```sh
 python3 "$HOME/.codex/skills/speedy-rahul/scripts/archive_video.py" "$E/final.mp4"
 ```
 
-If a custom master lacks plan metadata, add --episode-id and --pillar to the archive command. Confirm the last and next entries with scripts/series.py status. Set `E` to this episode's absolute path. Verify and link the printed library file. See the skill’s production guide for additional mobile or sound versions. Skip previews, proof clips, rehearsals and unfinished renders.
+If a custom master lacks plan metadata, add --episode-id and --pillar to the archive command. Confirm the last and next entries with scripts/series.py status. Set `E` to this episode's absolute path. Verify and link the printed release file. See the skill’s production guide for additional mobile or sound versions. Skip previews, proof clips, rehearsals and unfinished renders.
 
 ## Every screen, every build and edit
 

@@ -55,7 +55,7 @@ These are checkpoints in the agent's work. Inspect proof/sheet-*.jpg and the rel
 
 ## Save the finished video
 
-For every new full render or completed edit, save a separate video in the project's `speedy rahul/` folder alongside `videos/` and `exports/`. All agents and renderers follow this rule. Keep the episode and exports intact. The installed `produce.py render` command copies the final after its technical checks and loop preview. The local example is a rehearsal and stays out of the library.
+Use the [shared library and release workflow](shared-library.md). Before rendering, prepare the thumbnail and post copy. The installed render command verifies each release and packages the movie with its captions and artwork under `exports/Instagram/` or `exports/YouTube/`. Each completed edit gets a separate folder. Only Rahul removes a release after upload. Preserve editable sources. Rehearsals and previews stay outside exports.
 
 For a custom renderer, a standalone episode script, a direct FFmpeg edit or an older project, run the installed helper after validating the finished file. Use the final master path even if you also made an export with a different name.
 
@@ -64,13 +64,13 @@ S="$HOME/.codex/skills/speedy-rahul"
 python3 "$S/scripts/archive_video.py" "$E/final.mp4"
 ```
 
-The helper uses SPEEDY_RAHUL_ROOT, the original series project when installed there, or the working directory on a portable checkout. A master also updates private series history. Keep series.id and series.pillar in plan.json or add `--episode-id 18 --pillar dev` with the correct values for a custom release. Confirm `python3 "$S/scripts/series.py" status` after archiving. A generic `final.mp4` takes its name from the episode folder. Nested cuts keep their variant names. The helper verifies the copy using SHA-256, reuses an identical copy and gives changed versions a new suffix. Confirm the printed file exists and link it as the finished video. Correct copy errors before delivery.
+The helper uses SPEEDY_RAHUL_ROOT, the original series project when installed there, or the working directory on a portable checkout. A master also updates private series history. Use the printed release path after packaging. Keep series.id and series.pillar in plan.json or add `--episode-id 18 --pillar dev` with the correct values for a custom release. Confirm `python3 "$S/scripts/series.py" status` after archiving. A generic `final.mp4` takes its name from the episode folder. Nested cuts keep their variant names. The helper verifies the copy using SHA-256, reuses an identical copy and gives changed versions a new suffix. Confirm the printed file exists and link it as the finished video. Correct copy errors before delivery.
 
 When you also deliver a full mobile encode or a separate sound edit, use the same command with `--section mobile` or `--section sfx` and the corresponding file path. Keep proof clips, hooks, replay checks, rehearsal excerpts, picture-only tracks and project files outside the library.
 
 ## Local releases and revisions
 
-For a complete release, retain the numbered editable episode, source notes, raw takes, dry voice, effects, mix, timing and original supplied media. Save a clearly named MP4 in the project exports folder. When helpful, add a portrait cover, the opening through the first proof shot, SRT, dry voice, script, sources and a small proof sheet. Ensure any requested editable archive includes its renderer, source assets and reproduction steps. Test the archive and exclude secrets, unrelated media and redundant scratch files. Keep the work local.
+For a complete release, retain the numbered editable episode, source notes, raw takes, dry voice, effects, mix, timing and original supplied media. Keep the finished upload materials together in the verified folder. Keep proof sheets and opening previews inside the episode. Ensure any requested editable archive includes its renderer, source assets and reproduction steps. Test the archive and exclude secrets, unrelated media and redundant scratch files. Keep the work local.
 
 If a shot needs a separate renderer, keep the same timing contract. The latest Astra episode illustrates pre-rendered Blender assets and frame-indexed Canvas compositing. The starter supports HTML and exact-frame imagery. Do not claim the HTML helper makes a 3D scene on its own. Treat supplied media as local inputs. Verify any cut, crop and final handoff on the exported encode.
 

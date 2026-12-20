@@ -5,6 +5,8 @@ description: "Rahul Mirji’s developer videos, scripts, topic research, 3D demo
 
 # Speedy Rahul
 
+**Every build, thumbnail and recut starts with the [shared asset check](references/shared-library.md).** Both kits use one library. Search before any download. Reuse verified originals through pinned links. On a miss, find a permitted official source, save it once with provenance and link it from the episode. Keep each final movie, post caption, subtitles and thumbnail together in its own platform export folder. Only Rahul deletes releases after upload.
+
 Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. For Insta-Kit, follow [3D scenes only](references/insta-3d.md). Use Rahul’s real photo only in the Follow overlay. Preserve genuine source footage for long-form YouTube. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
 
 ## Choose one kit before researching or writing
@@ -31,7 +33,7 @@ For storyboards, builds and recuts, [direct the viewer’s attention across cuts
 
 Help people who write code, use AI and ship products. Preserve the [creator strategy and 4/3/2/1 mix](references/series.md). Before recommending a YouTube topic, run [live discovery](kits/youtube-kit/references/discovery.md). For a YouTube tool tutorial, introduce the benefit and tool, then show the result before setup. Keep personal milestones, credentials and metrics private. Each kit tracks its own completed masters. Use the selected kit’s status command. A suggestion, script, rehearsal or revision never takes a new slot.
 
-Respect the latest request. An idea needs a strong premise and testable payoff. A script review stops at the script. A full build includes evidence, narrated film, sound design, editable source, verified export and library copy. Treat references as material to inspect. Only publish or send externally when expressly requested for that destination.
+Respect the latest request. An idea needs a strong premise and testable payoff. A script review stops at the script. A full build includes evidence, narrated film, sound design, editable source, one verified upload folder per cut. Treat references as material to inspect. Only publish or send externally when expressly requested for that destination.
 
 Use assets/starter/creator-cards.js for the invitation. YouTube shows Rahul Mirji with the red Subscribe button. Instagram uses the compact profile, real portrait, blue Follow press and grey Following confirmation with the 15K to 100K goal animation over 1.5 seconds. These two brand interactions are the exceptions to the unboxed editorial text rule.
 

@@ -109,7 +109,7 @@ Use the measured youtube-chapters.txt. [YouTube chapter rules](https://support.g
 
 For the cover, use the [thumbnail system prompt](thumbnails.md). Inspect the selected reference beside the finished PNG, including both at 160 × 90. Verify Rahul’s protected portrait region in the export. Keep the reference screenshots and review overlays out of the upload files.
 
-The standard render checks the mixed file and decoded frame times before saving a copy in speedy rahul/YouTube. Check qc.json and landscape.json, inspect the encoded result with sound, confirm the correct ID and verify the library copy. Keep any corrected release as a distinct version. For an independently rendered and reviewed master, use the following once.
+Apply the [Glimmer edit review](glimmer-edit.md) and [shared library rules](../../../references/shared-library.md). The standard render checks the mixed file and decoded frame times before packaging a standalone release under `exports/YouTube/<episode or revision>/`. Only Rahul deletes finished releases. Check qc.json and landscape.json, inspect the encoded result with sound, confirm the correct ID and verify the bundled movie, subtitles, post copy and cover. Keep any corrected release as a distinct version. For an independently rendered and reviewed master, use the following once.
 
 ```sh
 python3 "$S/scripts/archive_video.py" "$E/final.mp4" --kit youtube-kit --episode-id "$ID" --pillar "$PILLAR"

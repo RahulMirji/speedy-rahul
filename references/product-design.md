@@ -61,7 +61,7 @@ For “from the moment I hit Send to the moment you press Play,” use the Whats
 
 Review the encoded shot muted at phone size. Can a viewer identify the active layer, tell whose screen is whose and track the item without a jump? Replay with sound to check the gesture, arrival and playback order. If the action feels rushed, simplify the path and preserve the pause at arrival.
 
-For a local reference, inspect `videos/74.whatsapp-v2/final.mp4` around 19–24 seconds for the two chats and Device Discovery, then 46–48 seconds for Signal Protocol. Match new shots to their own narration.
+For a local reference, inspect `exports/Instagram/74.whatsapp-v2/74.whatsapp-v2.mp4` around 19–24 seconds for the two chats and Device Discovery, then 46–48 seconds for Signal Protocol. Match new shots to their own narration.
 
 ### Write and stage the story
 
@@ -93,6 +93,6 @@ These timestamps describe the supplied edits. Their architecture claims require 
 
 The regular release ID is separate from the on-screen episode number. Use the next unused general ID, keep it stable for revisions and never reuse an old Day ID. Set the pillar to `systems` even when the ordinary quota is full. Use `next.design` from the product queue, or the selected product key and angle. For example, use `"design": "instagram:A"` and `"pillar": "systems"` at the top level of a Studio brief. In a freeform or custom project put both fields inside `plan.json` under `series` alongside its unique `id`. For a second story use a new release ID and the unused angle.
 
-Use [the standard archive workflow](production.md#save-the-finished-video). For a custom render keep the tagged plan and research file alongside the verified master. Never submit a draft, proof, silent test or teaser as a master. A generated and verified library copy updates the private ledger and refreshes the HTML index automatically. A revision must retain the original ID and design tag. A duplicate, preview, mobile copy or sound edit never advances progress. If the index is missing, rebuild with `products.py --html` for the selected kit.
+Use [the standard archive workflow](production.md#save-the-finished-video). For a custom render keep the tagged plan and research file alongside the verified master. Never submit a draft, proof, silent test or teaser as a master. A verified export updates the private ledger and refreshes the HTML index automatically. A revision must retain the original ID and design tag. A duplicate, preview, mobile copy or sound edit never advances progress. If the index is missing, rebuild with `products.py --html` for the selected kit.
 
 Recheck the product queue after generation. Report the completed product, tier progress and next story. “Generated” is distinct from “published”. Do not upload, post or share a video without explicit direction.

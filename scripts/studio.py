@@ -12,6 +12,7 @@ import textwrap
 
 from produce import ASSETS, HERE, compile_score, init, load, save, script_from
 from series import TARGET, read, KITS, series_for
+from shared_assets import Library, attach, digest
 
 THREE = '0.178.0'
 ACTIONS = {
@@ -34,7 +35,15 @@ def need(ok,msg):
         raise ValueError(msg)
 
 def engine(root, target):
+    files = ('build/three.module.js','build/three.core.js','LICENSE',
+             'examples/jsm/geometries/RoundedBoxGeometry.js','examples/jsm/environments/RoomEnvironment.js')
+    names = {fn:'three-'+THREE+'-'+Path(fn).name for fn in files}
     if not root:
+        with Library().locked() as lib:
+            if all('runtime/'+name in lib.rows or 'runtime/'+name in lib.alias for name in names.values()):
+                for fn,name in names.items():
+                    lib.link(target.parent, Path(target.name)/Path(fn).name, 'runtime/'+name)
+                return
         root=Path.home()/'.cache'/'speedy-rahul'/THREE/'node_modules'/'three'
         if not (root/'package.json').is_file():
             root.parents[1].mkdir(parents=True,exist_ok=True)
@@ -42,9 +51,8 @@ def engine(root, target):
                 '--no-save','--prefix',str(root.parents[1]),'three@'+THREE],check=True)
     need(load(root/'package.json')['version']==THREE,'Use three@'+THREE)
     target.mkdir(exist_ok=True)
-    for fn in ('build/three.module.js','build/three.core.js','LICENSE',
-               'examples/jsm/geometries/RoundedBoxGeometry.js','examples/jsm/environments/RoomEnvironment.js'):
-        shutil.copyfile(root/fn,target/Path(fn).name)
+    for fn,name in names.items():
+        attach(target.parent, Path(target.name)/Path(fn).name, 'runtime', root/fn, name)
 
 def guess(line,category,index):
     for kind,pattern in [
@@ -172,7 +180,11 @@ def evidence(root,folder,v,i,seconds):
     if v['mode'] not in ('proof','phone'):
         return
     path=(root/v.pop('file')).resolve()
-    need(root.resolve() in path.parents and path.is_file(),'Evidence must be a local file within the brief folder')
+    if root.resolve() not in path.parents:
+        with Library().locked() as lib:
+            key = lib.by_hash.get(digest(path)) if lib.store in path.parents and path.is_file() else None
+            need(key and lib.checked(key).resolve()==path,'Use local evidence or a verified shared asset')
+    need(path.is_file(),'Missing local evidence')
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
         '-show_entries','stream=width,height','-of','json',str(path)]))['streams'][0]
     v.update(iw=info['width'],ih=info['height'])
@@ -183,7 +195,7 @@ def evidence(root,folder,v,i,seconds):
     dest=folder/'media'/f'proof{i}'
     if path.suffix.lower() in ('.png','.jpg','.jpeg','.webp'):
         dest=dest.with_suffix(path.suffix.lower())
-        shutil.copyfile(path,dest)
+        attach(folder, dest.relative_to(folder), 'images', path)
     else:
         dest.mkdir(exist_ok=True)
         # Decode a bounded interval. The final check below rejects a short source.
@@ -268,8 +280,8 @@ def main():
     engine(a.three,folder/'engine')
     for i,c in enumerate(chapters):
         evidence(src.parent,folder,c['visual'],i,max(4,sum(len(b['say'].split()) for b in c['beats'])*.55+2))
-    for name in ('studio.js','draw.js'):
-        shutil.copyfile(ASSETS/'studio'/name,folder/name)
+    attach(folder, 'studio.js', 'components', ASSETS/'studio/studio.js')
+    shutil.copyfile(ASSETS/'studio/draw.js',folder/'draw.js')
     html=folder/'index.html'
     html.write_text(html.read_text().replace('<script src="score.js">',
         '<script type="importmap">{"imports":{"three":"./engine/three.module.js"}}</script><script src="score.js">'))

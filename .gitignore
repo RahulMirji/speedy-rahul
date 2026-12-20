@@ -10,3 +10,15 @@ node_modules/
 *.mp4
 *.wav
 *.zip
+
+# Private release folders and reusable media in standalone workspaces
+/exports/
+/shared/assets/
+/shared/catalog.json
+/shared/.assets.lock
+/shared/runtime/
+/.speedy-release.lock
+/archive/
+/videos/
+/youtube/
+/profile pic.png

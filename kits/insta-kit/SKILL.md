@@ -5,6 +5,8 @@ description: "Speedy Rahul short-form developer videos for Facebook and Instagra
 
 # Insta-Kit
 
+**Every build, thumbnail and recut starts with the [shared asset check](../../references/shared-library.md).** Both kits use one library. Search before any download. Reuse verified originals through pinned links. On a miss, find a permitted official source, save it once with provenance and link it from the episode. Keep each final movie, post caption, subtitles and thumbnail together in its own platform export folder. Only Rahul deletes releases after upload.
+
 Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. Study real captures as references. Explain Android-only mechanisms on a separate labelled 3D model. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
 
 Facebook and Instagram share this short-form production workflow and one episode ID. A request for a YouTube Short keeps this vertical workflow. A video about YouTube can be a Reel. If the requested destination is a regular YouTube video, switch to [YouTube-Kit](../youtube-kit/SKILL.md).
@@ -43,7 +45,7 @@ For new builder videos start with [the scene recipe](../../references/studio.md)
 
 ## Save every finished video
 
-Every AI using this skill must save a verified copy of each full render and completed recut in `speedy rahul/` at the project root. Keep the editable episode, original master and existing exports. The standard render command copies the master automatically. For **every custom renderer** and any additional release, run the [library copy command](../../references/production.md#save-the-finished-video) after the final checks. Preserve distinct versions. Skip proofs, previews, rehearsals and unfinished renders. Verify the saved path and link the library video in the handoff.
+Package each cut under `exports/Instagram/<episode or revision>/`. The standard renderer does this automatically. After checking any custom render, run the [release command](../../references/production.md#save-the-finished-video). Keep editable sources. Skip proofs, previews and rehearsals. Link the verified movie and its folder.
 
 ## Review every screen on every creation and edit
 

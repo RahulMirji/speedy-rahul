@@ -11,7 +11,10 @@ import sys
 from series import PROJECT, register, read, TARGET, series_for, KITS
 import json
 
-LIBRARY = PROJECT / "speedy rahul"
+from release_folder import publish, retire_working_copy
+from shared_assets import Library
+
+LIBRARY = PROJECT / "exports"
 SECTIONS = {"master": "", "mobile": "Mobile", "sfx": "Sound edits"}
 
 
@@ -33,7 +36,7 @@ def title(source):
     return " - ".join(parts) or source.parent.name
 
 
-def archive(source, section="master", library=LIBRARY, *, pillar=None, episode=None, title_override=None, kit=None):
+def archive(source, section="master", library=None, *, pillar=None, episode=None, title_override=None, kit=None):
     plan = Path(source).resolve().parent/'plan.json'
     data = json.loads(plan.read_text()) if plan.exists() else {}
     picked = data.get('kit')
@@ -49,16 +52,24 @@ def archive(source, section="master", library=LIBRARY, *, pillar=None, episode=N
                 raise ValueError('Product tracking requires a stable series.id or --episode-id')
             check_sources(plan.parent, data)
             check_master(Path(source).resolve())
-        path = library/'YouTube' if kit=='youtube-kit' else library
+        if library is None:
+            if data.get('preview') or data.get('rehearsal'):
+                raise ValueError('Only full releases belong in exports')
+            with Library(PROJECT).locked() as assets:
+                assets.verify(plan.parent)
+        path = library/'YouTube' if library is not None and kit=='youtube-kit' else library
         dest = _archive(source, section, path, pillar, episode, title_override, kit)
         if product:
             index = dashboard()
             state = progress(read())
             print(f"Product design: {state['products']}/160 covered. Next: {state['next']}. Index: {index}", file=sys.stderr)
+        if library is None:
+            retire_working_copy(source, dest, PROJECT)
         return dest
 
 def _archive(source, section, library, pillar, episode, title_override, kit):
-    dest = copy_verified(source, section, library)
+    dest = (publish(source, LIBRARY, kit, title(Path(source).absolute()), section)
+            if library is None else copy_verified(source, section, library))
     if section == "master":
         result = register(source, dest, digest(dest), pillar=pillar, episode=episode, title=title_override)
         upcoming = read()['next']
@@ -68,7 +79,7 @@ def _archive(source, section, library, pillar, episode, title_override, kit):
     return dest
 
 
-def copy_verified(source, section="master", library=LIBRARY):
+def copy_verified(source, section, library):
     source = Path(source).resolve(strict=True)
     if not source.is_file() or not source.stat().st_size or source.suffix.lower() not in {".mp4", ".mov", ".m4v"}:
         raise ValueError(f"Expected a nonempty finished video at {source}")
