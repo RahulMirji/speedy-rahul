@@ -2,6 +2,12 @@
 
 Read YouTube-Kit references/channel-strategy.md. Use `systems` for engineering, `ai` for models, GPU setup, trending repos and alternatives to any product, or `industry` for business and technology shifts. Follow references/repochad.md for live GitHub and alternative checks, or references/ai-industry.md for a documentary. Preserve the chosen category and ID through release. Keep private data out of public examples.
 
+Follow the installed Speedy Rahul references/people-and-logos.md. On first mention show a verified real photo of each named person and the original official logo or crest of each named company, product or organisation. Keep editorial photos still. Show human roles acting in context, with a visible result. Log asset sources and check the exported actions muted with labels covered.
+
+Use a **MacBook emulator** whenever a laptop appears in a scene, mockup, cover or thumbnail. Match the aluminum unibody, hinged 16:10 display, thin black bezel, camera notch, black keyboard and large centered trackpad. For 3D scenes, link `components/macbook-3d.js` from the shared library and pass the scene helpers listed in `macbook3D`. Use native macOS menus, window controls, typography and pointer behavior. Keep the chassis fixed during screen close-ups. Track the screen content to the lid and check text at phone size. Keep genuine footage intact. Show steps exclusive to Windows or Linux in a native screen crop or a clearly labeled virtual machine.
+
+For modelled assets follow the installed Speedy Rahul references/components.md and references/physical-direction.md. Inventory and search first with scripts/components.py plan. Reuse and pin verified parts. Research, build, inspect and register missing components before linking them. Keep this kit’s format and recheck contact, lighting, camera stops and readability in this shot.
+
 Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. Preserve genuine source footage. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
 
 Use the installed Speedy Rahul references/research.md live search for every new video. For a Let's Design product episode follow references/product-design.md in that skill and preserve series.design. Check products.py --kit youtube-kit after archiving.

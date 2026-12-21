@@ -13,6 +13,12 @@ Use this check for new productions, revisions, trims, sound edits and caption pa
 
 ## Cut on action and hold the result
 
+Use the [physical camera, joint and hold checks](physical-direction.md) for each shot. Keep a stable physical anchor as the teaching state changes. Verify cue timing at contact and compare the actual last readable frame with the next shot.
+
+**Guide the viewer’s eye through every camera move and cut.** In the shot notes, name the starting point of attention, what leads the eye and where it lands. Let the action lead. Follow the subject along its path, brake on the result and hold long enough to read it. When focus changes, use a glance, gesture, light or moving object to lead the eye to the next subject. Match screen position and direction across the cut, including the loop. Remove any sideways drift, orbit, zoom, shake or extra angle that makes the viewer search again. Use a locked camera when the action alone carries attention.
+
+Check the cut at phone size, muted and at normal speed. Follow the intended detail with one finger. If the finger has to jump without a visible cue, reframe or retime that handoff. Check again with sound. The footage should still guide the eye without the voice or effects.
+
 Before animating, use the existing beat's `action` or shot notes to specify the object, spoken cue, change of view, sound and readable end state. A new caption alone needs no camera move. When a scene drags, shorten the approach first. Keep the moment when viewers can verify what changed.
 
 1. **Cut through a familiar action.** Try a wide view, a tight cut at contact and the result. Keep the subject near the same screen position and moving in the same direction across the cut. A new location or actor may need a wider view first. Prefer a direct cut to a full-screen flash. Save a change of light for a meaningful event, such as power returning.

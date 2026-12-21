@@ -29,6 +29,7 @@ async function pageFor(browser) {
   await p.evaluate(async()=>{ await window.loadedFrame; await document.fonts.ready; });
   const dims=await p.evaluate(()=>{const c=document.querySelector('#canvas');return c?[c.offsetWidth,c.offsetHeight]:null});
   if(dims && (dims[0]!==width||dims[1]!==height))throw Error('Kit and stage size disagree: '+dims.join('x'));
+  if(!wide) await p.evaluate(require('./vignette-guard.cjs'));
   const cdp=await p.createCDPSession();
   return async frame=>{
     if(errors.length)throw Error(errors.join("\n"));

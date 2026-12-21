@@ -1,0 +1,187 @@
+[
+  {
+    "id": "workbench-v1",
+    "type": "helper",
+    "aliases": [
+      "assembly",
+      "PBR",
+      "materials",
+      "camera",
+      "motion",
+      "physics",
+      "lighting",
+      "Three.js"
+    ],
+    "fit": "Deterministic geometry, lit print, roughness and a camera stop before contact.",
+    "api": "bench({T,RoundedBoxGeometry}), span(p,start,end), view(part,p)",
+    "limits": "Three.js r178, browser with Canvas. Millimetres, right-handed, Y up.",
+    "sources": [
+      "https://threejs.org/docs/pages/MeshStandardMaterial.html"
+    ],
+    "requires": [],
+    "license": "Original Speedy Rahul component code. Source links are for physical or technical reference only.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "sodimm-v1",
+    "type": "part",
+    "aliases": [
+      "RAM",
+      "memory",
+      "laptop RAM",
+      "SO-DIMM",
+      "SODIMM DDR5",
+      "removable memory",
+      "262 pin"
+    ],
+    "fit": "Removable DDR5 SO-DIMM on an illustrative service bench. Align, insert, pivot and latch.",
+    "api": "build(ctx) · seek(0..1) · latch at 0.89",
+    "limits": "69.6 × 30 mm board, key centre 33.55 mm, 262 contacts. Illustrative layout and socket. No phone or MacBook use.",
+    "sources": [
+      "https://www.kingston.com/datasheets/KF556S40IB-16.pdf#page=2",
+      "https://www.kingston.com/en/support/technical/how-to-install-memory-laptop"
+    ],
+    "contact": 0.89,
+    "requires": [
+      "workbench-v1"
+    ],
+    "license": "Original Speedy Rahul component code. Source links are for physical or technical reference only.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "lpddr-v1",
+    "type": "part",
+    "aliases": [
+      "RAM",
+      "memory",
+      "LPDDR5",
+      "soldered memory",
+      "phone RAM",
+      "mobile DRAM",
+      "BGA",
+      "WFBGA"
+    ],
+    "fit": "Board-mounted LPDDR5 inspection cutaway. Expose the solder interface.",
+    "api": "build(ctx) · seek(0..1) · exposed at 0.80",
+    "limits": "14 × 12.4 × 0.69 mm class, 496 solder balls. Illustrative contact pattern, host and cutaway. Never present as live removal or a specific phone teardown.",
+    "sources": [
+      "https://www.micron.com/products/memory/lpddr-components/lpddr5/part-catalog/part-detail/sm2g64y42md8fcl-ut"
+    ],
+    "contact": 0.8,
+    "requires": [
+      "workbench-v1"
+    ],
+    "license": "Original Speedy Rahul component code. Source links are for physical or technical reference only.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "rack-1u-v1",
+    "type": "part",
+    "aliases": [
+      "server",
+      "blade",
+      "1U",
+      "rack server",
+      "drive bay",
+      "hot swap",
+      "tray",
+      "HDD",
+      "carrier",
+      "data centre",
+      "datacenter"
+    ],
+    "fit": "1U rack section with eight carriers. Select one, open its handle and withdraw along rails.",
+    "api": "build(ctx,{bay:5}) · bay 1..8 · seek(0..1) · handle open at 0.52",
+    "limits": "Generic 482 × 42.8 × 758 mm class. Illustrative face, lid and rail detail. No branded server, physical blade or claimed production topology.",
+    "sources": [
+      "https://i.dell.com/sites/csdocuments/Product_Docs/en/poweredge-r650-spec-sheet.pdf#page=2",
+      "https://www.dell.com/support/contents/en-us/videos/videoplayer/how-to-replace-hard-drive-carrier-for-poweredge-r7525/6144983895001"
+    ],
+    "contact": 0.52,
+    "requires": [
+      "workbench-v1"
+    ],
+    "license": "Original Speedy Rahul component code. Source links are for physical or technical reference only.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "woofer-v1",
+    "type": "part",
+    "aliases": [
+      "bass",
+      "woofer",
+      "loudspeaker",
+      "speaker",
+      "monitor speaker",
+      "speaker cone",
+      "driver"
+    ],
+    "fit": "Two-way monitor. Fixed cabinet with axial cone travel and flexible surround.",
+    "api": "build(ctx) · seek(0..1) · pulse begins at 0.34",
+    "limits": "Illustrative 218 mm cabinet. Slowed displacement for teaching. Not a measured audio waveform.",
+    "sources": [
+      "https://eminence.com/pages/how-speakers-work"
+    ],
+    "contact": 0.34,
+    "requires": [
+      "workbench-v1"
+    ],
+    "license": "Original Speedy Rahul component code. Source links are for physical or technical reference only.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "macbook-3d",
+    "type": "adapter",
+    "aliases": [
+      "laptop",
+      "MacBook",
+      "Mac",
+      "notebook computer"
+    ],
+    "fit": "Original MacBook adapter for custom Three.js scenes. Requires the host scene helpers.",
+    "api": "macbook3D(parent, paintScreen, {group,box,cyl,mat,batch,face,plate,material})",
+    "limits": "Classic source file. Integrate in a custom renderer. Recheck screen layout and hinge for every shot.",
+    "sources": [
+      "https://www.apple.com/macbook-pro/"
+    ],
+    "requires": [],
+    "license": "Original Speedy Rahul component code. Source links are for physical or technical reference only.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  }
+]

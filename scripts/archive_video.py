@@ -58,6 +58,9 @@ def archive(source, section="master", library=None, *, pillar=None, episode=None
         if library is None:
             if data.get('preview') or data.get('rehearsal'):
                 raise ValueError('Only full releases belong in exports')
+            if kit == 'insta-kit':
+                from check_vignette import verify
+                verify(source, plan.parent / 'evidence' / (Path(source).stem + '-vignette.json'))
             with Library(PROJECT).locked() as assets:
                 assets.verify(plan.parent)
         path = library/'YouTube' if library is not None and kit=='youtube-kit' else library

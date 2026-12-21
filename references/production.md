@@ -1,6 +1,6 @@
 # One request through delivery
 
-This page describes Insta-Kit. Apply [3D scenes only](insta-3d.md) to every new shot. Audit the source, including custom renders, for flat assets before rendering. For a regular YouTube upload use [the landscape workflow](../kits/youtube-kit/references/production.md). Shared dependencies, licensed assets and TTS setup apply to both.
+This page describes Insta-Kit. Apply [3D scenes only](insta-3d.md) to every new shot. Audit the source, including custom renders, for flat substitutes before rendering. Verify [real portraits, original marks and human actions](people-and-logos.md) at storyboard and final review. For a regular YouTube upload use [the landscape workflow](../kits/youtube-kit/references/production.md). Shared dependencies, licensed assets and TTS setup apply to both.
 
 For a requested full Reel, carry the selected topic or approved script through picture and sound. Keep topic-only, study, caption and script-only requests at the requested scope. For a script review, write directly in chat unless Rahul asks for files. Use the production scaffold for a build. The renderer cannot research or direct the film for you.
 
@@ -42,6 +42,10 @@ These are checkpoints in the agent's work. Inspect proof/sheet-*.jpg and the rel
 - The bundled renderer generates sfx.wav and mix.wav, measures narration, levels the mix, renders picture.mp4 and muxes final.mp4. It verifies dimensions, codecs, duration, frame count, decodability and encoded loudness. Aim near −16 LUFS with true peak below −1 dBTP. If the mix buries speech, reduce specific effects. Do not normalize a bad balance louder. Listen to the final encode through available playback or audio review tools.
 
 ## Release checks
+
+Apply [the physical proof checks](physical-direction.md#proof-before-reuse-and-release) to all new and changed 3D assets. Confirm the [component inventory](components.md), pinned versions and proof strip. Review where each changed value remains readable. Fix any failed check before release.
+
+- Follow the [vignette checks](portrait.md#vignette-checks) on all portrait cuts. Confirm one pass per frame during rendering and verify both edges in the encoded MP4. The archive command performs the encoded check before creating an Instagram release.
 
 - Check the [cut and reading hold](direction.md#cut-on-action-and-hold-the-result) on the encoded film. Compare the frames either side of each fast handoff, then play at normal speed muted. If the eye has to search, align the subject or widen the shot. If the result disappears too soon, reclaim frames from the approach. Listen again in mono for contact, the spoken cue and clear numbers.
 - Inspect every added label, changing counter, status, legend, invitation and reveal at phone size through its entrance, hold and exit. Reject pills, boxed data, badges, separators and floating UI bars. Restore the same information as [unboxed type](portrait.md#data-and-lower-thirds) before release. Check alignment, contrast, readability and a clear view of the evidence. Preserve the approved spoken-word outline, actual product UI and shared creator cards.

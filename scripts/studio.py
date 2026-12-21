@@ -13,9 +13,11 @@ import textwrap
 from produce import ASSETS, HERE, compile_score, init, load, save, script_from
 from series import PILLARS, primary, read, KITS, series_for
 from shared_assets import Library, attach, digest
+import components
 
 THREE = '0.178.0'
 ACTIONS = {
+    'part': ('Show the selected physical assembly and hold its settled state.', ''),
     'key': ('Press the labeled key until the switch bottoms out.', 'key'),
     'terminal': ('Reveal the relevant line on the actual display.', 'tap'),
     'chip': ('Separate and inspect the selected layer of the package.', 'slide'),
@@ -27,9 +29,9 @@ ACTIONS = {
 DEFAULTS = {
     'dev': ['key','terminal','key','terminal'],
     'vibe': ['key','terminal','key','terminal'],
-    'ai': ['chip','terminal','chip','terminal'],
+    'ai': ['key','terminal','request','reply'],
     'systems': ['request','terminal','reply','terminal'],
-    'industry': ['chip','terminal','request','reply']
+    'industry': ['request','terminal','key','reply']
 }
 def need(ok,msg):
     if not ok:
@@ -55,11 +57,27 @@ def engine(root, target):
     for fn,name in names.items():
         attach(target.parent, Path(target.name)/Path(fn).name, 'runtime', root/fn, name)
 
+def named_part(line):
+    """Only select a physical rig when both host and action fit."""
+    text = line.casefold()
+    for noun, action, name in (
+        (r'so-?dimm', r'insert|install|latch|seat|clip', 'sodimm-v1'),
+        (r'lpddr5?|soldered (?:ram|memory)', r'solder|contact|expose|cutaway', 'lpddr-v1'),
+        (r'drive (?:tray|carrier)|server bay', r'slide|withdraw|remove|pull|unlatch', 'rack-1u-v1'),
+        (r'woofer|speaker cone', r'move|pulse|bass|vibrat', 'woofer-v1')
+    ):
+        if re.search(noun,text) and re.search(action,text):
+            return name
+
+
 def guess(line,category,index):
+    if named_part(line):
+        return 'part'
+
     for kind,pattern in [
         ('reply',r'response|returned|replies|sends? back'),
         ('request',r'request|forward|send|routes?|payload|webhook'),
-        ('chip',r'gpu|ram|weights|hardware|memory|ssd|chip|layer'),
+        ('part',r'gpu|ram|vram|hardware|memory|ssd|chip|so-?dimm|lpddr\d*|hbm\d*|woofer|rack server'),
         ('terminal',r'logs?|diff|error|output|result|passed|failed|assert|terminal'),
         ('key',r'run|press|click|prompt|type|enter')
     ]:
@@ -101,7 +119,7 @@ def build(brief):
         words=line.split()
         need(words and all(any(c.isalnum() for c in w) for w in words),
              f'Line {i+1} needs spoken words. Attach punctuation to its word.')
-        mode=r.get('mode') or guess(line,cat,i)
+        mode=r.get('mode') or ('part' if r.get('component') else guess(line,cat,i))
         need(mode in ACTIONS,f'Shot {i+1}: choose {list(ACTIONS)}')
         if brief.get('kit',KITS[0])=='insta-kit':
             need(mode not in ('proof','phone') and 'file' not in r,
@@ -128,6 +146,17 @@ def build(brief):
                 need(isinstance(r[k],list) and 1<=len(r[k])<=5 and
                      all(isinstance(v,str) and len(v)<=26 for v in r[k]),
                      f'Shot {i+1}: screen text needs up to five rows, 26 characters per row')
+        if mode=='part':
+            name=r.get('component') or named_part(line)
+            need(isinstance(name,str) and components.ID.fullmatch(name),
+                 f'Shot {i+1}: resolve the host and action with components.py plan. '
+                 'Choose mode part plus component ID, a custom scene, or an explicit logical view.')
+            options=r.get('options',{})
+            need(isinstance(options,dict),'Provide component options as an object')
+            if name=='rack-1u-v1':
+                bay=options.get('bay',5)
+                need(type(bay) is int and 1<=bay<=8,'Choose bay 1 to 8')
+            visual.update(component=name,options=options)
         if mode in ('request','reply'):
             count=r.get('count',2 if any(norm(w)=='twice' for w in words) else 1)
             need(type(count) is int and 1<=count<=3,'Show one to three payloads per transfer')
@@ -259,6 +288,16 @@ def main():
     need(brief['topic'],'Pass --topic or supply a brief with a topic')
     need(not folder.exists(),'Use a fresh episode folder')
     chapters=build(brief)
+    parts=[c['visual'] for c in chapters if c['visual']['mode']=='part']
+    if parts:
+        with Library().locked() as lib:
+            components.sync(lib)
+            for v in parts:
+                name=v['component']
+                need(name in lib.data['components'],f'Run components.py plan and register {name} first')
+                card=components.check(lib,name)['card']
+                need(card['type']=='part',name+' needs a custom adapter')
+                v['contact']=card['contact']
     plan=dict(app=brief['topic'],chapters=chapters,tail=0)
     if wide:
         from widescreen import prepare
@@ -277,6 +316,9 @@ def main():
     if wide:
         from widescreen import install
         install(folder)
+    if parts:
+        with Library().locked() as lib:
+            components.pin(lib,folder,['workbench-v1',*(v['component'] for v in parts)])
     engine(a.three,folder/'engine')
     for i,c in enumerate(chapters):
         evidence(src.parent,folder,c['visual'],i,max(4,sum(len(b['say'].split()) for b in c['beats'])*.55+2))

@@ -55,7 +55,7 @@ Place the vignette over the finished picture and under sharp text, the handle, a
 | `callback` | 0.75 | 0.70 | Stacked comparison |
 | `ui` | 0.16 | 0.50 | Code, screens and controls near the edges |
 
-For custom Canvas or WebGL compositing, load `vignette.js` as a classic script. Draw the full scene into the 2D output canvas, call `rahulVignette.paint(ctx, 'stage')` once, then draw the labels, brand, captions and invitation. Both renderers accept a custom `[top, bottom]` pair from 0 to 1. Set `vignette: false` when both gradients are already baked into the scene.
+For custom Canvas or WebGL compositing, load `vignette.js` as a classic script. Draw the full scene into the 2D output canvas, call `rahulVignette.paint(ctx, 'stage')` once, then draw the labels, brand, captions and invitation. Both renderers accept a custom `[top, bottom]` pair from 0 to 1. For an HTML stage with a Canvas scene, set `vignette: false` only when the shared Canvas pass has already painted that frame. Use unshaded scene inputs so the finish remains verifiable.
 
 For other renderers use these two vertical gradients in order.
 
@@ -63,6 +63,15 @@ For other renderers use these two vertical gradients in order.
 2. Add the caption gradient over the top 535 px only. Use `#090d19ce` at y=0, `#0c101bbb` at y=267.5 and `#090c1900` at y=535.
 
 Keep the center sharp. Use the gradients alone for the soft edges. Keep optical depth of field and bloom specific to the 3D shot. Avoid global blur, vintage color filters, black bars and duplicate shading.
+
+### Vignette checks
+
+Every Reel frame needs one visible top and bottom vignette, including light backgrounds, UI close-ups, transitions, the Follow shot and the loop. Choose strength by scene. Never skip either edge based on brightness, palette or text color. Keep captions and the handle light above the navy wash. Inspect the brightest and darkest encoded shots and both sides of each palette change. A failed vignette check blocks release.
+
+- Paint the finished scene first, then both soft fades, then the sharp labels, handle, captions and Follow card. Use the shared `table` preset for bright 3D demonstrations and `stage` for dark 3D. Keep the first and last frames consistent. Use a named preset or a custom pair at least as strong as `ui` on both edges.
+- The standard portrait renderer installs `scripts/vignette-guard.cjs`. For custom Puppeteer renders, run `await page.evaluate(require(path.join(skillRoot, 'scripts/vignette-guard.cjs')))` once per page after the helper and `window.seekFrame` load, before the first proof or render capture. Here `skillRoot` is the absolute Speedy Rahul directory. Render via the wrapped `window.seekFrame(frame)`. The guard counts shared passes and rejects missing or duplicate gradients even on dark frames.
+- The Instagram archive checks every encoded frame with `scripts/check_vignette.py`. Review the inclusive ranges in `evidence/final-vignette.json`. This measures edge brightness and can catch an overlay hidden by later compositing. Dark pixels alone cannot prove the pass ran. Always inspect the soft falloff at phone size as well. For a different rendering engine, verify both fades in its compositor and run the same encoded check.
+- Repair the compositor and render again if a check fails. Avoid adding a second wash over completed captions or a previously shaded scene.
 
 ## Starter crop example
 

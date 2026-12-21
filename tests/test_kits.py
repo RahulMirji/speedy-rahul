@@ -212,6 +212,20 @@ class Kits(unittest.TestCase):
             widescreen.check(self.base,plan,score)
         widescreen.check(self.base,dict(plan,rehearsal=True),score)
 
+    def test_people_and_logos_in_both_kits(self):
+        # A generated episode should inherit the same rule as its installed kit.
+        guide=ROOT/'references/people-and-logos.md'
+        self.assertTrue(guide.is_file())
+        for kit,starter in [('insta-kit','assets/starter'),('youtube-kit','kits/youtube-kit/assets')]:
+            skill=ROOT/'kits'/kit/'SKILL.md'
+            self.assertEqual((skill.parent/'../../references/people-and-logos.md').resolve(),guide)
+            for file in (skill,ROOT/starter/'AGENTS.md'):
+                content=file.read_text().lower()
+                for phrase in ('people-and-logos.md','real photo','original official logo','muted'):
+                    self.assertIn(phrase,content,file)
+                self.assertNotIn('only photo',content,file)
+        self.assertNotIn('one photo exception',(ROOT/'references/insta-3d.md').read_text().lower())
+
     def test_portable_kit_links(self):
         self.assertTrue((ROOT/'kits/youtube-kit/SKILL.md').is_file())
         docs=[ROOT/'SKILL.md',*ROOT.glob('kits/**/*.md')]

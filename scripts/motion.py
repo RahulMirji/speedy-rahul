@@ -44,6 +44,27 @@ def sync(score):
                 sounds[0]['time']=hit+flights[-1][1]
                 for _,land in flights[:-1]:
                     score['fx'].append(dict(kind='tap',time=hit+land,db=-24,id=b['id']))
+        elif mode=='part':
+            # Camera settles first, then the named mechanical event lands on its word.
+            contact=v['contact']
+            hold=12/fps
+            usable=stop-start-hold
+            if usable<.4:
+                raise ValueError(f"{b['id']}: allow the assembly to move and settle for 12 readable frames")
+            # Prefer a shorter move that still lands exactly on the cue.
+            aligned=min((hit-start)/contact,(stop-hold-hit)/(1-contact))
+            length=min(1.65,usable,max(.4,aligned))
+            begin=min(max(start,hit-length*contact),stop-hold-length)
+            v['travel']=[begin-hit,length]
+            event=begin+contact*length
+            if abs(event-hit) > 1/fps:
+                print(f"{b['id']}: contact at {event:.3f}s, cue at {hit:.3f}s. Adjust the cue or shot length.")
+            for fraction in (0,.34,contact,.6,.85,1):
+                inspect(begin+fraction*length)
+            inspect(stop-1/fps)
+            for sound in score['fx']:
+                if sound['id']==b['id'] and not b.get('follow') and not b.get('subscribe'):
+                    sound['time']=event
         elif mode=='chip':
             inspect(min(stop-1/fps,hit+.37))
         elif mode=='key':

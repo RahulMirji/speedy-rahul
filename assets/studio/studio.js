@@ -72,13 +72,37 @@ function set(){
 // Width is a world-space span at the plane of interest. Do not guess camera distance.
 function frame(x,y,z,width,az,el,cy=963){
   if(wide){
-    const ratio={key:1.51,terminal:1.79,chip:1.89,request:1.44,reply:1.44};
+    const ratio={part:1,key:1.51,terminal:1.79,chip:1.89,request:1.44,reply:1.44};
     width*=ratio[activeMode];
     cy=H*.44; // Balance the subject above landscape captions.
   }
   const a=az*rad,b=el*rad,d=width/(2*Math.tan(camera.fov*rad*.5)*W/H);
   camera.position.set(x+d*Math.sin(a)*Math.cos(b),y+d*Math.sin(b),z+d*Math.cos(a)*Math.cos(b));
   camera.lookAt(x,y,z);camera.setViewOffset(W,H,0,H*.5-cy,W,H);camera.updateProjectionMatrix();
+}
+// Only the pinned module for the selected shot loads. Camera framing stays in the destination kit.
+function partRig(v,build,view){
+  const part=build({T,RoundedBoxGeometry},v.options||{});
+  const s=new T.Scene();
+  s.background=new T.Color('#06090e');
+  s.fog=new T.FogExp2(0x05090e,.004);
+  s.environment=env;s.environmentIntensity=.47;
+  const k=7/part.wide[3];
+  part.root.scale.setScalar(k);s.add(part.root);
+  const key=new T.DirectionalLight(0xffefd9,2.43);
+  key.position.set(-5,8,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+  Object.assign(key.shadow.camera,{left:-5,right:5,bottom:-5,top:5,near:.1,far:32});
+  key.shadow.normalBias=.002;key.shadow.bias=-.00005;
+  const rim=new T.DirectionalLight(0xc7deff,1.45);rim.position.set(4,3,-5);
+  s.add(key,rim,new T.HemisphereLight(0xe6f3ff,0x52483c,.48));
+  const floor=new T.MeshStandardMaterial({color:'#060a0e',metalness:0,roughness:1,envMapIntensity:.13});
+  slab(s,0,-.105,0,500,.20,500,0,floor);
+  return [s,({dt})=>{
+    const p=sat((dt-v.travel[0])/v.travel[1]);
+    part.seek(p);
+    const [x,y,z,w,az,el]=view(part,p);
+    frame(x*k,y*k,z*k,w*k*(wide?(part.landscape||1.52):1),az,el,wide?479:949);
+  }];
 }
 function keyRig(v){
   const s=set(), board=group(s);
@@ -103,7 +127,8 @@ function keyRig(v){
     const down=smooth((dt+.13)/.13)*(1-smooth((dt-.035)/.16));
     cap.position.y=-.248*down+.012*Math.exp(-Math.max(0,dt-.195)*25)*Math.sin((dt-.195)*61)*(dt>.195);
     led.intensity=down*2.3;
-    frame(0,1.12,0,6.47-.6*p-.2*down,-21+16*p,51+8*p,974);
+    if(wide)frame(0,1.12,0,6.47-.6*p-.2*down,-21+16*p,51+8*p,974);
+    else frame(0,1.12,0,6.47-.6*smooth((dt+.52)/.46),-21+16*smooth((dt+.52)/.46),55,974);
   }];
 }
 function screenFace(rows,accent,illustration){
@@ -135,7 +160,9 @@ function terminalRig(v){
   wire(s,[[1,.1,-.6],[2,.06,-1.4],[3,.05,-1.2],[4.5,.05,.1],[8,.1,-.8]],.07,black);
   return [s,({p,dt})=>{
     panel.material=dt<0?before:after;lamp.visible=dt>=0;
-    frame(0,2.54,0,6.64-.52*smooth((dt+.24)/.42)-.18*p,9-12*p,7-6*p,965);
+    const focus=smooth((dt+.44)/.4);
+    if(wide)frame(0,2.54,0,6.64-.52*smooth((dt+.24)/.42)-.18*p,9-12*p,7-6*p,965);
+    else frame(0,2.54,0,6.64-.7*focus,9-9*focus,7-6*focus,965);
   }];
 }
 function chipRig(v){
@@ -173,7 +200,8 @@ function chipRig(v){
     const rise=smooth((dt+.20)/.57);
     lid.position.y=rise*2.36;layer.position.y=smooth((dt-.015)/.43)*.78;
     glow.position.set(.35,.81+rise*1.13,.4);glow.intensity=rise*3;
-    frame(0,.63+rise*1.11,0,6.67+.09*rise,24+16*p,45-23*rise+3*p,963);
+    if(wide)frame(0,.63+rise*1.11,0,6.67+.09*rise,24+16*p,45-23*rise+3*p,963);
+    else frame(0,.63+rise*1.11,0,6.67+.09*rise,24+16*smooth((dt+.52)/.48),45-20*rise,963);
   }];
 }
 function routeRig(v){
@@ -218,7 +246,8 @@ function routeRig(v){
     lamp.intensity=1+u;
     });
     result.intensity=intensity;
-    frame(0,1.24,0,8.54-.11*p,-2+6*p,40+3*p,954);
+    if(wide)frame(0,1.24,0,8.54-.11*p,-2+6*p,40+3*p,954);
+    else frame(0,1.24,0,8.54,0,42,954);
   }];
 }
 // Release shot-specific shadow maps, wire meshes and text textures during long stories.
@@ -229,17 +258,29 @@ function retire(key){
   scene.traverse(o=>{
     o.shadow?.dispose();
     if(o.geometry&&!sharedGeometry.has(o.geometry))o.geometry.dispose();
-    if(o.material&&!sharedMaterials.has(o.material)&&!scene.userData.screens?.includes(o.material)){o.material.map?.dispose();o.material.dispose()}
+    if(o.isInstancedMesh)o.dispose();
+    for(const mat of [o.material].flat()){
+      if(mat&&!sharedMaterials.has(mat)&&!scene.userData.screens?.includes(mat)){
+        mat.map?.dispose();mat.roughnessMap?.dispose();mat.dispose();
+      }
+    }
   });
   for(const m of scene.userData.screens||[]){m.map.dispose();m.dispose()}
   rigs.delete(key);
 }
 export async function paint(v,time){
   await Promise.all([document.fonts.load('800 54px Jakarta'),document.fonts.load('48px Plex')]);
-  const rig={key:keyRig,chip:chipRig,terminal:terminalRig,request:routeRig,reply:routeRig}[v.mode];
+  let rig={key:keyRig,chip:chipRig,terminal:terminalRig,request:routeRig,reply:routeRig}[v.mode];
+  if(v.mode==='part'){
+    if(!/^[a-z][a-z0-9-]{1,60}$/.test(v.component))throw Error('Invalid component ID');
+    if(!rigs.has(v)){
+      const [{build},{view}]=await Promise.all([import('./components/'+v.component+'.js'),import('./components/workbench-v1.js')]);
+      rig=()=>partRig(v,build,view);
+    }else rig=()=>rigs.get(v);
+  }
   if(!rig)throw Error('Unknown 3D preset '+v.mode);
   activeMode=v.mode;
-  if(wide && rigs.size>=3 && !rigs.has(v))retire(rigs.keys().next().value);
+  if((wide||v.mode==='part') && rigs.size>=3 && !rigs.has(v))retire(rigs.keys().next().value);
   const [scene,animate]=memo(rigs,v,()=>rig(v));
   animate(time);
   R.render(scene,camera);

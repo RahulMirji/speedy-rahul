@@ -7,6 +7,10 @@ description: "Speedy Rahul short-form developer videos for Facebook and Instagra
 
 **Every build, thumbnail and recut starts with the [shared asset check](../../references/shared-library.md).** Both kits use one library. Search before any download. Reuse verified originals through pinned links. On a miss, find a permitted official source, save it once with provenance and link it from the episode. Keep each final movie, post caption, subtitles and thumbnail together in its own platform export folder. Only Rahul deletes releases after upload.
 
+**Inventory every object before modelling.** Run `python3 "$S/scripts/components.py" plan "item one" "item two"` with the real asset list. Read only matching cards. Follow [the reusable component workflow](../../references/components.md) for presets and custom films. On a miss, research the real object and its host, build and review a reusable part, register it in the shared library and pin it into this project. Reuse approved geometry and recheck placement on every use. Keep factual story research mandatory.
+
+Use a **MacBook emulator** whenever a laptop appears in a scene, mockup, cover or thumbnail. Match the aluminum unibody, hinged 16:10 display, thin black bezel, camera notch, black keyboard and large centered trackpad. For 3D scenes, link `components/macbook-3d.js` from the shared library and pass the scene helpers listed in `macbook3D`. Use native macOS menus, window controls, typography and pointer behavior. Keep the chassis fixed during screen close-ups. Track the screen content to the lid and check text at phone size. Keep genuine footage intact. Show steps exclusive to Windows or Linux in a native screen crop or a clearly labeled virtual machine.
+
 Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. Study real captures as references. Explain Android-only mechanisms on a separate labelled 3D model. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
 
 Facebook and Instagram share this short-form production workflow and one episode ID. A request for a YouTube Short keeps this vertical workflow. A video about YouTube can be a Reel. If the requested destination is a regular YouTube video, switch to [YouTube-Kit](../youtube-kit/SKILL.md).
@@ -15,9 +19,15 @@ Resolve this file through symlinks. Set S to its enclosing speedy-rahul director
 
 Aim for a story someone would retell to a friend. Let them see the puzzle, follow the action and verify the answer on their phone. Rahul’s latest direction and any approved copy or shots take priority.
 
+**Show real identities and human actions.** On the first meaningful mention, show a verified real photo of each named person and the original official logo or crest of each named company, product or organisation. Keep editorial photos still. Show people performing the narrated action in context, including each participant and the result. Text, icons and checkmarks alone cannot carry that shot. Verify sources and check first mentions and actions muted on the final encode. Follow [people and logos](../../references/people-and-logos.md).
+
 ## 3D scenes only
 
-Follow [the 3D scene and review guide](../../references/insta-3d.md) on every new scene and replacement, including custom renders. Build every environment, phone, map, logo, graph and transition in 3D. Use images and footage for research only. The only photo on screen is Rahul’s real portrait inside the Instagram Follow overlay. Keep active UI, legible labels, captions and branding.
+Apply [physical direction and the five proof checks](../../references/physical-direction.md) to every asset. Identify the part with its caption hidden. Model its actual supports, connections, material differences and permitted movement. Settle the camera at the joint before contact. Hold the changed value long enough to read. Reject a generic chip, floating label or glowing box substituted for real hardware.
+
+**Guide the viewer’s eye on every cut and camera move.** Follow the action to a clear destination. Hold the result. Remove unmotivated lateral drift and reversals. Review every transition and loop muted at phone size using the [eye tracking check](../../references/direction.md#cut-on-action-and-hold-the-result).
+
+Follow [the 3D scene and review guide](../../references/insta-3d.md) on every new scene and replacement, including custom renders. Build environments, phones, maps, graphs, actions and transitions in 3D. Use original logos, still editorial portraits of named people and Rahul’s Follow portrait as described above. Keep active UI, legible labels, captions and branding.
 
 ## Research first
 
@@ -25,7 +35,15 @@ Run [mandatory live search](../../references/research.md#mandatory-search-for-ea
 
 For **Let’s Design Reels**, follow the Instagram episode’s developer-first structure. Renew interest through engineering constraints and their visible consequences. Keep fictional subplots out. Use the [3D product opening](../../references/product-design.md#the-opening-for-lets-design-reels). Open the product into labelled layers on the spoken name, keep its smaller logo and name below the stack, then follow one action through those layers. Keep this opening specific to the product series.
 
+## Explain each technical step
+
+Apply this to every new technical Reel, starting with the script. Say the name of each important mechanism aloud and explain it in plain English. Follow one real input through the decision, the data that changes and the result the user sees. Explain why this design helps, what it costs, what happens when it fails and how the system recovers. Show each step in 3D on its spoken cue. A diagram label or a vague reference to “servers” leaves the explanation unfinished.
+
+Use the [technical explanation check](../../references/product-design.md#technical-explanation-check-for-insta-kit) before recording and again on the edit. If the explanation feels rushed, narrow the question and keep the causal steps. Carry these rules forward without changing approved releases.
+
 ## Match the picture to the narration
+
+**Make the software look and behave like the real product.** Study the [GitHub motion and interface example](../../references/insta-3d.md#match-the-real-interface). Verify controls and intermediate states against current first-party screens. Rebuild them as working elements on a 3D surface. Simplify the narration before simplifying away the evidence. Keep the bottom of the frame free of cartoon presenters.
 
 Use [fast cuts within one action and a steady view of its result](../../references/direction.md#cut-on-action-and-hold-the-result). Plan the edit, camera, lighting and contact sound with the spoken cue. The 10–20 second story rhythm governs new stakes. Cut as soon as the next view explains more, even within a sentence.
 
@@ -41,7 +59,7 @@ Run `python3 "$S/scripts/series.py" status` with S set to the Speedy Rahul root.
 
 ## Use the working 3D template
 
-For new builder videos start with [the scene recipe](../../references/studio.md). The user can give a topic alone. The agent researches it, writes the natural spoken copy and fills one [short brief](../../assets/studio/example.json). Run `scripts/studio.py` for scene selection, native word cues, lighting, geometry, camera motion and effects. Reuse the coded defaults before inventing new camera numbers. Choose the most accurate representation. Keep actual software evidence legible. Use the freeform starter for bespoke scenes beyond the presets.
+For new builder videos start with [the scene recipe](../../references/studio.md). The user can give a topic alone. The agent researches it, writes the natural spoken copy and fills one [short brief](../../assets/studio/example.json). Run `scripts/studio.py` for scene selection, native word cues, lighting, geometry, camera motion and effects. Select a verified part by its host and action. Use a preset only when its geometry, movement and contact match the shot. Choose a camera target and reading interval for that object. Keep actual software evidence legible. Use the freeform starter for bespoke scenes beyond the presets.
 
 ## Save every finished video
 
@@ -90,9 +108,9 @@ Use the creator card in `assets/starter/creator-cards.js` as the exception for t
 - **Show the backend in every system-design story.** Start at the tap. Show which services exchange requests and replies, who owns the data, the exact decision or state change, and what happens on a meaningful failure or race. Keep the same request and result visible through the return path. Label illustrative internals. See [backend direction](../../references/direction.md#inside-the-backend).
 - **By default give one spoken follow invitation near the middle.** Earn it with a reveal, keep the action moving and go straight back to the open question. Sync the Follow interaction to the invitation. When Rahul has approved a specific comment or share CTA, use that instead and supply the promised resource.
 - **Match the Queen of Clubs reel in every renderer.** Use Plus Jakarta Sans at 72 px, or 82 px for short hook and reveal beats, at 1080 × 1920. Use Medium 500 in muted gray for context and ExtraBold 800 in white for the spoken focus. Keep punctuation inside one blue box with two white-rimmed blue handles, top left and bottom right. Never underline. See the [caption examples](../../assets/top-captions.png).
-- **Keep the soft top and bottom vignette.** Match these [three reel frames](../../assets/queen-of-clubs-look.jpg). Fade dark navy into the picture from both edges, leaving the action sharp and the middle clear. Put captions, branding and the Follow interaction above the gradients. Use the starter’s automatic overlay or the [same settings for Canvas, 3D and other renderers](../../references/portrait.md#captions-and-vignette). Apply the finish once per frame.
+- **Keep the soft top and bottom vignette.** Match these [three reel frames](../../assets/queen-of-clubs-look.jpg). Fade dark navy into the picture from both edges, leaving the action sharp and the middle clear. Put captions, branding and the Follow interaction above the gradients. Use the starter’s automatic overlay or the [same settings for Canvas, 3D and other renderers](../../references/portrait.md#captions-and-vignette). Every Reel frame needs one visible top and bottom vignette, including light backgrounds, UI close-ups, transitions, the Follow shot and the loop. Choose strength by scene. Never skip either edge based on brightness, palette or text color. Keep captions and the handle light above the navy wash. Inspect the brightest and darkest encoded shots and both sides of each palette change. A failed vignette check blocks release. See the [render and export checks](../../references/portrait.md#vignette-checks).
 - **Loop every new Reel in voice and picture.** Write the last phrase and hook as one continuous thought. Pay off the story first. Match movement, framing, captions and sound over the boundary. For script reviews include the spoken join and the visual match. For releases play the encoded ending into the opening twice. See [story](../../references/story.md#write-the-join-and-the-invitation) and [release checks](../../references/production.md#release-checks).
-- Make every concept visible through something changing. Use live UI on modelled screens, 3D product models and specific hardware. An emulator is optional. Keep it upright at constant scale, move it to make room, enlarge only the relevant component within the clipped app and keep all effects inside.
+- Make every concept visible through something changing. Use live UI on modelled screens, 3D product models and specific hardware. Choose a device when it helps explain the action. Every laptop scene uses the MacBook emulator. For phones, keep the iPhone upright at constant scale, move it to make room, enlarge only the relevant component within the clipped app and keep all effects inside.
 - Ground the big claim early. Distinguish a proposed design, simulation, reported demo and measured result. Resolve the promise with the original evidence, a human consequence or a sharp callback before the loop.
 
 **Release** only after inspecting the encoded picture and listening to the mix. Check the exact action against the spoken word, then try the story muted. Give the verified local MP4 first, followed by useful links to the script, captions, evidence and editable project. State relevant assumptions or verification gaps. Check the ledger and give the next candidate after a new master. Publication requires an explicit request.

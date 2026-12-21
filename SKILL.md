@@ -7,7 +7,13 @@ description: "Rahul Mirji’s developer videos, scripts, topic research, 3D demo
 
 **Every build, thumbnail and recut starts with the [shared asset check](references/shared-library.md).** Both kits use one library. Search before any download. Reuse verified originals through pinned links. On a miss, find a permitted official source, save it once with provenance and link it from the episode. Keep each final movie, post caption, subtitles and thumbnail together in its own platform export folder. Only Rahul deletes releases after upload.
 
-Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. For Insta-Kit, follow [3D scenes only](references/insta-3d.md). Use Rahul’s real photo only in the Follow overlay. Preserve genuine source footage for long-form YouTube. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
+**Both kits share [reusable components](references/components.md).** Inventory the shot list, search the shared catalog in one batch and reuse a verified fit. For a missing or unsuitable part, research its construction, build it once, check both frame sizes, register a version and pin it before use. Keep the destination kit’s format.
+
+**Insta-Kit only.** Apply the [top and bottom vignette](references/portrait.md#vignette-checks) once per frame, including every light UI scene. Check the final MP4 before release.
+
+Use a **MacBook emulator** whenever a laptop appears in a scene, mockup, cover or thumbnail. Match the aluminum unibody, hinged 16:10 display, thin black bezel, camera notch, black keyboard and large centered trackpad. For 3D scenes, link `components/macbook-3d.js` from the shared library and pass the scene helpers listed in `macbook3D`. Use native macOS menus, window controls, typography and pointer behavior. Keep the chassis fixed during screen close-ups. Track the screen content to the lid and check text at phone size. Keep genuine footage intact. Show steps exclusive to Windows or Linux in a native screen crop or a clearly labeled virtual machine.
+
+Use **iPhone 18 Pro Max** for every phone emulator or drawn handset. Match the thin metal frame, rounded OLED display, Dynamic Island, side controls and iOS status area. For Insta-Kit, follow [3D scenes only](references/insta-3d.md). Use [real people and official logos](references/people-and-logos.md) on first mention in both kits. Show people performing the action. Keep Rahul’s creator portrait in its Follow placement. Preserve genuine source footage for long-form YouTube. Explain Android-only mechanisms on a labelled diagram away from the iPhone. Use 1320 × 2868 for portrait screen artwork. Keep hardware fixed during a UI close-up. Check the screen mask and safe areas at peak motion.
 
 ## Choose one kit before researching or writing
 
@@ -28,6 +34,8 @@ Require fresh [web research](references/research.md#mandatory-search-for-each-ne
 For “Let's Design”, product system design, tiers, or “next app”, follow the [product series prompt](references/product-design.md) and run `python3 "$S/scripts/products.py"`. The series starts with Instagram, independent of older Day lessons and the general rotation. Check progress before choosing. Keep the requested scope. Planning alone never triggers production. For product explainers, [follow the same item through the interface and bring the named layer forward](references/product-design.md#follow-the-action-and-bring-the-named-layer-forward) at the corresponding voice cues.
 
 ## Shared editorial direction
+
+Every cut and camera move must guide the viewer’s eye. Follow the action, keep the subject easy to track across the cut and hold the result. Remove camera movement that gives the eye no useful place to go. Check this muted at phone size, including the loop.
 
 For storyboards, builds and recuts, [direct the viewer’s attention across cuts](references/direction.md#cut-on-action-and-hold-the-result). Decide where the viewer should look, what moves on the spoken cue and which result needs time to read. Apply the selected kit’s pacing.
 
