@@ -1,24 +1,52 @@
-/private/
-/kits/youtube-kit/references/thumbnails/local-images.js
-/kits/youtube-kit/references/thumbnails/*.png
-/assets/series-voice.json
+# Publish only source, instructions and tested examples from the kit directories.
+# Keep other file types, including footage, audio and renders, local by default.
+*
+!*/
+!*.md
+!*.py
+!*.js
+!*.mjs
+!*.cjs
+!*.html
+!*.css
+!*.glsl
+!*.json
+!*.tsv
+!*.yaml
+!*.yml
+
+# A standalone checkout may double as a production workspace.
+# Leave project folders, exports, shared caches and private ledgers out of Git.
+/*
+!/.gitignore
+!/README.md
+!/SKILL.md
+!/LICENSE
+!/agents/
+!/assets/
+!/kits/
+!/references/
+!/scripts/
+!/tests/
+
+# Approved style references and licensed fonts used by the templates.
+!/assets/qr-typography.jpg
+!/assets/queen-of-clubs-look.jpg
+!/assets/top-captions.png
+!/assets/starter/fonts/*.woff2
+!/assets/starter/fonts/*-OFL.txt
+
+# Exclude machine-specific data even within a kit.
 .env*
 .DS_Store
+.venv/
 __pycache__/
-*.pyc
 node_modules/
-*.mp4
-*.wav
-*.zip
-
-# Private release folders and reusable media in standalone workspaces
-/exports/
-/shared/assets/
-/shared/catalog.json
-/shared/.assets.lock
-/shared/runtime/
-/.speedy-release.lock
-/archive/
-/videos/
-/youtube/
-/profile pic.png
+private/
+proof/
+exports/
+voice/
+credentials*.json
+*.local.*
+/assets/series-voice.json
+/kits/youtube-kit/references/thumbnails/local-images.js
