@@ -18,17 +18,21 @@ Use the [channel grid](channel-strategy.md). Keep Rahul’s short spoken sentenc
 
 ## Tutorial opening
 
-Use Rahul’s everyday English. Give the viewer one simple promise they can repeat after hearing it once. Say what the tool does in familiar words like “tests your app” or “finds bugs.” Save the specific example for the next shot. If you need a second breath, split the line. Read it aloud without captions. For a launch, lead with the news and the question people are already asking.
+When Rahul gives a hook, treat it as the starting copy. Keep its first idea, energy, word order and natural pauses. Fix grammar and verify claims. Limit changes to the words a correction requires. If he asks for a script first, give him the spoken draft and separate the production notes. Stop before recording, installing or rendering.
 
-| Target | Say it like this | Show this |
-| --- | --- | --- |
-| First sentence | “In this video, I’ll show you a free tool that [does one job].” | The app and the action the viewer cares about. Say “free” only when the demonstrated task is free. |
-| Next breath | “The tool I’m using is [name]. It’s built by [maker]. Now watch this.” | Name the tool over its working interface. Skip any standalone logo sequence. |
-| Within 30 seconds | “See that? We expected [X], and we got [Y]. That’s the bit I want you to catch.” | Show the real input, action and readable result. Keep the value in view as it is spoken. |
-| Once the benefit is clear | “Okay, let’s set it up in your project. Here’s what you’ll need.” | Return to the starting state. Show each prerequisite, command, click, confirmation and recovery step in order. |
-| After setup | “Now let’s try the same thing again. What happens if I change just this?” | Recreate the preview, change one variable, show a failure, fix it and rerun. |
+For a new developer tool, lead with what just became possible. Use a familiar comparison if it helps. Pair the first verbs with visible actions. Name the tool, give one current, dated fact that makes the discovery worth sharing, then say what the viewer will set up or build. Put “In today’s video…” after the hook. Avoid an opening lecture or a generic intro. Keep sentences short enough to say to a friend.
 
-Use conversational variations. “So let’s dive in” is fine when it goes straight to a visible action. Keep the lead short enough to say naturally. Avoid a mystery cold open, channel introduction, generic hype or feature list for tutorials. Explain a technical term when the viewer sees the need for it. Show commands in full and explain what they do aloud. Never promise “setup takes a minute” from the length of an edited sequence. If timing matters, clock a clean run and state the environment and any downloads or prior setup.
+**Example cadence for a local desktop tool**
+
+“Somebody just open-sourced what feels like JARVIS for your laptop. It can see your screen, click buttons and show you where to go when you’re stuck. It’s called Freefall. In today’s video I’ll show you how to run it locally, without paying for an API.”
+
+Use that analogy only when the capabilities fit. Recheck any star count before writing and again at production. A star count indicates interest. It cannot prove that a tool works. Keep launch examples out of unrelated scripts.
+
+- Show a meaningful change in the first ten seconds. Within thirty seconds, let viewers see the task and the outcome they came for. Give them a specific question they can answer later, such as whether the same task still works offline.
+- Check every step against the opening. When promising free local use, include the exact model identifier, download size, hardware, speech settings, permissions and one test for cloud dependence. Keep paid alternatives out of that path. Separate push-to-talk from continuous listening and preview plans from executed actions.
+- For a requested simulation, use versioned documentation, give the viewer a short disclosure before the steps and label the recreation from the first frame. Phrase untested outcomes as examples or checks the viewer can perform. Never invent a personal test, elapsed time or result.
+- After setup, repeat the opening task and change one thing. Let viewers verify the difference. Put full commands on screen and speak their purpose. Use a short “let’s dive in” only when the next shot begins the task.
+- Before handing over the draft, read the first thirty seconds as speech. Cut throat-clearing and generic hype. Check that the strongest user-supplied line still leads, the promised setup actually works on the stated platform according to the evidence, and every important action has something concrete to show.
 
 ### A concrete hook for a coding challenge
 

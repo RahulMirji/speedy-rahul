@@ -1,6 +1,10 @@
 # Produce a landscape Speedy Rahul episode
 
+Verify [real portraits, original marks and human actions](../../../references/people-and-logos.md) at storyboard and final review. Check each identity on the first spoken mention and each participant at the moment of action.
+
 ## Start from a working example
+
+When available, check `youtube/reusable/README.md` under the series root for saved techniques. Use the shared catalog for the GPU, train, messaging and coding race scenes. Open only relevant entries in `production-patterns.zip` when an example helps. Start a fresh project with current evidence, narration and timing. Historical scripts can refer to retired exports or dormant portrait templates.
 
 Resolve S to the Speedy Rahul directory. Keep stories outside the skill. Keep existing youtube/ projects intact. Use the folder prefix yt- for YouTube-Kit episodes. Set a numeric id from the YouTube status in the brief. Use the same id for revisions.
 
@@ -31,7 +35,7 @@ Pitching uses zero slots. The next build uses the selected pillar. Confirm the b
 
 1. Record the title promise, primary question, audience, claim sources, starting screen, final proof, test environment, actual inputs, sources of uncertainty and recovery path. A link or sample is reference material. Preserve supplied originals and distinguish a proposed architecture from observed internals.
 2. Pick a target between 6 and 12 minutes. Eight minutes at 165 spoken words per minute is roughly 1,320 words. This is only a planning estimate. Measure a representative read at Rahul’s 1.2× setting, then use actual speech rate including pauses. If the run falls short, add a useful counterexample or second test. If it runs over, cut repetition. Do not pad the ending or speed through code.
-3. Use [the narrator prompt](story.md). For tutorials, capture the result before scripting the opening. Open with the benefit, then the tool and a real demonstration. Show setup only after the result. Read the first 30 seconds aloud and inspect them muted. Confirm a new viewer can identify the tool, job and payoff on both passes. Keep the clean voice script separate from this shot sheet.
+3. Use [the narrator prompt](story.md). Open with Rahul’s hook and an immediate visual payoff. Use a recorded demonstration when available. For a requested simulation, establish the version, expected behavior and visible disclosure before scripting. Distinguish a documented illustration from measured results throughout. Read the first 30 seconds aloud and inspect them muted. Confirm that viewers can identify the tool, job and payoff. Keep the spoken script separate from the shot sheet.
 
 | Expected then measured time | Chapter | Spoken trigger | Subject before | Visible action and result | Evidence and source ID | Camera and sound | What question now? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -45,6 +49,17 @@ Pitching uses zero slots. The next build uses the selected pillar. Confirm the b
 - Build the demonstration from connected actions. A click should lead to a visible change. A command should lead to its recorded output. A comparison should keep the subject in the same place. Use a timer for a shortened run, disclose time compression and distinguish a browser preview from a physical phone. Label recreations and any hand-edited fixes.
 - Check the sequence muted at phone size. Each cut should add evidence, teach a step or answer a question. A cursor, new subtitle, slow zoom or fresh camera angle on an unchanged chip, keyboard or terminal does not count as a new demonstration. Inspect repeated preset warnings in the estimate and timed review. Replace filler with a source, interaction, result, failure or retry. Let useful code and complex actions stay readable.
 - Match production to the laptop. Reuse verified captures and measured runs. Avoid launching a large local model or repeating inference during an edit. Respect stop requests immediately. If an outcome is unknown, state the limit or change the claim. Use source material and the app itself as the main visual subjects. Keep the presenter avatar out.
+
+## Laptop and desktop tutorials
+
+Use a **MacBook emulator** whenever a laptop appears in a scene, mockup, cover or thumbnail. Match the aluminum unibody, hinged 16:10 display, thin black bezel, camera notch, black keyboard and large centered trackpad. For 3D scenes, link `components/macbook-3d.js` from the shared library and pass the scene helpers listed in `macbook3D`. Use native macOS menus, window controls, typography and pointer behavior. Keep the chassis fixed during screen close-ups. Track the screen content to the lid and check text at phone size. Keep genuine footage intact. Show steps exclusive to Windows or Linux in a native screen crop or a clearly labeled virtual machine.
+
+Use a real desktop capture or faithful, version-matched reconstruction. When the brief calls for a simulation, keep “Simulated walkthrough” readable from its first frame. Show original announcement pages and verified controls. Keep private data off the screen. Do not run a model or grant permissions merely to illustrate the documentation.
+
+- Match one laptop, OS build and display scale per sequence. Check native fonts, menu bar or taskbar, window chrome, button order, icons, title paths, cursor shape, caret blink, focus and scrolling against reference material. Separate Mac and Windows steps. Never transplant a feature from one platform to another.
+- For a physical laptop shot, preserve bezel geometry, screen perspective, keyboard alignment, ambient reflections and contact shadows. Move to a sharp, straight-on screen crop for commands and critical details. Keep fine text readable on a phone.
+- Carry one task through cuts. Start at the previous pointer and scroll positions. Follow a real path to the control, show hover, click, focus, wait and the resulting state in order. A pointing mode leaves the control untouched. A background action need not move the user’s pointer.
+- Check each simulated transition against the versioned UI. Distinguish placeholders and expected output from tested evidence. Never fabricate proof of offline operation, successful commands or speed. Watch the first 30 seconds muted and check the last task against the opening promise.
 
 ## Stage for 16:9
 
@@ -113,7 +128,7 @@ Use the studio entry point for a new landscape episode. The standard init comman
 
 Use the measured youtube-chapters.txt. [YouTube chapter rules](https://support.google.com/youtube/answer/9884579?hl=en) require the first at 00:00, at least three ascending starts and at least ten seconds per chapter. Prepare a selected title, alternative title and thumbnail tests, a 16:9 thumbnail, concise description with chapters, source links and relevant code, pinned comment, SRT, evidence notes and editable files. Keep the end purposeful. There is no forced loop.
 
-For the cover, use the [thumbnail system prompt](thumbnails.md). Inspect the selected reference beside the finished PNG, including both at 160 × 90. Verify Rahul’s protected portrait region in the export. Keep the reference screenshots and review overlays out of the upload files.
+For the cover, use the [thumbnail system prompt](thumbnails.md). Check the reference and finished artwork at full size, 320 × 180 and 160 × 90. Verify the headline, genuine marks, timer clearance and absence of faces from every active variant. Keep any retained portrait backups outside the upload folder and packaging inputs. Use portrait checks only if Rahul reactivates that mode. Keep reference screenshots and review overlays out of the upload files.
 
 Apply the [Glimmer edit review](glimmer-edit.md) and [shared library rules](../../../references/shared-library.md). The standard render checks the mixed file and decoded frame times before packaging a standalone release under `exports/YouTube/<episode or revision>/`. Only Rahul deletes finished releases. Check qc.json and landscape.json, inspect the encoded result with sound, confirm the correct ID and verify the bundled movie, subtitles, post copy and cover. Keep any corrected release as a distinct version. For an independently rendered and reviewed master, use the following once.
 

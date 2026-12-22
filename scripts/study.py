@@ -56,7 +56,8 @@ def main():
     args=p.parse_args()
     if args.source in SERIES:
         name,default=SERIES[args.source]
-        src=Path(__file__).resolve().parents[3]/'videos'/name/'final.mp4'
+        from series import PROJECT
+        src=PROJECT/'videos'/name/'final.mp4'
         times=args.times or default
         label=args.source
     elif args.source in FILMS:

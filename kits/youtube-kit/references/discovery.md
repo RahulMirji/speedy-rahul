@@ -75,6 +75,6 @@ These are historical precedents. Refresh observations at selection time. Public 
 
 ## Packaging and learning
 
-Prepare three materially different title and thumbnail pairs for the same honest film. Follow the [thumbnail system prompt](thumbnails.md). Choose a reference for each concept and write the exact question each attracts and the frame that answers it. Vary the reason to click. Test readability at 160 × 90. Pick one main pair. Keep an approved pairing when Rahul asks for a narrow edit.
+Prepare three materially different title and thumbnail pairs for the same honest film. Follow the [thumbnail system prompt](thumbnails.md). Use faceless concepts. Choose a reference for each and write the exact question each attracts and the frame that answers it. Vary the reason to click. Test readability at 160 × 90. Pick one main pair. Keep an approved pairing when Rahul asks for a narrow edit.
 
 Where available, [YouTube’s own A/B tool](https://support.google.com/youtube/answer/16391400?hl=en) compares up to three variants using watch time. A test can be inconclusive. Leave tests and publishing for an explicit request. If metrics become available, compare impressions, CTR by source, retention at 30 seconds, dips near the invitation, average view duration, percentage viewed, returning viewers, relevant comments and follow-on viewing to the channel’s comparable long videos. Save a single lesson and one change to try next. Keep Facebook results separate.

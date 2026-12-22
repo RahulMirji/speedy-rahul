@@ -14,9 +14,17 @@ import tempfile
 
 SKILL = Path(__file__).resolve().parents[1]
 HOME = Path(os.environ.get('SPEEDY_RAHUL_HOME', SKILL / 'private')).expanduser().resolve()
-PROJECT = Path(os.environ.get('SPEEDY_RAHUL_ROOT',
-    SKILL.parents[1] if SKILL.parent.name == 'skills' and (SKILL.parents[1]/'videos').is_dir()
-    else Path.cwd())).expanduser().resolve()
+def _project():
+    """SPEEDY_RAHUL_ROOT wins. A standalone checkout that holds shared/ or videos/ is its own project.
+    The original layout keeps the skill in <project>/skills/. A bare portable copy uses the working folder."""
+    if os.environ.get('SPEEDY_RAHUL_ROOT'):
+        return Path(os.environ['SPEEDY_RAHUL_ROOT'])
+    if (SKILL/'shared').is_dir() or (SKILL/'videos').is_dir():
+        return SKILL
+    if SKILL.parent.name == 'skills' and (SKILL.parents[1]/'videos').is_dir():
+        return SKILL.parents[1]
+    return Path.cwd()
+PROJECT = _project().expanduser().resolve()
 CONFIG = json.loads((SKILL / 'assets/rotation.json').read_text())
 ORDER = CONFIG['order']
 TARGET = {'dev':4, 'vibe':3, 'ai':2, 'systems':1}

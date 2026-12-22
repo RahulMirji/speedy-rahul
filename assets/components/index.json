@@ -183,5 +183,1351 @@
       "motion": true,
       "delivery": true
     }
+  },
+  {
+    "id": "freeform-base-v1",
+    "type": "adapter",
+    "aliases": [
+      "portrait scene module",
+      "Three.js base"
+    ],
+    "fit": "Three.js portrait module for the Speedy Rahul custom 3D template. Uses film canvas, SCORE, local three module, RoomEnvironment, BufferGeometryUtils and RoundedBoxGeometry.",
+    "api": "Link as base.js in the project root and use its named exports. Requires the package paths specified by imports and the three import map. Load score.js before importing.",
+    "limits": "Requires three 0.178.0 and the Speedy Rahul custom template. Supports local portrait composition. Change camera and resolution for landscape in a separate copy.",
+    "sources": [
+      "https://threejs.org/docs/"
+    ],
+    "requires": [],
+    "license": "Original code for the Speedy Rahul series. Referenced logos and media are separate.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "rail-stage-v1",
+    "type": "adapter",
+    "aliases": [
+      "railway 3D stage",
+      "3D freeform helpers"
+    ],
+    "fit": "Shared Three.js portrait runtime and millimetre-independent geometry tools for custom scenes.",
+    "api": "Concatenate first in draw.js ES module. Link freeform-base-v1 under base.js and provide the same fonts, SCORE, package paths and film canvas as the v1 freeform portrait template. Includes camera, lighting, batching, caption, face, mesh and staging helpers. No logos included.",
+    "limits": "Requires three 0.178.0 and the Speedy Rahul custom template. Supports local portrait composition. Change camera and resolution for landscape in a separate copy.",
+    "sources": [
+      "https://threejs.org/docs/"
+    ],
+    "requires": [
+      "freeform-base-v1"
+    ],
+    "license": "Original code for the Speedy Rahul series. Referenced logos and media are separate.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "lhb-bay-v1",
+    "type": "adapter",
+    "aliases": [
+      "LHB AC 3 tier",
+      "3A sleeper",
+      "lower berth",
+      "Indian railway coach interior",
+      "Indian Railways",
+      "train berth"
+    ],
+    "fit": "Three-tier cutaway with wall, sealed window, folding-berth supports, ladder, floor, luggage storage and berth markers.",
+    "api": "lhbBay(parent,{first:25}) returns root, focus(0..1). Metres. Append to rail-stage-v1 before your scene code.",
+    "limits": "One open side, one triple stack. Simplified fixtures and sash. For one bay only, source physical dimensions before a wider tour.",
+    "sources": [
+      "https://rdso.indianrailways.gov.in/uploads/files/Revised_LHB_Manual_Vol_II_Chapter_I_Introduction_Draft.pdf#page=18",
+      "https://commons.wikimedia.org/wiki/File:Inside_AC_3_coach_passage_Indian_railway_001.jpg",
+      "https://railzi.com/ir/coaches/3a"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original code for the Speedy Rahul series. Referenced logos and media are separate.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "lhb-exterior-v1",
+    "type": "adapter",
+    "aliases": [
+      "Indian train",
+      "LHB exterior",
+      "Indian Railway station",
+      "Indian Railways coach"
+    ],
+    "fit": "Aerial rail approach to red and silver LHB coaches, catenary, platform canopy and twilight city.",
+    "api": "station(t, progress, exit=false) uses the rail-stage-v1 helpers in a custom renderer.",
+    "limits": "Exterior flyby. Illustrated adjacent coaches, simplified track and platform. Verify livery and change labels for a different route.",
+    "sources": [
+      "https://rdso.indianrailways.gov.in/uploads/files/Revised_LHB_Manual_Vol_II_Chapter_I_Introduction_Draft.pdf#page=18",
+      "https://commons.wikimedia.org/wiki/File:LHB_AC_3_tier_coach_of_Golden_Temple_Mail.jpg"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original code for the Speedy Rahul series. Referenced logos and media are separate.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "traveller-rig-v1",
+    "type": "adapter",
+    "aliases": [
+      "train passenger",
+      "traveller",
+      "Indian woman",
+      "luggage"
+    ],
+    "fit": "Stylized seated adult traveller, moving carry-on and articulated upper body in the LHB set.",
+    "api": "traveller(parent) returns root and seek(0..1). Use with the rail-stage-v1 helpers.",
+    "limits": "Matches bench height and origin of lhb-bay-v1. Recheck bag, hand and foot positions in a different set.",
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:Inside_AC_3_coach_passage_Indian_railway_001.jpg"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original code for the Speedy Rahul series. Referenced logos and media are separate.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "iphone-titanium-v1",
+    "type": "adapter",
+    "aliases": [
+      "iPhone",
+      "iPhone 18 Pro Max",
+      "phone emulator",
+      "iOS handset"
+    ],
+    "fit": "Titanium handset with camera cutout, frame, buttons and programmable 1320 x 2868 screen.",
+    "api": "iphone18(parent, screen).show(...values) repaints the display when the inputs change. Screen callback receives CanvasRenderingContext2D at a 440 x 956 logical size. Use the rail-stage-v1 helpers.",
+    "limits": "Concept phone for teaching. Supply UI separately. Verify current app screen before use.",
+    "sources": [
+      "https://apps.apple.com/in/app/irctc-rail-connect/id1386197253",
+      "https://www.apple.com/iphone/"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original code for the Speedy Rahul series. Referenced logos and media are separate.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "lhb-layout-v1",
+    "type": "adapter",
+    "aliases": [
+      "72 berth train",
+      "AC 3 tier floor plan",
+      "LHB coach cutaway",
+      "Indian Railways seating plan"
+    ],
+    "fit": "Illustrative 72 berth coach with 9 bays, animated separation of upper tiers and selected berth 25.",
+    "api": "cutaway(t,progress) expects rail-stage-v1 helpers, space, title, tag2 and glowStar as in the freeform shot. Align the 3D cutaway with its own labels when reframing.",
+    "limits": "Diagram of 3A inventory. Illustrative dimensions, exploded upper levels and sample availability. Check the actual train rake.",
+    "sources": [
+      "https://rdso.indianrailways.gov.in/uploads/files/Revised_LHB_Manual_Vol_II_Chapter_I_Introduction_Draft.pdf#page=18",
+      "https://commons.wikimedia.org/wiki/File:Inside_AC_3_coach_passage_Indian_railway_001.jpg",
+      "https://railzi.com/ir/coaches/3a"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original code for the Speedy Rahul series. Referenced logos and media are separate.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "celebration-android-v1",
+    "type": "adapter",
+    "aliases": [
+      "articulated humanoid",
+      "Optimus inspired humanoid",
+      "robot bride",
+      "robot groom",
+      "robot couple",
+      "robot hands"
+    ],
+    "fit": "Original black visor humanoid with bridal and groom variants, segmented hands, 1.37 waist height, 0.54 face width.",
+    "api": "Freeform Three.js module bundle with base.js, materials.js, common.js, util.js helpers. makeAgent(parent, style, injectedEmblem) returns pose(yaw,tilt,dip,turn,lean) and put(side,localWrist,bend).",
+    "license": "Original procedural geometry in the local Speedy Rahul project. Logos and other media are separate, supplied by the host.",
+    "limits": "Stylized interpretation with telescoping arm tubes and ornamental dress. No product CAD or official wedding footage. Keep the emblem source local and separate.",
+    "sources": [
+      "https://www.tesla.com/SI",
+      "https://www.theknot.com/content/indian-wedding-garland"
+    ],
+    "requires": [],
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "jaimala-v1",
+    "type": "adapter",
+    "aliases": [
+      "rose garland",
+      "flower garland",
+      "jaimala",
+      "varmala",
+      "ceremonial garland exchange",
+      "marigolds"
+    ],
+    "fit": "Two 60-bloom hanging loops held at the wrist anchors of the matched adult figures. Full width about 0.85 at the top of the lift.",
+    "api": "Freeform adapter in the same JS module after common.js and celebration-android-v1. weddingLoop(parent, signedSide, start, duration) returns (seconds,giver,wearer,reaction). roses(parent,count) supplies a reusable instanced floral display.",
+    "license": "Original procedural geometry in the local Speedy Rahul project. Logos and other media are separate, supplied by the host.",
+    "limits": "Analytic suspended curves and secondary motion, designed for the matching pair. Contact near progress 0.94. Keep both wearers close and opposing.",
+    "sources": [
+      "https://www.theknot.com/content/indian-wedding-garland",
+      "https://www.ribbyhall.co.uk/your-wedding/wedding-packages"
+    ],
+    "requires": [
+      "celebration-android-v1"
+    ],
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "processor-test-socket-v1",
+    "type": "adapter",
+    "aliases": [
+      "processor test fixture",
+      "LGA socket",
+      "chip socket",
+      "clamping processor frame"
+    ],
+    "fit": "Illustrative square desktop socket, 1.91-wide substrate within a 2.43-wide surround. Lever and lid pivot at the top of the socket.",
+    "api": "Freeform Three.js module bundled with base.js and materials, common and util helpers. fixture(parent).set(seat,lid,lock,fault,time) sets the part and independently updates its joint states.",
+    "license": "Original procedural geometry in the local Speedy Rahul project. Logos and other media are separate, supplied by the host.",
+    "limits": "Simplified contacts and tracks. Not an identification of the actual processor used in an experiment.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000005762/processors.html"
+    ],
+    "requires": [],
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "stadium-bowl-v1",
+    "type": "adapter",
+    "aliases": [
+      "concert",
+      "stadium",
+      "concert audience",
+      "live music",
+      "arena",
+      "wristbands"
+    ],
+    "fit": "Tiered circular concert bowl with moving beams, trusses, stage and individual lights.",
+    "api": "stadiumBowl(parent, marquee).animate(seconds). Centered at origin, ground y=0, radius 12 units and stage facing positive Z. Supply a short wordmark.",
+    "limits": "Illustrative arena for wide and stage views. People represented by lights. No identifiable performer.",
+    "sources": [
+      "https://populous.com/showcases/narendra-modi-stadium",
+      "https://www.walterpmoore.com/projects/narendra-modi-stadium-roof-design",
+      "https://dflevents.com/portfolio/coldplay-ahmedabad"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original programmatic model for Speedy Rahul. Supply any event naming separately.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "queue-barrier-v1",
+    "type": "adapter",
+    "aliases": [
+      "queue",
+      "stanchion",
+      "belt barrier",
+      "line",
+      "queue rail"
+    ],
+    "fit": "Weighted steel posts with belt cartridges, black rubber base, metallic cap and taut webbing.",
+    "api": "queueBarrier(parent,spaceBetween=1.8,count=3,color). Fixed run along X. Post height 0.94 m. Y up.",
+    "limits": "Static, taut belt with at least two posts. Animate any active access gate separately.",
+    "sources": [
+      "https://www.turnstilesecurity.com/product/portable-posts-systems"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original programmatic model for Speedy Rahul. Supply any event naming separately.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "auditorium-seats-v1",
+    "type": "adapter",
+    "aliases": [
+      "arena seats",
+      "folding seats",
+      "stadium seats",
+      "ticket inventory",
+      "seat section"
+    ],
+    "fit": "Stepped fixed seating with folding pans and light markers. Quad index selects a two by two group.",
+    "api": "auditoriumSeats(parent,rows=10,cols=10) returns a group a, data and quad(index). Use data[i].set(fold,highlight) with fold in [0,1]. Even dimensions. Y up, faces +Z.",
+    "limits": "Concept seating. Folding and color change encode sales in the diagram. No claim about physical occupancy sensors.",
+    "sources": [
+      "https://fercoseating.com/products/sports/arc-stadia/arc-lite",
+      "https://figueras.com/seating/stadium-204-209/"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original programmatic model for Speedy Rahul. Supply any event naming separately.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "runner-mesh-v1",
+    "type": "adapter",
+    "aliases": [
+      "running shoe",
+      "sneaker",
+      "trainer"
+    ],
+    "fit": "Low top running shoe with woven upper, contrasting eyelets, paired laces, foam sole and tread.",
+    "api": "runningShoe(parent,{upper,trim,lace}) returns a group. Local X toward heel, Y up. Ground at Y zero.",
+    "limits": "Original unbranded design. Keep the sole horizontal when resting.",
+    "sources": [
+      "https://www.asics.com/us/en-us/blog/anatomy-of-a-running-shoe/"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original programmatic model for Speedy Rahul. Supply any event naming separately.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "parcel-kraft-v1",
+    "type": "adapter",
+    "aliases": [
+      "carton",
+      "kraft parcel",
+      "shipping box"
+    ],
+    "fit": "Kraft box with folded flaps, sealing tape, texture and handling marks.",
+    "api": "kraftParcel(parent,wordmark) returns the box at local origin with front on +Z. Supply a loaded wordmark image or canvas, aspect 3.3 to 1.",
+    "limits": "Closed shipping carton. Supply the correct artwork for the project.",
+    "sources": [
+      "https://www.aboutamazon.com/news/sustainability/what-to-do-with-amazon-boxes"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original programmatic model for Speedy Rahul. Supply any event naming separately.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "cache-tray-v1",
+    "type": "adapter",
+    "aliases": [
+      "edge cache",
+      "cache shelf",
+      "CDN"
+    ],
+    "fit": "Edge cache with central object slot, state indicator and vented modules.",
+    "api": "cacheTray(parent,content) takes a 16 by 9 canvas. Set fill(0) when empty and ease to fill(1) when stored.",
+    "limits": "A teaching model. Draw the client and the origin separately.",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original programmatic model for Speedy Rahul. Supply any event naming separately.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "partition-tray-v1",
+    "type": "adapter",
+    "aliases": [
+      "database partition",
+      "logical partition",
+      "shard"
+    ],
+    "fit": "Addressable three-dimensional tray with partition ID and a count of writes.",
+    "api": "partitionTray(parent,index) returns a group with setValue(n,col) for the counter and light. Space rows at least 1.09 world units apart.",
+    "limits": "A visual aid for logical routing. The physical database may use many machines per logical section.",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original programmatic model for Speedy Rahul. Supply any event naming separately.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "cricket-drive-v1",
+    "type": "adapter",
+    "aliases": [
+      "cricket ball",
+      "cricket bat",
+      "batter",
+      "wickets",
+      "lofted drive"
+    ],
+    "fit": "Rigged striker with blue kit, pads, bat, helmet, wickets and a leather ball.",
+    "api": "cricketDrive(parent) returns root, bat, redBall and swing(t). Y up, bowler along +Z. Time zero is impact. Sample -0.9 to 1.2.",
+    "limits": "Original stylized athlete. Motion retimed to follow the strike and the flight. Add grass, pitch, field and spectators at the host level.",
+    "sources": [
+      "https://www.sikana.tv/en/sport/cricket/lofted-drive",
+      "https://www.lords.org/mcc/the-laws-of-cricket"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original programmatic model for Speedy Rahul. Supply any event naming separately.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "tablet-landscape-v1",
+    "type": "adapter",
+    "aliases": [
+      "iPad",
+      "11-inch tablet",
+      "tablet computer"
+    ],
+    "fit": "Thin 11 inch landscape slate, front camera, buttons, speaker holes, clipped 696 by 480 logical display.",
+    "api": "landscapeTab(parent,drawPanel) returns a group with show(...state). drawPanel(g,696,480,...state) draws the clipped screen. Dimensions 7.491 by 5.325.",
+    "limits": "Landscape orientation only. Provide the app content separately. Uses glassBody from iphone-titanium-v1.",
+    "sources": [
+      "https://support.apple.com/en-in/125406"
+    ],
+    "requires": [
+      "rail-stage-v1",
+      "iphone-titanium-v1"
+    ],
+    "license": "Original programmatic model for Speedy Rahul. Supply any event naming separately.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "file-blocks-v1",
+    "type": "adapter",
+    "aliases": [
+      "file chunk",
+      "numbered block",
+      "file transfer",
+      "file part"
+    ],
+    "fit": "Numbered physical model of a logical chunk with a colour-coded rim, face and contacts.",
+    "api": "fileBlock(parent,number,col) returns a group. Default footprint is 0.968 by 0.854. Front is +Z.",
+    "limits": "Illustrative byte ranges. Do not imply physical media are transported over the network.",
+    "sources": [
+      "https://core.telegram.org/api/files"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original programmatic model for Speedy Rahul. Supply any event naming separately.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "city-cab-v1",
+    "type": "adapter",
+    "aliases": [
+      "taxi",
+      "cab",
+      "sedan",
+      "car",
+      "blue cab",
+      "white cab",
+      "Indian sedan",
+      "silver car"
+    ],
+    "fit": "Compact street sedan with wheel pivots, painted body, mirrors, turn and stop lights.",
+    "api": "cityCab(parent,colour,detail=true). pose(x,z,yaw,distance,steer,brakes,signal). Metres, Y up, points towards negative Z.",
+    "limits": "Generic model. Choose a bank of locations and turn radii in the host. No interior.",
+    "sources": [
+      "https://www.marutisuzuki.com/-/media/files/maruti/owners-mannual-pdfs/tour-s-owners-manual-_99011m74l53-74e.ashx",
+      "https://www.uber.com/in/en/marketplace/matching/"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "metro-junction-v1",
+    "type": "adapter",
+    "aliases": [
+      "vehicle queue",
+      "junction",
+      "traffic light",
+      "road",
+      "city",
+      "trees",
+      "building",
+      "metro station",
+      "elevated railway",
+      "train"
+    ],
+    "fit": "Left-hand intersection, yellow-black curbs, elevated station, moving coaches, signals and city blocks.",
+    "api": "metroJunction(scene) returns move(t), train, block and structure. Surface y=0. Main approach from positive Z.",
+    "limits": "Illustrative intersection with left-hand traffic. Add road users separately. Metro coaches stay behind the left entrance.",
+    "sources": [
+      "https://www.uber.com/in/en/marketplace/matching/",
+      "https://aplapollo.com/wp-content/uploads/2020/06/Approval-Brochure_Landscape_final.30.11.21.pdf#page=24"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "curb-rider-v1",
+    "type": "adapter",
+    "aliases": [
+      "woman",
+      "man",
+      "rider",
+      "pedestrian",
+      "adult holding phone"
+    ],
+    "fit": "Two standing commuters looking at phones, moving heads and arms.",
+    "api": "curbRider(parent,female,colour). read(t,press) uses a unit fraction for press. Y up. Camera faces positive Z side.",
+    "limits": "Stylized generic people. Add pavement and street props separately.",
+    "sources": [
+      "https://www.uber.com/in/en/ride/how-it-works/",
+      "https://www.uber.com/in/en/marketplace/matching/"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "phone-grip-v1",
+    "type": "adapter",
+    "aliases": [
+      "hand",
+      "phone hand",
+      "tap",
+      "handheld phone",
+      "finger"
+    ],
+    "fit": "Left hand grips an iPhone with a second finger that taps a chosen location.",
+    "api": "phoneGrip(parent,jacket) returns pose(reach,x,y). Use the same parent and origin as iphone18. reach=1 is contact.",
+    "limits": "Custom grip for the titanium device. Check occlusion in angled views. No handset or UI embedded.",
+    "sources": [
+      "https://www.uber.com/in/en/drive/basics/how-to-take-trips/",
+      "https://www.uber.com/in/en/ride/how-it-works/"
+    ],
+    "requires": [
+      "rail-stage-v1",
+      "iphone-titanium-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "bound-index-v1",
+    "type": "adapter",
+    "aliases": [
+      "hardback",
+      "open book",
+      "index pages",
+      "turning pages"
+    ],
+    "fit": "Bound hardback with boards, cloth spine, shaped pages, gilt piping and a ribbon marker.",
+    "api": "boundIndex(parent,paintEntry,paintCover) returns {root,seek,board,leaves}. Use seek(open,turn,focus) with open and turn in [0,1]. Positive Z toward the reader. paintEntry(g,w,h,dir,focus), paintCover(g,w,h).",
+    "limits": "Stylized, fixed page count. Open the board before turning the leaves.",
+    "sources": [
+      "https://libguides.charleston.edu/c.php?g=445238&p=11706201",
+      "https://lib.fims.uwo.ca/wp-content/uploads/2014/Bookbinding%20Presentation.pdf#page=12"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "web-sheet-v1",
+    "type": "adapter",
+    "aliases": [
+      "webpage",
+      "browser surface",
+      "document page",
+      "web page"
+    ],
+    "fit": "Editable 3D webpage plane with thin rounded chassis and a live texture.",
+    "api": "webSheet(parent,w,h,draw,edge,depth,pixels) returns group with show(...state) and screen. Host supplies paint function (g,w,h,...state).",
+    "limits": "Use for illustrative web layers, supply actual hardware for device shots.",
+    "sources": [
+      "https://developers.google.com/search/docs/appearance/visual-elements-gallery"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "address-queue-v1",
+    "type": "adapter",
+    "aliases": [
+      "crawl queue",
+      "address queue",
+      "conveyor belt",
+      "roller conveyor"
+    ],
+    "fit": "Roller conveyor with individually programmable address jobs and rotating axles.",
+    "api": "addressQueue(parent,render,keys) returns root, jobs and seek(distance). Moves toward +Z with Y up. render(g,w,h,key,index).",
+    "limits": "Illustrative scheduling. No literal belt or strict first come policy implied. Host handles detachment.",
+    "sources": [
+      "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "bank-branch-v1",
+    "type": "adapter",
+    "aliases": [
+      "bank building",
+      "savings bank",
+      "bank hall",
+      "bank facade"
+    ],
+    "fit": "Classical bank hall with fluted columns, stepped foundation and a brass rupee medallion.",
+    "api": "bankBranch(parent,name,paintColor,accent) returns a Y-up group with the main entrance on +Z and base at Y=0. Footprint 4.36 by 2.9.",
+    "limits": "Illustrative branch exterior. Use a verified mark if naming an institution. The rupee crest is region-specific.",
+    "sources": [
+      "https://ciet.ncert.gov.in/storage/app/public/files/17/Presentation%20PDF/Jan%207_Online%20Financial%20Transactions.pdf#page=13",
+      "https://dbtbharat.gov.in/data/documents/npci%202%20upi.pdf#page=8"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "network-appliance-v1",
+    "type": "adapter",
+    "aliases": [
+      "ethernet switch",
+      "rack switch",
+      "data centre switch",
+      "network appliance"
+    ],
+    "fit": "Rack appliance with paired rows of ports, link indicators, connected cabling and a replaceable top plate.",
+    "api": "netAppliance(parent,paintTop,tint) returns a group with blink(t) for deterministic status lights. Front faces +Z. Supply paintTop(g,w,h). Allow space for cables on each side.",
+    "limits": "Generic prop for infrastructure shots. Explain the difference between a service and a physical device in the scene notes.",
+    "sources": [
+      "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/hw/n93108tc-fx3/cisco-nexus-93108tc-fx3-nx-os-mode-switch-hardware-installation-guide/m_overview1.html"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "passbook-v1",
+    "type": "adapter",
+    "aliases": [
+      "bank register",
+      "passbook",
+      "account ledger"
+    ],
+    "fit": "Stitched binding and laminated page edges with a programmable 1350 by 825 account leaf.",
+    "api": "passbook3(parent,printPage) returns a group with show(...args). Supply printPage(g,w,h,...args) with an initial default. Reader on +Z.",
+    "limits": "Fictional register. Use non-identifying example data on the page.",
+    "sources": [
+      "https://www.ujjivansfb.bank.in/assets/Terms_and_Conditions_of_UPI_3556063273.pdf",
+      "https://ciet.ncert.gov.in/storage/app/public/files/17/Presentation%20PDF/Jan%207_Online%20Financial%20Transactions.pdf#page=13"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "biryani-handi-v1",
+    "type": "adapter",
+    "aliases": [
+      "biryani",
+      "rice handi",
+      "rice pot",
+      "chicken biryani"
+    ],
+    "fit": "Hammered copper handi with individual rice grains, fried onions, herbs, chicken and a removable spoonful.",
+    "api": "biryaniHandi(parent,light=false) returns a Y-up pot, radius 1.35 before handles, with spoonful(group) for a moving spoon.",
+    "limits": "Use light for miniature views. Keep the garnish and individual grains instanced.",
+    "sources": [
+      "https://www.biriyanizone.com/locations/hsr-layout/"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "takeaway-bag-v1",
+    "type": "adapter",
+    "aliases": [
+      "paper takeaway bag",
+      "order bag",
+      "food bag",
+      "delivery parcel"
+    ],
+    "fit": "Kraft gussets, folded seam, two loop handles, ticket, branding and a separate tape seal.",
+    "api": "takeawayBag(parent,paintBrand,paintTicket) takes two (context,width,height) callbacks. Group faces +Z, grounded on Y. .seal allows animation.",
+    "limits": "Provide your own ticket and licensed identity. Fingers must meet the handle before lifting.",
+    "sources": [
+      "https://www.shortpedia.com/en-in/trending-news/zomato-introduces-100-tamperproof-biodegradable-packaging-across-10-cities-1553146526"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "thermal-kot-v1",
+    "type": "adapter",
+    "aliases": [
+      "receipt printer",
+      "thermal POS printer",
+      "KOT",
+      "kitchen order ticket"
+    ],
+    "fit": "Countertop thermal printer with serrated blade, status lights, roller and growing receipt.",
+    "api": "thermalPrinter(parent,printReceipt) takes a paint(context,width,height) function. Call .advance(0..1) on the returned group.",
+    "limits": "Visible output follows a vertical path for readability. Fit paper length and text before print.",
+    "sources": [
+      "https://www.epson.co.in/For-Work/Printers/POS-Printers/Epson-TM-T82-Thermal-POS-Receipt-Printer/p/C31CB10302",
+      "https://launchmystore.help.center/article/1183-zomato-and-swiggy-orders-on-the-pos-india"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "delivery-scooter-v1",
+    "type": "adapter",
+    "aliases": [
+      "delivery rider",
+      "delivery scooter",
+      "food delivery",
+      "rider with box"
+    ],
+    "fit": "Seated helmeted courier, insulated pack, fairings, mirrors, headlamp and rotating wheels.",
+    "api": "deliveryMoto(parent,body,helmet,decal) uses metres, faces -Z. decal(parent,x,y,z,width) optional. .ride(distance,headYaw,braking) updates wheels and head.",
+    "limits": "Use for riding shots. Steering and getting off require additional poses. Supply an appropriate logo or omit it.",
+    "sources": [
+      "https://www.honda2wheelersindia.com/scooter/activa110",
+      "https://medial.app/news/all-riders-will-wear-red-zomato-rolls-back-green-dress-code-for-delivery-partners-safety-66f808b4aee42"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "railway-boom-v1",
+    "type": "adapter",
+    "aliases": [
+      "level crossing",
+      "railway gate",
+      "railroad barrier",
+      "boom gate"
+    ],
+    "fit": "Counterweighted striped boom with warning lamps, stop disc, pivot and receiving post.",
+    "api": "railBoom(parent) returns a group in metres from the left pivot across +X. .set(openFraction,seconds) drives arm and lights.",
+    "limits": "Illustrative single arm, width 7.23 m. Show vehicles behind the stop line. No working signalling logic.",
+    "sources": [
+      "https://rdso.indianrailways.gov.in/works/uploads/File/Maintenance%20handbook%20on%20Electric%20lifting%20barrier%281%29.pdf#page=6",
+      "https://rb.indianrailways.gov.in/public/ourOrganization/public/pdf/Handbook%20Installation%20and%20maintenance%20of%20%20ELB_6005d235_1762857585033.pdf#page=14"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "cricket-ground-v1",
+    "type": "adapter",
+    "aliases": [
+      "night cricket ground",
+      "IPL cricket stadium",
+      "live cricket",
+      "cricket pitch",
+      "cricket arena"
+    ],
+    "fit": "Floodlit ground with instanced crowd, cut grass, central crease, wickets, stands, boundary rope, flashes and programmable board.",
+    "api": "nightCricket(parent,scorePaint) returns a Y-up group in metres. Paint the scoreboard in scorePaint(g,1280,640,state). Call .pulse(seconds,state) for each frame.",
+    "limits": "Generic circular venue, 64 m rope. Scale and scoreboard are illustrative. Supply your own copy and lighting.",
+    "sources": [
+      "https://www.iplt20.com/news/article/8-law-8-the-wickets",
+      "https://documents.iplt20.com/bcci/documents/1774265031558_TATA_IPL_2026_Match_Playing_Conditions.pdf#page=18"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "broadcast-camera-v1",
+    "type": "adapter",
+    "aliases": [
+      "sports camera",
+      "television camera",
+      "broadcast camera",
+      "box lens",
+      "OB camera"
+    ],
+    "fit": "Tripod-mounted sports camera with a box zoom, hood, glass elements, twin grips, field monitor and record tally.",
+    "api": "cricketCamera(parent) returns a group. Rotate .pan around Y for the tracking move. .record(boolean) switches tally glow. Lens faces +Z.",
+    "limits": "Provide your own monitor graphic when framing the rear display. The camera head turns independently from the legs.",
+    "sources": [
+      "https://www.icc-cricket.com/about/partners/icc-tv",
+      "https://global.canon/en/technology/canon-tech/tech/bclenses/"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "home-wifi-v1",
+    "type": "adapter",
+    "aliases": [
+      "home router",
+      "Wi-Fi router",
+      "wireless router",
+      "wireless access point"
+    ],
+    "fit": "Four adjustable antenna shapes, grilles, rear ports, front activity lights and chassis feet.",
+    "api": "homeRadio(parent) returns a Y-up group facing +Z. .pulse(timeSeconds) animates activity. Body width 3.1.",
+    "limits": "For residential network scenes. Add cables at the rear as needed.",
+    "sources": [
+      "https://www.tp-link.com/us/home-networking/wifi-router/archer-be4800/"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "cricket-ground-v2",
+    "type": "adapter",
+    "aliases": [
+      "night cricket ground",
+      "IPL cricket stadium",
+      "live cricket",
+      "cricket pitch",
+      "cricket arena",
+      "cricket scoreboard",
+      "stadium crowd",
+      "cricket fans",
+      "cricket floodlights",
+      "cheering section"
+    ],
+    "fit": "Two-tier night cricket stadium with a physical LED scoreboard, support truss, spectator poses, crowd motion, flags, moving flashes and pitch-facing lights.",
+    "api": "nightCricketV2(parent,scorePaint) returns a group with Y up, dimensions in metres. Paint with scorePaint(g,2048,1024,state). Call .pulse(timeSeconds,state,cheer) every frame. Cheer intensity ranges from 0 to 1.",
+    "limits": "Fictional circular pitch with a 64 m boundary. Chennai ribbons and six flags suit this example. To change teams, adapt the local text for the ribbons and pennants. Score screen faces +Z, near (0,15.34,-75.876). For wide or vertical shots aim the camera at that point.",
+    "sources": [
+      "https://www.iplt20.com/news/article/8-law-8-the-wickets",
+      "https://documents.iplt20.com/bcci/documents/1774265031558_TATA_IPL_2026_Match_Playing_Conditions.pdf#page=18",
+      "https://www.daktronics.com/news/daktronics-delivers-led-displays-for-three-pakistan-cricket-stadiums",
+      "https://www.daktronics.com/en-us/markets/sports/integrated-systems/ribbon-displays"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original Speedy Rahul procedural model. No brand assets included.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "market-rig-v1",
+    "type": "helper",
+    "aliases": [
+      "product macro lighting",
+      "electronics lighting rig"
+    ],
+    "fit": "Rail stage adapter, studio lighting and local transforms.",
+    "api": "keySet(size), light, viewPose, atom, haze, laser, texLetters. Use after rail-stage in the same module.",
+    "limits": "Room environment supplied by freeform base. No camera or shot timing.",
+    "sources": [
+      "https://threejs.org/docs/"
+    ],
+    "requires": [
+      "rail-stage-v1"
+    ],
+    "license": "Original local procedural Three.js source. No embedded third-party imagery. Supply any logos under separate rights.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "memory-market-v1",
+    "type": "adapter",
+    "aliases": [
+      "server RDIMM",
+      "DDR5 DIMM",
+      "desktop Vengeance DDR5",
+      "288 pin DDR5"
+    ],
+    "fit": "Full 133.35 mm ECC registered server board with dies, pins, edge notch and register, or an enclosed desktop part.",
+    "api": "memoryStick(parent,variant,logo) returns a centered 10-unit Group. Variant server or desktop. Optional logo is an HTML image.",
+    "limits": "Not SO-DIMM. Component counts represent one design. Artwork, heat spreader and chip legends are illustrative. Host supplies IBM Plex Mono and Inter Tight.",
+    "sources": [
+      "https://www.kingston.com/datasheets/KSM56R46BD8-32MH.pdf",
+      "https://www.micron.com/content/dam/micron/global/public/products/memory/dram-modules/broad-product/dram-module-reference-guide.pdf#page=2",
+      "https://www.corsair.com/ww/en/p/memory/cmk16gx5m1e6000z36/vengeance-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmk16gx5m1e6000z36"
+    ],
+    "requires": [
+      "market-rig-v1"
+    ],
+    "license": "Original local procedural Three.js source. No embedded third-party imagery. Supply any logos under separate rights.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "ticker-v1",
+    "type": "adapter",
+    "aliases": [
+      "market price chart",
+      "stock price graph",
+      "red green trading bars"
+    ],
+    "fit": "Three-dimensional price plot with interval bars and a leading tracer.",
+    "api": "tapeSeries(parent,values,left,right,bottom,top,z,{low,high}) returns root, pts, seek(fraction).",
+    "limits": "Use two or more numeric prices. Equal observation spacing. Bodies mark adjacent changes, not OHLC candles. Host supplies data and annotations.",
+    "sources": [
+      "https://www.trendforce.com/price/dram/module_spot",
+      "https://pickpcparts.in/ram-prices-india-november-2026/"
+    ],
+    "requires": [
+      "market-rig-v1"
+    ],
+    "license": "Original local procedural Three.js source. No embedded third-party imagery. Supply any logos under separate rights.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "silicon-dies-v1",
+    "type": "adapter",
+    "aliases": [
+      "HBM stack",
+      "silicon wafer",
+      "AI accelerator package",
+      "memory dies"
+    ],
+    "fit": "Eight DRAM dies over base, exposed pads, wafer disc and routed substrate for macro shots.",
+    "api": "routedBoard(parent,size), aiPackage(parent), siliconDisc(parent) face +Z. highStack(parent) returns root and seek(0 closed to 1 open), Y up.",
+    "limits": "Illustrative topology. Thickness and exploded die spacing exaggerated. No architectural mask data.",
+    "sources": [
+      "https://www.micron.com/products/memory/hbm/hbm3e",
+      "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
+    ],
+    "requires": [
+      "market-rig-v1"
+    ],
+    "license": "Original local procedural Three.js source. No embedded third-party imagery. Supply any logos under separate rights.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "warehouse-lane-v1",
+    "type": "adapter",
+    "aliases": [
+      "warehouse conveyor",
+      "DDR5 inventory",
+      "roller conveyor"
+    ],
+    "fit": "Racked stock and packaged DIMMs on a roller lane with a rising stop.",
+    "api": "stockLane(scene) returns seek(distance,halt,level). Set horizontal distance to 0 at the raised gate. Halt and level are fractions.",
+    "limits": "Specific to memory cartons. Includes shelving and local lighting. No physics engine. Keep distance nonpositive when gate is up.",
+    "sources": [
+      "https://www.ridgurak.com/products/pallet-rack/teardrop-pallet-rack/"
+    ],
+    "requires": [
+      "market-rig-v1",
+      "parcel-kraft-v1"
+    ],
+    "license": "Original local procedural Three.js source. No embedded third-party imagery. Supply any logos under separate rights.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "pc-showcase-v1",
+    "type": "adapter",
+    "aliases": [
+      "PC tower",
+      "desktop PC case",
+      "gaming PC"
+    ],
+    "fit": "Glass side tower, graphics card, cooling tubes, front and roof rotors.",
+    "api": "sideTower(parent) returns root centered at the case center and seek(seconds). Floor at -3.67.",
+    "limits": "Generic ATX tower. Visible lighting and wiring illustrative. No opening hinge or functional board simulation.",
+    "sources": [
+      "https://www.fractal-design.com/products/cases/north-series/north-xl/north-xl-charcoal-black-mesh/"
+    ],
+    "requires": [
+      "market-rig-v1"
+    ],
+    "license": "Original local procedural Three.js source. No embedded third-party imagery. Supply any logos under separate rights.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "exchange-ribbon-v1",
+    "type": "adapter",
+    "aliases": [
+      "stock market animation",
+      "market chart",
+      "illuminated price curve",
+      "falling market arrow"
+    ],
+    "fit": "A scrolling quote wall, segmented luminous curve, direction marker and lit volume-style price columns.",
+    "api": "exchangeWall(parent,strings,redMode).seek(seconds,intensity), tradeCurve(parent,points,colours,width,arrow).seek(progress,seconds), marketVolume(parent,points,baseline,colours).seek(progress).",
+    "limits": "Pass prices in XY coordinates and chronological order. Each column ends at the observation price. Ambient wall candles are decorative. Supply factual labels separately.",
+    "sources": [
+      "https://www.trendforce.com/price/dram/module_spot",
+      "https://maerino.com/data-finder/memory_spot_prices/module"
+    ],
+    "requires": [
+      "market-rig-v1"
+    ],
+    "license": "Original local procedural Three.js source. No embedded third-party imagery. Supply any logos under separate rights.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "world-flag-v1",
+    "type": "adapter",
+    "aliases": [
+      "rotating Earth",
+      "India flag",
+      "China flag",
+      "India globe",
+      "China globe"
+    ],
+    "fit": "Pins for India and China, orbiting traffic and waving cloth.",
+    "api": "tradeEarth(scene,landFeatureCollection).seek(seconds,rotationProgress,china) and silkFlag(scene,china).seek(seconds).",
+    "limits": "Needs Natural Earth polygons in longitude and latitude. Uses point locations and illustrative links. No administrative borders.",
+    "sources": [
+      "https://www.naturalearthdata.com/about/terms-of-use/",
+      "https://english.scio.gov.cn/chinafacts/2017-04/14/content_40621641.htm",
+      "https://en.wikipedia.org/wiki/Flag_of_India"
+    ],
+    "requires": [
+      "market-rig-v1"
+    ],
+    "license": "Original local procedural Three.js source. No embedded third-party imagery. Supply any logos under separate rights.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
+  },
+  {
+    "id": "chip-gantry-v1",
+    "type": "adapter",
+    "aliases": [
+      "pick and place",
+      "SMT factory",
+      "memory chip production",
+      "component placement"
+    ],
+    "fit": "Rail gantry sets a DDR5 package onto a horizontal circuit-board fixture.",
+    "api": "placementCell(scene).seek(fraction) drives X travel, Z insertion, vacuum release and withdrawal. Contact at 0.63.",
+    "limits": "Illustrative scale and pads. Does not simulate reflow. Include silicon and general stage helpers.",
+    "sources": [
+      "https://global.yamaha-motor.com/business/smt/",
+      "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps"
+    ],
+    "requires": [
+      "market-rig-v1",
+      "silicon-dies-v1"
+    ],
+    "license": "Original local procedural Three.js source. No embedded third-party imagery. Supply any logos under separate rights.",
+    "review": {
+      "silhouette": true,
+      "fit": true,
+      "light": true,
+      "motion": true,
+      "delivery": true
+    }
   }
 ]

@@ -50,3 +50,8 @@ credentials*.json
 *.local.*
 /assets/series-voice.json
 /kits/youtube-kit/references/thumbnails/local-images.js
+# Standalone repository: dependency manifests are versioned; local data, fixtures and secrets stay private
+!/package.json
+!/package-lock.json
+!/requirements.txt
+/assets/example/rehearsal/

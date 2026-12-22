@@ -1,0 +1,6 @@
+# Python packages used by scripts/ (portrait and vignette checks, studies, voice shaping).
+# Python 3.9+ is required. Verified on this Mac with /usr/bin/python3 3.9: numpy 2.0.2, Pillow 11.3.0,
+# praat-parselmouth 0.4.7 (from ~/.cache/speedy-rahul/cpython-39, which cartesia_voice.py adds itself).
+numpy>=2.0
+Pillow>=11.0
+praat-parselmouth>=0.4.7

@@ -8,7 +8,10 @@ from shared_assets import Library, attach
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent / 'assets'
 from series import PROJECT as ROOT, read as series_state, identity, TARGET
-PREVIOUS = ROOT / 'videos/32.lets-design-blinkit'
+# The offline rehearsal reuses a short excerpt of the Blinkit v2 take. The original series project keeps
+# it in the episode folder. A standalone checkout keeps the same files in assets/example/rehearsal.
+PREVIOUS = next((p for p in (ROOT/'videos/32.lets-design-blinkit', ASSETS/'example/rehearsal')
+                 if (p/'voice/words.json').is_file()), ROOT/'videos/32.lets-design-blinkit')
 FPS = 30
 
 def load(path):
@@ -24,7 +27,7 @@ def require(test, reason):
 def init(folder, app, sample, pillar=None):
     require(not folder.exists(), 'Use a fresh episode folder. Existing files were left alone.')
     if sample:
-        require((PREVIOUS/'voice/words.json').exists(),'The local rehearsal needs the Blinkit project. Normal episodes work independently.')
+        require((PREVIOUS/'voice/words.json').exists(),'The local rehearsal needs the Blinkit project or assets/example/rehearsal. Normal episodes work independently.')
     starter = ASSETS/'starter'
     shared = ('core.js','creator-cards.js','vignette.js')
     shutil.copytree(starter, folder, ignore=shutil.ignore_patterns('fonts', *shared))
@@ -88,7 +91,9 @@ def voice_env():
     if profile.is_file() and load(profile).get('voiceId'):
         env.setdefault('CARTESIA_VOICE_ID',load(profile)['voiceId'])
     settings=ROOT/'.env'
-    if PREVIOUS.is_dir() and settings.is_file():
+    # Trust .env only in the series project itself: the original project, or this standalone repository.
+    trusted=(ROOT/'videos/32.lets-design-blinkit').is_dir() or ROOT==HERE.parent
+    if trusted and settings.is_file():
         for line in settings.read_text().splitlines():
             k,sep,v=line.strip().removeprefix('export ').partition('=')
             if sep and k in ('CARTESIA_API_KEY','VOICE_API','CARTESIA_VOICE_ID'):

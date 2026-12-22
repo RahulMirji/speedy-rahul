@@ -8,11 +8,11 @@ tier	key	name	category	A	B
 1	chatgpt	ChatGPT	AI products	Following a prompt to the first visible word	How a long chat can fit into a new turn
 1	spotify	Spotify	Music and audio	Moving a song from headphones to a smart speaker	Turning a year of plays into Wrapped
 1	facebook	Facebook	Social networks	A post shared into a huge group	Why two friends see different feed orders
-1	netflix	Netflix	Video and live streaming	Resuming a show on a different device	Why two profiles can see different artwork
-1	github	GitHub	Developer platforms	Two pull requests racing to merge	One failed check blocking a release
-1	irctc-rail-connect	IRCTC Rail Connect	Travel and tickets	One berth sold for different legs of a train journey	A Tatkal booking rush at opening time
-1	bookmyshow	BookMyShow	Travel and tickets	Two people tapping the same last seat	What happens when payment returns after the hold expires
-1	amazon	Amazon	Shopping and marketplaces	One cart splitting into three parcels	Tracing a return from doorstep to refund
+1	netflix	Netflix	Video and live streaming	How Netflix prepares for a million people pressing Play in one second	Why two profiles can see different artwork
+1	github	GitHub	Developer platforms	What happens after git push and why pushes can queue	One failed check blocking a release
+1	irctc-rail-connect	IRCTC Rail Connect	Travel and tickets	How 100 requests compete for the last available berth	A Tatkal booking rush at opening time
+1	bookmyshow	BookMyShow	Travel and tickets	How an 11:59 arrival beats 11:30 in a randomized concert queue	What happens when payment returns after the hold expires
+1	amazon	Amazon	Shopping and marketplaces	How Amazon handles a festival traffic spike from CDN cache to cart partitions	Tracing a return from doorstep to refund
 1	telegram	Telegram	Messaging	A file downloaded on three devices	One announcement delivered to a huge channel
 1	uber	Uber	Maps and rides	Two riders requesting the same driver	How a trip price updates after a new stop
 1	google-search	Google Search	Search, email and files	How a new webpage becomes a search result	How a typo changes a query before you finish typing
