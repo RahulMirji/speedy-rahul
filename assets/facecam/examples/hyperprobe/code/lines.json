@@ -1,0 +1,17 @@
+{
+ "consoleLog": [
+  "    console.log('key:', idempotencyKey);",
+  2,
+  "ts"
+ ],
+ "fixKey": [
+  "  const idempotencyKey = `charge_${order.id}`;",
+  1,
+  "ts"
+ ],
+ "oldKey": [
+  "    const idempotencyKey = randomUUID();",
+  2,
+  "ts"
+ ]
+}

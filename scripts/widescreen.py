@@ -10,6 +10,8 @@ TUTORIAL_STEPS=('tool','result','setup')
 
 def prepare(brief,plan):
     plan['kit']='youtube-kit'
+    if brief.get('facecam') is True:
+        plan['facecam']=True
     if brief.get('tutorial') or any('milestone' in r for r in brief['shots']):
         plan['tutorial']=True
     if brief.get('omitSubscribe') and any(r.get('subscribe') for r in brief['shots']):
@@ -49,6 +51,9 @@ def prepare(brief,plan):
 def install(folder):
     from shared_assets import attach
     shutil.copyfile(ASSETS/'AGENTS.md',folder/'AGENTS.md')
+    template=folder/'script-template.md'
+    if not template.exists():
+        shutil.copyfile(ASSETS/template.name,template)
     for name in ['wide.css','youtube-overlays.js']:
         attach(folder, name, 'components', ASSETS/name)
     p=folder/'index.html'

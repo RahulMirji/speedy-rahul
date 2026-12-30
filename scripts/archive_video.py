@@ -8,10 +8,10 @@ import shutil
 import tempfile
 import sys
 
-from series import PROJECT, register, read, PILLARS, primary, series_for, KITS
+from series import PROJECT, register, read, PILLARS, primary, series_for, KITS, tag_problem
 import json
 
-from release_folder import publish, retire_working_copy
+from release_folder import ensure_uploads_folder, publish, retire_working_copy
 from shared_assets import Library
 
 LIBRARY = PROJECT / "exports"
@@ -36,7 +36,7 @@ def title(source):
     return " - ".join(parts) or source.parent.name
 
 
-def archive(source, section="master", library=None, *, pillar=None, episode=None, title_override=None, kit=None):
+def archive(source, section="master", library=None, *, pillar=None, episode=None, title_override=None, kit=None, frame_cover=True):
     plan = Path(source).resolve().parent/'plan.json'
     data = json.loads(plan.read_text()) if plan.exists() else {}
     picked = data.get('kit')
@@ -49,12 +49,19 @@ def archive(source, section="master", library=None, *, pillar=None, episode=None
         category = pillar or data.get('series', {}).get('pillar')
         if category and category != 'extra':
             primary(category, kit)
+        if kit == 'insta-kit' and section == 'master' and not data.get('preview') and not data.get('rehearsal'):
+            # EP numbers belong only to Let’s Design Reels. Stop before a wrong corner tag reaches the library.
+            meta = data.get('series', {})
+            problem = tag_problem(meta, episode or meta.get('id'), read()['history'])
+            if problem:
+                raise ValueError(problem)
         if product:
             from products import check_master, check_sources, dashboard, progress
             if not (episode or data['series'].get('id')):
                 raise ValueError('Product tracking requires a stable series.id or --episode-id')
             check_sources(plan.parent, data)
-            check_master(Path(source).resolve())
+            if library is not None:  # The default publisher checks every kit's master.
+                check_master(Path(source).resolve())
         if library is None:
             if data.get('preview') or data.get('rehearsal'):
                 raise ValueError('Only full releases belong in exports')
@@ -64,17 +71,17 @@ def archive(source, section="master", library=None, *, pillar=None, episode=None
             with Library(PROJECT).locked() as assets:
                 assets.verify(plan.parent)
         path = library/'YouTube' if library is not None and kit=='youtube-kit' else library
-        dest = _archive(source, section, path, pillar, episode, title_override, kit)
+        dest = _archive(source, section, path, pillar, episode, title_override, kit, frame_cover)
         if product:
             index = dashboard()
             state = progress(read())
             print(f"Product design: {state['products']}/160 covered. Next: {state['next']}. Index: {index}", file=sys.stderr)
-        if library is None:
+        if library is None and section == 'master':
             retire_working_copy(source, dest, PROJECT)
         return dest
 
-def _archive(source, section, library, pillar, episode, title_override, kit):
-    dest = (publish(source, LIBRARY, kit, title(Path(source).absolute()), section)
+def _archive(source, section, library, pillar, episode, title_override, kit, frame_cover):
+    dest = (publish(source, LIBRARY, kit, title(Path(source).absolute()), section, frame_cover=frame_cover)
             if library is None else copy_verified(source, section, library))
     if section == "master":
         result = register(source, dest, digest(dest), pillar=pillar, episode=episode, title=title_override)
@@ -127,14 +134,26 @@ def copy_verified(source, section, library):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("video", type=Path, nargs="+", help="Verified full-length release files")
+    parser.add_argument("video", type=Path, nargs="*", help="Verified full-length release files")
+    parser.add_argument("--ensure-uploads", action="store_true",
+                        help="Create or verify the platform folder shortcut without packaging a video")
     parser.add_argument("--section", choices=SECTIONS, default="master")
     parser.add_argument("--pillar", choices=[*PILLARS,"extra"])
     parser.add_argument("--episode-id", help="Stable ID shared by all versions of one film")
     parser.add_argument("--title")
     parser.add_argument("--kit", choices=KITS)
+    parser.add_argument("--no-frame-cover", dest="frame_cover", action="store_false",
+                        help="Include supplied cover art if present. Skip automatic thumbnail extraction.")
     args = parser.parse_args()
+    if args.ensure_uploads:
+        if not args.kit or args.video:
+            parser.error("--ensure-uploads requires --kit and no video files")
+        print(ensure_uploads_folder(LIBRARY, args.kit))
+        sys.exit(0)
+    if not args.video:
+        parser.error("Provide a finished video or use --ensure-uploads with --kit")
     if len(args.video)>1 and (args.episode_id or args.title):
         parser.error("Use an episode override with a single file")
     for video in args.video:
-        print(archive(video, args.section, pillar=args.pillar, episode=args.episode_id, title_override=args.title, kit=args.kit))
+        print(archive(video, args.section, pillar=args.pillar, episode=args.episode_id, title_override=args.title,
+                      kit=args.kit, frame_cover=args.frame_cover))

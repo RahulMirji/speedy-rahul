@@ -3,12 +3,36 @@ from pathlib import Path
 import fcntl
 import os
 import shutil
+import stat
 import subprocess
 import tempfile
 import re
+from products import check_master
 from shared_assets import digest, read, write_json
 
 PLATFORM={'youtube-kit':'YouTube','insta-kit':'Instagram'}
+WORKSPACE={'youtube-kit':'youtube','insta-kit':'videos'}
+
+
+def ensure_uploads_folder(exports, kit):
+    """Expose all revisions in the project's file picker without copying any media."""
+    exports = Path(exports).absolute()
+    workspace = exports.parent/WORKSPACE[kit]
+    platform = exports/PLATFORM[kit]
+    if workspace.is_symlink() or platform.is_symlink():
+        raise ValueError('Workspace and platform folders must be real directories')
+    platform.mkdir(exist_ok=True, parents=True)
+    workspace.mkdir(exist_ok=True, parents=True)
+    shortcut = workspace/'00 - Uploads'
+    try:
+        shortcut.symlink_to(os.path.relpath(platform, workspace), target_is_directory=True)
+    except FileExistsError:
+        # Preserve user files, folders and links pointing elsewhere.
+        if not shortcut.is_symlink() or not shortcut.is_dir() or not shortcut.samefile(platform):
+            raise FileExistsError(f'Cannot create upload shortcut at {shortcut}. Existing item left intact.')
+    if not shortcut.samefile(platform):
+        raise ValueError('Upload shortcut does not resolve to the platform export folder')
+    return shortcut
 
 
 def companion_files(folder):
@@ -47,7 +71,7 @@ def check_files(folder, expected):
         for name,sha in expected.items())
 
 
-def publish(source, exports, kit, stem, section='master'):
+def publish(source, exports, kit, stem, section='master', *, frame_cover=True):
     source=Path(source).absolute()
     exports=Path(exports).resolve()
     if not source.is_file() or source.is_symlink() or not source.stat().st_size:
@@ -56,9 +80,8 @@ def publish(source, exports, kit, stem, section='master'):
         raise ValueError('Invalid movie or release name')
     if Path(source).resolve().parent == exports or exports in source.resolve().parents:
         raise ValueError('Use the working render as input. Existing export folders are protected.')
+    check_master(source)
     platform=exports/PLATFORM[kit]
-    if platform.is_symlink():raise ValueError('Export destination must be a real directory')
-    platform.mkdir(exist_ok=True,parents=True)
     stem+=dict(master='',mobile=' - mobile',sfx=' - sound edit')[section]
     sha=digest(source)
     parts=companion_files(source.parent)
@@ -67,9 +90,10 @@ def publish(source, exports, kit, stem, section='master'):
     lines=parts['captions.srt'].read_text(encoding='utf-8-sig').splitlines()
     if not any(re.match(r'^\d{2}:\d\d:\d\d[,.]\d{3}\s+-->\s+\d{2}:\d\d:\d\d[,.]\d{3}',s.strip()) for s in lines):
         raise ValueError('Missing SRT timings. Keep the working render.')
+    ensure_uploads_folder(exports, kit)
     with tempfile.TemporaryDirectory(prefix='.packing-',dir=platform) as temp:
         temp=Path(temp)
-        if not any(name.startswith('thumbnail.') for name in parts):
+        if frame_cover and not any(name.startswith('thumbnail.') for name in parts):
             # Preserve a usable cover on a first pass even when artwork is pending.
             still=temp/'thumbnail.jpg'
             subprocess.run(['ffmpeg','-nostdin','-v','error','-threads','1','-filter_threads','1',
@@ -89,15 +113,26 @@ def publish(source, exports, kit, stem, section='master'):
             if path.parent!=temp:shutil.copy2(path,temp/name)
         with (platform.parent.parent/'.speedy-release.lock').open('a') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
-            version=1
-            while True:
+            # Earlier releases may have been removed after upload. Check surviving
+            # revisions before assigning a number, even when the original is gone.
+            revision = re.compile(re.escape(stem) + r' - v([1-9][0-9]*)')
+            versions = {1}
+            for entry in platform.iterdir():
+                match = revision.fullmatch(entry.name)
+                if match:
+                    versions.add(int(match[1]))
+            for version in sorted(versions) + [max(versions)+1]:
                 label=stem if version==1 else f'{stem} - v{version}'
                 folder=platform/label
                 name=label+source.suffix.lower()
                 expected={**hashes,name:sha}
-                if not folder.exists() and not folder.is_symlink():break
+                if not folder.exists() and not folder.is_symlink():
+                    if version < max(versions):
+                        continue
+                    break
                 if check_files(folder,expected):return folder/name
-                version+=1
+            else:
+                raise FileExistsError('Another release appeared during packaging. Retry with the same master.')
             shutil.copy2(source,temp/name)
             if not check_files(temp,expected):
                 raise OSError('Upload package did not verify. Keep working files.')
@@ -105,6 +140,44 @@ def publish(source, exports, kit, stem, section='master'):
             if not check_files(folder,expected):
                 raise OSError('Export verification failed. Keep working files.')
             return folder/name
+
+
+def hide_silent_picture(episode):
+    """Keep the mux input at its build path, out of Finder and Mac file pickers."""
+    picture = Path(episode)/'picture.mp4'
+    if not hasattr(os, 'chflags') or not hasattr(stat, 'UF_HIDDEN') or picture.is_symlink() or not picture.is_file():
+        return False
+    info = picture.stat()
+    if info.st_nlink != 1 or info.st_flags & stat.UF_HIDDEN:
+        return False
+    probe = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type',
+                            '-of', 'default=nw=1:nk=1', str(picture)], capture_output=True, text=True)
+    if probe.returncode or probe.stdout.split() != ['video']:
+        return False
+    current = picture.lstat()
+    if not os.path.samestat(info, current) or current.st_ctime_ns != info.st_ctime_ns:
+        return False
+    os.chflags(picture, info.st_flags | stat.UF_HIDDEN, follow_symlinks=False)
+    return True
+
+
+def link_upload(episode, dest, previous=None):
+    """Point the episode's upload shortcut at an already verified master."""
+    shortcut = Path(episode)/'UPLOAD.mp4'
+    target = os.path.relpath(dest, episode)
+    if not shortcut.is_symlink():
+        # symlink_to fails safely if a real file already occupies the name.
+        shortcut.symlink_to(target)
+    elif os.readlink(shortcut) != target:
+        if os.readlink(shortcut) != previous:
+            raise FileExistsError(f'Unmanaged shortcut at {shortcut}')
+        with tempfile.TemporaryDirectory(dir=episode, prefix='.upload-') as tmp:
+            staged = Path(tmp)/shortcut.name
+            staged.symlink_to(target)
+            staged.replace(shortcut)
+    if not shortcut.samefile(dest):
+        raise ValueError('Upload shortcut does not resolve to the verified export')
+    return shortcut
 
 
 def retire_working_copy(source, dest, project):
@@ -121,10 +194,13 @@ def retire_working_copy(source, dest, project):
     if sha!=digest(src):raise ValueError('Working render changed. Keeping both files.')
     marker=src.parent/'export-locations.json'
     entries=read(marker,{})
+    previous = entries.get(src.name, {}).get('export')
     if src.name in entries and entries[src.name].get('sha256')!=sha:
         prior=entries[src.name]
         entries.setdefault('revision-'+prior['sha256'],prior)
     entries[src.name]=dict(export=os.path.relpath(dest,src.parent),sha256=sha)
+    link_upload(src.parent, dest, previous)
+    hide_silent_picture(src.parent)
     write_json(marker,entries)
     if not src.is_symlink() and digest(src)==sha and digest(dest)==sha:
         src.unlink()

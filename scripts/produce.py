@@ -2,17 +2,20 @@
 """Prepare, voice, align, inspect or render a Speedy Rahul episode. Resolve paths from the episode, never the shell."""
 import argparse, json, math, os, re, shutil, subprocess, sys, unicodedata, wave
 from pathlib import Path
+from cartesia_voice import check_episode_voice, series_voice
 from performance import validate
 from shared_assets import Library, attach
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent / 'assets'
-from series import PROJECT as ROOT, read as series_state, identity, TARGET
+from series import PROJECT as ROOT, read as series_state, identity, TARGET, tag_problem
 # The offline rehearsal reuses a short excerpt of the Blinkit v2 take. The original series project keeps
 # it in the episode folder. A standalone checkout keeps the same files in assets/example/rehearsal.
 PREVIOUS = next((p for p in (ROOT/'videos/32.lets-design-blinkit', ASSETS/'example/rehearsal')
                  if (p/'voice/words.json').is_file()), ROOT/'videos/32.lets-design-blinkit')
 FPS = 30
+# EP-07 v3, in pixels on the 1080 × 1920 canvas. All Reel renderers read the same bounds.
+REEL_LAYOUT = dict(progressY=404, contentTop=500, contentBottom=1650)
 
 def load(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
@@ -48,7 +51,10 @@ def init(folder, app, sample, pillar=None):
     if not sample:
         category=pillar or series_state()['next']['pillar']
         print('Confirm series.pillar before voice. Proposed:',category)
-        save(folder/'plan.json', {'app':app,'series':{'id':identity(folder.name),'pillar':category},'tail':0,'chapters':[]})
+        rid=identity(folder.name)
+        # Only a Let’s Design Reel shows an EP tag. Add series.design and the tag from products.py next.tag.
+        meta={'id':rid,'pillar':category,'tag':None}
+        save(folder/'plan.json', {'app':app,'series':meta,'tail':0,'chapters':[]})
         (folder/'draw.js').write_text("// Define shot(s). See AGENTS.md for the mid-story follow beat and the voice and picture loop.\n")
         return
     for f in ('plan.json','draw.js','sources.md'):
@@ -86,23 +92,21 @@ def script_from(plan):
 def voice_env():
     env=os.environ.copy()
     # Do not source shell code. Only parse the known provider keys in the series project.
-    # Existing shell overrides win. The installed series profile supersedes legacy .env voices.
-    profile=ASSETS/'series-voice.json'
-    if profile.is_file() and load(profile).get('voiceId'):
-        env.setdefault('CARTESIA_VOICE_ID',load(profile)['voiceId'])
+    # Credentials may come from the environment. Speaker selection always comes from the private profile.
+    env['CARTESIA_VOICE_ID']=series_voice()
     settings=ROOT/'.env'
     # Trust .env only in the series project itself: the original project, or this standalone repository.
     trusted=(ROOT/'videos/32.lets-design-blinkit').is_dir() or ROOT==HERE.parent
     if trusted and settings.is_file():
         for line in settings.read_text().splitlines():
             k,sep,v=line.strip().removeprefix('export ').partition('=')
-            if sep and k in ('CARTESIA_API_KEY','VOICE_API','CARTESIA_VOICE_ID'):
+            if sep and k in ('CARTESIA_API_KEY','VOICE_API'):
                 env.setdefault(k,v.strip().strip('"').strip("'"))
     return env
 
 def voice(folder):
+    check_episode_voice(folder)
     env=voice_env()
-    require(env.get('CARTESIA_VOICE_ID'), 'Set the authorized Cartesia speaker before recording.')
     subprocess.run([sys.executable,str(HERE/'cartesia_voice.py'),'--script',str(folder/'script.json'),'--output',str(folder/'voice'),
         '--model',env.get('CARTESIA_MODEL','sonic-3.6'),'--speed',env.get('CARTESIA_SPEED','1.2'),
         '--api-version',env.get('CARTESIA_VERSION','2025-04-16'),'--resume'],env=env,check=True)
@@ -163,13 +167,15 @@ def compile_score(folder,plan):
             ms=round(t*1000)
             return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
         script_srt.append(f"{i+1}\n{stamp(b['start'])} --> {stamp(b['end'])}\n{b['cap']}\n")
-    score=dict(visuals=[c.get('visual') for c in plan['chapters']], creatorPhoto=(folder/'media/profile.png').is_file(), app=plan['app'],fps=FPS,frames=n,duration=n/FPS,chapters=[ch['label'] for ch in plan['chapters']],beats=beats,fx=fx)
+    score=dict(tag=plan.get('series',{}).get('tag'),visuals=[c.get('visual') for c in plan['chapters']], creatorPhoto=(folder/'media/profile.png').is_file(), app=plan['app'],fps=FPS,frames=n,duration=n/FPS,chapters=[ch['label'] for ch in plan['chapters']],beats=beats,fx=fx)
     if (folder/'studio.js').exists() or any(score['visuals']):
         from motion import sync
         sync(score)
     if plan.get('kit')=='youtube-kit':
         from widescreen import annotate
         annotate(folder,plan,score)
+    else:
+        score['reelLayout'] = REEL_LAYOUT.copy()
     save(folder/'score.json',score)
     (folder/'score.js').write_text('window.SCORE='+json.dumps(score,ensure_ascii=False)+';\n')
     (folder/'captions.srt').write_text('\n'.join(script_srt))
@@ -193,6 +199,8 @@ def main():
             print(f'Prepared {path}. Research the topic and author plan.json, sources.md and draw.js.')
             return
     plan=load(path/'plan.json')
+    if args.step=='voice':
+        check_episode_voice(path)
     if args.step in ('voice','render'):
         from products import check_sources
         check_sources(path,plan)
@@ -223,6 +231,9 @@ def main():
         cmd=['node',str(HERE/'frames.cjs'),str(path),args.step,str(args.jobs)]
         if args.step=='render':
             if not wide and not plan.get('rehearsal'):
+                meta=plan.get('series',{})
+                problem=tag_problem(meta,meta.get('id'),series_state()['history'])
+                require(not problem,problem or '')
                 require(score['creatorPhoto'] or not any(b.get('follow') for b in score['beats']), 'Supply the approved media/profile.png before final render.')
             if (path/'studio.js').exists() and not plan.get('rehearsal'):
                 if any(v and v.get('illustration') for v in score['visuals']):

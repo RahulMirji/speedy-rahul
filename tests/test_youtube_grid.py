@@ -22,48 +22,60 @@ class YouTubeGrid(unittest.TestCase):
         state.start()
         self.addCleanup(state.stop)
 
-    def test_legacy_history_stays_intact_for_two_new_cycles(self):
+    def test_earlier_grids_stay_intact_for_two_new_cycles(self):
         series.record('82', 'Reel', 'dev', 'short.mp4', 'instagram')
         before = series.STATE.read_bytes()
         with series.series_for('youtube-kit'):
             file = series.state_path()
             file.parent.mkdir()
+            labels = ['dev', 'ai', 'vibe', 'ai', 'ai', 'systems', 'ai', 'ai']
             history = [dict(id=str(n), title='Previous', pillar=k, counted=True, versions=[str(n)])
-                       for n, k in enumerate(['dev', 'ai', 'vibe', 'ai'], 1)]
-            old = json.dumps(dict(version=1, history=history, pitch='Carry me', pitch_pillar='vibe'))
+                       for n, k in enumerate(labels, 1)]
+            old = json.dumps(dict(version=1, history=history, youtube_grid_start=4,
+                                  pitch='Carry me', pitch_pillar='vibe'))
             file.write_text(old)
             first = series.read()
-            self.assertEqual(first['next']['episode'], 5)
-            self.assertEqual(first['next']['pillar'], 'ai')
+            self.assertEqual(first['next']['episode'], 9)
+            self.assertEqual(first['next']['pillar'], 'models')
             self.assertEqual(first['next']['idea'], 'Carry me')
-            self.assertEqual(first['remaining'], {'systems': 3, 'ai': 4, 'industry': 3})
+            self.assertEqual(first['remaining'], {'models': 8, 'repos': 2})
+            self.assertEqual(first['grid_completed'], 0)
             self.assertEqual(file.read_text(), old)
-            for i in range(5, 25):
+            for i in range(9, 29):
                 series.record(str(i), 'Story', series.read()['next']['pillar'], 'film.mp4', str(i))
             db = series.read()
-            self.assertEqual(db['history'][:4], history)
-            self.assertEqual((db['cycle'], db['completed'], db['grid_completed']), (3, 24, 20))
-            for start in (4, 14):
+            self.assertEqual(db['history'][:8], history)
+            self.assertEqual(db['youtube_grid_start'], 4)
+            self.assertEqual(db[series.YOUTUBE_GRID_KEY], 8)
+            self.assertEqual((db['cycle'], db['completed'], db['grid_completed']), (3, 28, 20))
+            for start in (8, 18):
                 self.assertEqual(series.Counter(r['pillar'] for r in db['history'][start:start+10]),
-                                 {'systems': 3, 'ai': 4, 'industry': 3})
+                                 {'models': 8, 'repos': 2})
             series.record('1', 'Edit', 'dev', 'edit.mp4', 'edited')
             self.assertEqual(series.read()['history'][0]['pillar'], 'dev')
             self.assertEqual(series.read()['grid_completed'], 20)
         self.assertEqual(before, series.STATE.read_bytes())
-        self.assertEqual(series.read()['remaining'], {'dev': 3, 'vibe': 3, 'ai': 2, 'systems': 1})
+        self.assertEqual(series.read()['remaining'], {'vibe': 4, 'dev': 1, 'systems': 2, 'ai': 1, 'fundamentals': 1})
 
-    def test_ai_slots_include_non_ai_product_alternatives(self):
+    def test_repo_slots_cover_any_trending_project_and_old_labels_are_extras(self):
         with series.series_for('youtube-kit'):
-            for n, title in enumerate(('Replace a paid wiki', 'Trending GitHub editor', 'Model files', 'GPUs')):
-                series.pitch(title, 'ai')
-                series.record(str(n+1), title, 'ai', 'result.mp4', str(n))
-            self.assertEqual(series.read()['remaining'], {'systems': 3, 'ai': 0, 'industry': 3})
+            for n, title in enumerate(('Replace a paid wiki', 'Trending Windows task manager')):
+                series.pitch(title, 'repos')
+                series.record(str(n+1), title, 'repos', 'result.mp4', str(n))
+            self.assertEqual(series.read()['remaining'], {'models': 8, 'repos': 0})
             with self.assertRaises(ValueError):
-                series.pitch('Another repo', 'ai')
-            series.record('5', 'Coding agent', 'ai', 'extra.mp4', 'extra')
+                series.pitch('Another repo', 'repos')
+            series.record('3', 'Third repo', 'repos', 'extra.mp4', 'extra')
             self.assertFalse(series.read()['last']['counted'])
-            series.record('6', 'Design', 'systems', 'design.mp4', 'design', design='instagram:A')
-            self.assertEqual(series.read()['remaining']['systems'], 2)
+            for n, label in enumerate(('systems', 'industry', 'ai'), 4):
+                series.record(str(n), 'Explicit request', label, 'other.mp4', label)
+                self.assertFalse(series.read()['last']['counted'])
+                self.assertEqual(series.read()['last']['pillar'], label)
+            series.record('7', 'Design', 'systems', 'design.mp4', 'design', design='instagram:A')
+            self.assertFalse(series.read()['last']['counted'])
+            self.assertEqual(series.read()['remaining'], {'models': 8, 'repos': 0})
+            with self.assertRaises(ValueError):
+                series.pitch('Old category', 'systems')
 
     def test_industry_brief_only_in_long_form(self):
         brief = dict(pillar='industry', shots=[dict(line='What changed?'), dict(line='Watch the price.')])

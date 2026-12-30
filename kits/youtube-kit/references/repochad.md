@@ -1,6 +1,6 @@
 # Practical AI and open-source discovery
 
-Use this guide for every open pitch and for specific model, hardware, repository or alternative requests. Both trending repositories and alternatives to any product belong in the 40% `ai` category, including software unrelated to AI. Follow the audience’s task across the original product and the alternative.
+Use this guide for every open pitch and for specific model, hardware, repository or alternative requests. Trending repositories and alternatives to any product, including software unrelated to AI, belong in the 20% `repos` category. Trending open models, runtimes and local AI tools belong in the 80% `models` category. Every pick comes from a live trending signal. Follow the audience’s task across the original product and the alternative.
 
 ## Refresh the leads
 

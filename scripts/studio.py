@@ -29,9 +29,12 @@ ACTIONS = {
 DEFAULTS = {
     'dev': ['key','terminal','key','terminal'],
     'vibe': ['key','terminal','key','terminal'],
+    'fundamentals': ['key','terminal','key','terminal'],
     'ai': ['key','terminal','request','reply'],
     'systems': ['request','terminal','reply','terminal'],
-    'industry': ['request','terminal','key','reply']
+    'industry': ['request','terminal','key','reply'],
+    'models': ['key','terminal','request','reply'],
+    'repos': ['key','terminal','key','terminal']
 }
 def need(ok,msg):
     if not ok:
@@ -337,7 +340,10 @@ def main():
         (folder/'sources.md').write_text(brief['sources']+'\n')
     if not (folder/'media/profile.png').exists():
         print('Preview uses text-only invitation. Add the approved portrait at media/profile.png for release.')
-    print('Edit plan.json, check evidence, then run produce.py voice, proof and render.')
+    if plan.get('facecam') is True:
+        print('Use the YouTube-Kit references/facecam.md timeline with the original recording. Skip voice synthesis.')
+    else:
+        print('Edit plan.json, check evidence, then run produce.py voice, proof and render.')
     if a.preview:
         rehearsal(folder,plan)
 if __name__=='__main__':

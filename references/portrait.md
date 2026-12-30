@@ -1,6 +1,6 @@
 # Direct the entire portrait frame
 
-Use [3D scenes only](insta-3d.md) for new Insta-Kit shots. Legacy source cropping below applies to research, older cuts and rendered 3D sequences.
+Build new Insta-Kit shots in [the real look](insta-look.md), with [3D shots](insta-3d.md) for the product opening, loop, physical mechanisms and [real-world scenes](insta-3d.md#physical-scenes). Legacy source cropping below applies to research, older cuts and rendered 3D sequences.
 
 ## Design the opening as one event
 
@@ -17,7 +17,11 @@ Use Blender or an equivalent 3D renderer when physical realism is important. Ren
 3. If two important regions cannot fit, switch to two independent tracked crops stacked vertically. Position the handwritten and printed address, intact and torn page, or cause and result so the eye can compare them without searching. Keep the key evidence around y=410–1650 when practical. The entire composition remains 9:16. Avoid an untouched 16:9 strip, blurred duplicate filler, stretched content, repeated rows or a blank lower third.
 4. In a macro shot preserve the actual marks, damage, spacing and units. Rotate a loose fragment when needed to read it. Never rotate the phone or reconstruct missing text and present it as original evidence. If the source is too soft, use a separate readable annotation and retain the source underneath. Carry the creator credit into the new frame when reframing removes the original.
 5. Keep the bold handle upper right. Use the [caption and vignette settings](#captions-and-vignette) for every scene. Check long words, descenders, punctuation, the brightest frame and the darkest frame at phone size.
-6. During the mid-story invitation, use the shared creator-cards.js Instagram profile. Hide duplicate branding, use the real portrait, press blue Follow and show grey ✓ Following three frames later, omit any goal footer, count 15K to the 100K goal in 1.5 seconds and then remove it. Set creatorCenterY to clear the action. Restore the corner branding on exit.
+6. During the mid-story invitation, use the shared creator-cards.js Instagram profile.
+   - **Card:** hide the duplicate handle and keep the episode tag. Use the real portrait.
+   - **Press:** press blue Follow and show grey ✓ Following three frames later. Omit any goal footer. Count 15K to the 100K goal in 1.5 seconds, then remove the card.
+   - **Placement:** centre the card at y = 960 (`creatorCenterY: 960`). Blur the frame behind it by 16 px with a 20% dim and add a mouse click on the press, as [the real look](insta-look.md#people-and-the-invitation) describes.
+   - **Exit:** restore the corner branding.
 7. Plan a continuous action across the replay. For 3D, animate one shot through the cut and place consecutive portions at the end and start. Match the camera path, lens, light, subject pose, direction and speed. Preserve branding and caption placement. Frame zero should be the next instant after the last frame. Avoid a duplicate endpoint, static tail or fade. Test the encoded join muted and with sound.
 
 ## Captions and vignette
@@ -27,7 +31,7 @@ Use the [three reference frames from episode 52, *The Queen of Clubs*](../assets
 ### Top captions
 
 - Center one or two lines at x=540, y=269. Use **Plus Jakarta Sans** (local family alias `Jakarta`), 72 px normally or 82 px with `hero: true` on short hooks, count beats or reveals. Use 1.33 line spacing and −0.032 em tracking. Keep both weights the same size within a beat. Wrap at a natural break before reducing size.
-- Supporting words use Medium 500 in `#a7a9b2`. The spoken focus uses ExtraBold 800 in `#ffffff`. The upper-right handle uses 35 px ExtraBold 800.
+- Supporting words use Medium 500 in `#a7a9b2`. The spoken focus uses ExtraBold 800 in `#ffffff`. The upper-right handle uses 35 px ExtraBold 800. On a Let’s Design Reel the upper-left episode tag, such as `EP-01 TikTok`, mirrors it at x=79 from the first frame to the last. Other Reels leave that corner empty. See the Insta-Kit series defaults. In a Let’s Design Reel the [progress bar](insta-look.md#progress-bar-under-the-caption) sits under the caption, with node centres at y=404.
 - Include punctuation inside the selection. Use square corners, a 3 px blue outline (`#308aff`, 3.3 px on Canvas), a faint `#348bff2b` fill and 0.16 em horizontal inset. Put 24 px blue handles (`#318bff`) with 3 px white rims at the top left and bottom right only. Never underline. See [one- and two-line examples](../assets/top-captions.png).
 - Reserve final word positions before the first frame of each beat. Show the first word immediately. Other words rise 6 px and fade in over 102 ms starting 52 ms before their native speech cue. Expand one selection with a multiword focus. Keep surprises hidden until spoken.
 
@@ -35,7 +39,8 @@ Use the [three reference frames from episode 52, *The Queen of Clubs*](../assets
 
 See [the QR reel examples](../assets/qr-typography.jpg) for a moving count, a shared scanner result, a single erased square and the inline follow cue.
 
-- Use plain type on the picture for every editorial annotation, including the final answer. Never use a pill, backing box, badge, rounded panel, floating button, inset strip, decorative divider, underline, checkmark or glow. Preserve authentic app controls, the approved creator profile interaction and the top caption treatment.
+- In Insta-Kit, add no small text at all. Rahul ruled out evidence labels, credits, disclaimers, footnotes, sublines and notes after EP-02. Free text is 40 px or more, and text the viewer must read inside an object is 28 px or more. See [no small text](insta-look.md#no-small-text).
+- Use plain type on the picture for every editorial annotation, including the final answer. Never use a pill, backing box, badge, rounded panel, floating button, inset strip, decorative divider, underline, checkmark or glow. Preserve authentic app controls, the approved creator profile interaction and the top caption treatment. In Insta-Kit, the system objects in [the real look](insta-look.md#front-on-technical-drawing) are part of the scene, not annotations. These are data panels, name plates, wire tokens, the Chrome source window and the progress bar.
 - Give each fact a clear owner. Place counts beside the object or below it in quiet space. Keep the action and any scannable evidence clear. Omit repeated information. Use the existing full-width edge fade for contrast. Move the text or recompose a busy shot before adding more shading.
 - At 1080 × 1920, start with Plus Jakarta Sans Medium 500 or Semibold 600 at 44–56 px for context and ExtraBold 800 at 60–80 px for the result. Adjust for the actual picture. Align a number and unit on one baseline, reserve room for the largest value and hold the unit still. Use mono type for real code. Reserve color for a meaningful change and express the result in words.
 - For example, set **163** squares erased on one line. For matching scanner results, set “OpenCV and ZXing” in lighter type above **Decoded**. If the readers disagree, name each result. Avoid a second row of icons or a dashboard. Check the busiest moving frame and the transition at phone size.
@@ -62,13 +67,13 @@ For other renderers use these two vertical gradients in order.
 1. Start with navy `#030916` at the preset top opacity. At 15% of frame height use 81% of that opacity. Fade to transparent at 31.5%, stay clear to 75%, then fade to the bottom opacity at 100%.
 2. Add the caption gradient over the top 535 px only. Use `#090d19ce` at y=0, `#0c101bbb` at y=267.5 and `#090c1900` at y=535.
 
-Keep the center sharp. Use the gradients alone for the soft edges. Keep optical depth of field and bloom specific to the 3D shot. Avoid global blur, vintage color filters, black bars and duplicate shading.
+Keep the center sharp. Use the gradients alone for the soft edges. Keep optical depth of field specific to the 3D shot. Insta-Kit uses no bloom. Avoid global blur, except the timed blur behind an open source page (12 px) and behind the Follow card (16 px). Avoid vintage color filters, black bars and duplicate shading.
 
 ### Vignette checks
 
 Every Reel frame needs one visible top and bottom vignette, including light backgrounds, UI close-ups, transitions, the Follow shot and the loop. Choose strength by scene. Never skip either edge based on brightness, palette or text color. Keep captions and the handle light above the navy wash. Inspect the brightest and darkest encoded shots and both sides of each palette change. A failed vignette check blocks release.
 
-- Paint the finished scene first, then both soft fades, then the sharp labels, handle, captions and Follow card. Use the shared `table` preset for bright 3D demonstrations and `stage` for dark 3D. Keep the first and last frames consistent. Use a named preset or a custom pair at least as strong as `ui` on both edges.
+- Paint the finished scene first, then both soft fades, then the sharp labels, handle, captions and Follow card. Use the shared `table` preset for bright 3D demonstrations, `stage` for dark 3D and `ui` on the Insta-Kit cream stage. Keep the first and last frames consistent. Use a named preset or a custom pair at least as strong as `ui` on both edges.
 - The standard portrait renderer installs `scripts/vignette-guard.cjs`. For custom Puppeteer renders, run `await page.evaluate(require(path.join(skillRoot, 'scripts/vignette-guard.cjs')))` once per page after the helper and `window.seekFrame` load, before the first proof or render capture. Here `skillRoot` is the absolute Speedy Rahul directory. Render via the wrapped `window.seekFrame(frame)`. The guard counts shared passes and rejects missing or duplicate gradients even on dark frames.
 - The Instagram archive checks every encoded frame with `scripts/check_vignette.py`. Review the inclusive ranges in `evidence/final-vignette.json`. This measures edge brightness and can catch an overlay hidden by later compositing. Dark pixels alone cannot prove the pass ran. Always inspect the soft falloff at phone size as well. For a different rendering engine, verify both fades in its compositor and run the same encoded check.
 - Repair the compositor and render again if a check fails. Avoid adding a second wash over completed captions or a previously shaded scene.

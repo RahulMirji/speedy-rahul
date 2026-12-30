@@ -36,7 +36,7 @@ class Ledger(unittest.TestCase):
             self.record(i)
             self.assertEqual(series.read()['next']['episode'],i+1)
         self.assertEqual(order,series.ORDER*2)
-        self.assertEqual(series.read()['remaining'],{'dev':4,'vibe':3,'ai':2,'systems':1})
+        self.assertEqual(series.read()['remaining'],{'vibe':4,'dev':2,'systems':2,'ai':1,'fundamentals':1})
         self.assertEqual(series.read()['cycle'],3)
         self.assertEqual(series.read()['last']['title'],'film 20')
 
@@ -44,9 +44,10 @@ class Ledger(unittest.TestCase):
         series.pitch('A reproducible result')
         self.record(1,'systems')
         self.record(2,'systems')
-        self.assertEqual(series.read()['completed'],1)
+        self.record(3,'systems')
+        self.assertEqual(series.read()['completed'],2)
         self.assertEqual(series.read()['next']['idea'],'A reproducible result')
-        for n in range(3,12):
+        for n in range(4,12):
             self.record(n)
         self.assertEqual(series.read()['cycle'],2)
         self.assertNotEqual(series.read()['next']['idea'],'A reproducible result')

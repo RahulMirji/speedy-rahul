@@ -35,6 +35,9 @@
 !/assets/top-captions.png
 !/assets/starter/fonts/*.woff2
 !/assets/starter/fonts/*-OFL.txt
+# The facecam template's Apple Vision matte tool.
+!/assets/facecam/tools/*.swift
+!/assets/facecam/examples/hyperprobe/code/charge.ts
 
 # Exclude machine-specific data even within a kit.
 .env*

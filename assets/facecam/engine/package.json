@@ -1,0 +1,8 @@
+{
+  "name": "facecam-episode",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "shiki": "^3.23.0"
+  }
+}

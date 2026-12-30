@@ -6,7 +6,7 @@ Rahul approved this 8m57s comparison as the visual reference for long-form devel
 
 Write one sentence a viewer can act on. Then choose an action that can fail visibly. In this film the viewer had to decide whether to switch models. A beautiful castle could still have a broken switch. One more click exposed the difference.
 
-1. Find the most exciting supported contrast. Say the benefit and the important limit in simple spoken English. Give the comparison a visible form on the first word. Skip greetings and channel stings.
+1. Find the most exciting supported contrast. Begin the narration with [Rahul's default opening](story.md#rahuls-default-opening): “In today’s video, I’ll show you…”, followed by the task, demonstration or comparison, and practical benefit. Say the important limit in simple spoken English. Give the comparison a visible form on the first word. Skip greetings and channel stings.
 2. Show a surprising failure or a useful result in the first 10–20 seconds. Leave one specific test unresolved. Promise the viewer the exact input, the test and a way to choose.
 3. Break each explanation into a question, a visible change and a consequence. For every line write the object, its starting state, the action or spoken trigger, its end state and the evidence. Cut any shot that only repeats the voice.
 4. Match the visual to the question. A claim about a release needs the official page. A ratio needs a shared scale. A hidden mechanism needs a model. A usability claim needs a real interaction. Use a labelled simulation for an untested walkthrough. Never pass a hand-built example off as output from the model.
@@ -19,7 +19,7 @@ Write one sentence a viewer can act on. Then choose an action that can fail visi
 | 00:00 | Pin the two official marks above blue and violet stacks. Sweep a line through lit rows. Keep both models on the same sides across shots. | Total size and active work answer different questions. Label schematic rows as illustrative. |
 | 00:11 | Cut into a living seven-tower island. Move to Night, click, let the castle vanish. Hold the failure through the short spoken question. | A still frame can hide a bug. The viewer now has a reason to try the prompt. |
 | 00:34 | Establish the official release page, then crop into the exact words. Sweep yellow across the phrase as it is read. Match the text to the lit rows. | The evidence comes first. Explain the consequence for laptop memory in plain language. |
-| 01:32 | Show the denominator as 200 dots, count passes, then compare scores on a fixed axis. Keep the source and unit visible. Separate independent and vendor tests. | The viewer can judge the size and scope of the difference. |
+| 01:32 | Show the denominator as 200 dots, count passes, then compare scores on a fixed axis. Keep the unit visible and name the source in the voice. Separate independent and vendor tests. | The viewer can judge the size and scope of the difference. |
 | 03:01 | Show the hardware and the reported measurement. Switch to clearly labelled example races. Finish lines reveal why output length matters. | Time to a usable answer can change even at the same generation speed. |
 | 04:15 | Open 52 rows. Keep 13 long and shorten the other 39. Feed the remaining history into a filling memory gauge. | A large context limit still has a memory cost. |
 | 05:24 | Reveal one reproducible prompt and the scoring rules. Return to the castle, count the towers in place, then exercise the controls. | The audience can run the same challenge and score it. |
@@ -35,7 +35,7 @@ For an installation tutorial use the same pattern with the first successful task
 
 - Design at 1920 × 1080, 30 fps. Cache a charcoal radial gradient from `#202b2e` to `#101416`, fine stationary grain and faint dots every 36 px. Keep the stage quiet while the subject moves. Let authentic UI and the full-color demonstration take over the frame.
 - Use `#91aaff` and `#c299ff` for the two subjects, `#ffdf66` for attention, `#7ee9c5` for pass, `#ff746c` for failure and `#415053` for rules. Reinforce color with labels, shapes and ticks. Use the authentic brand colors inside marks.
-- Register Inter Tight ExtraBold for Display, Inter Tight Bold for Body, IBM Plex Mono Bold for Mono, IBM Plex Mono Regular for Code and Plus Jakarta Sans ExtraBold for the overlay. Keep the headline near y=187 at 73 px, the main action in the middle and a brief source at y=837 around 29 px. Check actual font metrics.
+- Register Inter Tight ExtraBold for Display, Inter Tight Bold for Body, IBM Plex Mono Bold for Mono, IBM Plex Mono Regular for Code and Plus Jakarta Sans ExtraBold for the overlay. Keep the headline near y=187 at 73 px and the main action in the middle. Draw no source line or other micro text: name sources in the voice and the description. Check actual font metrics.
 - Use the [existing overlay](../assets/youtube-overlays.js). Put the handle at the upper right near y=61 and final caption baseline near y=952. Both backgrounds stay transparent. Retain the blue active word and its handles. Use a subtle image-wide edge fade only if needed for legibility.
 - Time every action from measured narration. Use absolute time for persistent movement and shot time for reveals. Start the pointer approach before the verb. Land the click, sound and change together. Typical durations in this film were 0.28 s for a stamp, 0.54 s for a highlighter and 0.98 s for a bar. Give the final value a readable hold. Avoid constant zooms.
 - For an official page, keep the heading or logo visible first. Anchor the crop and yellow multiply highlight to source pixels so they move together during a small push-in. Verify the exact row at the start and end. Never redraw a source quotation or stretch a screenshot.
@@ -61,10 +61,9 @@ ctx.save()
 ctx.translate(480, 260)
 castle(ctx, 960, 540, time, nightAmount, showBug, 0.032, countedTowers)
 ctx.restore()
-board.foot('Illustrative coding challenge')
 ```
 
-Call `board.proof(image, x, y, width, height, centerX, centerY, cropWidth, marks)` with marks in the form `[shotSecond, x, y, width, height]` in source pixels. Use `board.chart` for common-axis bars and `board.race` for time-to-finish. Review `board.reports` for cramped labels. See [the drawing test](../../../tests/comparison.cjs) for examples.
+Call `board.proof(image, x, y, width, height, centerX, centerY, cropWidth, marks)` with marks in the form `[shotSecond, x, y, width, height]` in source pixels. Use `board.chart` for common-axis bars and `board.race` for time-to-finish. `board.foot` is retired and draws nothing, and `board.chart` no longer prints its source argument. Review `board.reports` for cramped labels. See [the drawing test](../../../tests/comparison.cjs) for examples.
 
 ## Before handoff
 

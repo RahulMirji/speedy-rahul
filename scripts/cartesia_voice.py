@@ -10,13 +10,49 @@ import hashlib
 import json
 import os
 import urllib.request
+import uuid
 import wave
 import sys
 from pathlib import Path
 from performance import edit, validate
 
+PROFILE = Path(__file__).resolve().parents[1] / 'assets' / 'series-voice.json'
+MODEL = 'sonic-3.6'
+SPEED = 1.2
+
+
+def check_episode_voice(folder):
+    """Protect the recorded track before credential lookup or any cache writes."""
+    plan_path = Path(folder) / 'plan.json'
+    if plan_path.is_file():
+        plan = json.loads(plan_path.read_text(encoding='utf-8'))
+        if isinstance(plan, dict) and plan.get('kit') == 'youtube-kit' and plan.get('facecam') is True:
+            raise SystemExit("YouTube facecam uses Rahul’s recorded voice. Keep the original mic track and skip synthesis.")
+
+
+def series_voice(requested=None, model=MODEL, speed=SPEED):
+    """Only the private profile can select a speaker, including on cache hits."""
+    try:
+        profile = json.loads(PROFILE.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        raise SystemExit('Cartesia requires the saved assets/series-voice.json profile. No replacement voice allowed.') from None
+    speaker = profile.get('voiceId') if isinstance(profile, dict) else None
+    try:
+        uuid.UUID(str(speaker))
+    except ValueError:
+        raise SystemExit('Missing or invalid Cartesia speaker. Restore the approved private profile.') from None
+    for candidate in (requested, os.environ.get('CARTESIA_VOICE_ID')):
+        if candidate and candidate != speaker:
+            raise SystemExit('Cartesia speaker override blocked. Use only the saved series speaker.')
+    if model != MODEL or speed != SPEED:
+        raise SystemExit('Series narration requires Cartesia Sonic 3.6 at 1.20x synthesis speed.')
+    return speaker
+
 
 def synthesize(text,key,voice,model,api_version,sample_rate,speed,emotion):
+    voice = series_voice(voice, model, speed)
+    if not isinstance(emotion, str) or not emotion.strip():
+        raise ValueError('Direct the emotion for this Cartesia take before recording.')
     body={'model_id':model,'transcript':text,'voice':{'mode':'id','id':voice},'language':'en',
         'output_format':{'container':'raw','encoding':'pcm_s16le','sample_rate':sample_rate},'add_timestamps':True,'generation_config':{'speed':speed,'volume':1,'emotion':emotion}}
     request=urllib.request.Request('https://api.cartesia.ai/tts/sse',data=json.dumps(body).encode(),
@@ -42,13 +78,16 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--script',type=Path,required=True,help='JSON list of natural paragraphs with stable id/text')
     parser.add_argument('--output',type=Path,required=True)
-    parser.add_argument('--voice',default=os.environ.get('CARTESIA_VOICE_ID'))
-    parser.add_argument('--model',default='sonic-3.6');parser.add_argument('--api-version',default='2025-04-16')
+    parser.add_argument('--voice',help=argparse.SUPPRESS)
+    parser.add_argument('--model',default=MODEL);parser.add_argument('--api-version',default='2025-04-16')
     parser.add_argument('--sample-rate',type=int,default=48000);parser.add_argument('--gap',type=float,default=.045)
-    parser.add_argument('--speed',type=float,default=1.2)
+    parser.add_argument('--speed',type=float,default=SPEED)
     parser.add_argument('--resume',action='store_true',help='Reuse content-addressed paragraph takes in an existing output folder')
-    args=parser.parse_args();key=os.environ.get('CARTESIA_API_KEY') or os.environ.get('VOICE_API')
-    if not args.voice:parser.error('Set CARTESIA_VOICE_ID or supply --voice with an authorized voice UUID')
+    args=parser.parse_args()
+    for folder in {args.script.parent, args.output.parent}:
+        check_episode_voice(folder)
+    key=os.environ.get('CARTESIA_API_KEY') or os.environ.get('VOICE_API')
+    args.voice=series_voice(args.voice,args.model,args.speed)
     if args.gap<0:parser.error('Gap cannot be negative')
     if args.output.exists() and not args.resume:parser.error('Output already exists; use --resume to reuse cached takes')
     paragraphs=json.loads(args.script.read_text());args.output.mkdir(parents=True,exist_ok=True)
@@ -58,6 +97,8 @@ def main():
     if cached.is_dir():sys.path.append(str(cached))
     for paragraph in paragraphs:
         perf=validate(paragraph['text'],paragraph.get('performance',{}))
+        if not perf.get('emotion'):
+            parser.error('Set performance.emotion for every Cartesia take before recording.')
         if perf.get('pause')!='keep' or perf.get('shape','off')!='off':
             import numpy
         if perf.get('shape','off')!='off':
@@ -70,7 +111,7 @@ def main():
     for i,paragraph in enumerate(paragraphs):
         perf=paragraph.get('performance',{})
         text=perf.get('read',paragraph['text'])
-        emotion=perf.get('emotion','confident')
+        emotion=perf['emotion']
         fingerprint=json.dumps({'text':text,'voice':args.voice,'model':args.model,'emotion':emotion,
             'apiVersion':args.api_version,'sampleRate':args.sample_rate,'speed':args.speed},sort_keys=True)
         digest=hashlib.sha256(fingerprint.encode()).hexdigest()[:24]

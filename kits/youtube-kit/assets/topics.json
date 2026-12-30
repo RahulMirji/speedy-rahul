@@ -1,25 +1,18 @@
 {
-  "order": ["systems", "ai", "industry", "ai", "systems", "industry", "ai", "systems", "ai", "industry"],
+  "order": ["models", "models", "models", "models", "repos", "models", "models", "models", "models", "repos"],
   "ideas": {
-    "systems": [
-      "How does a message reach two devices when one goes offline?",
-      "How can a checkout recover from a lost reply without charging twice?",
-      "What changes when a database query goes from a thousand rows to a million?",
-      "Where does a queued message go when a worker crashes?"
+    "models": [
+      "Which model trending on Hugging Face this week runs on a 16 GB laptop, and what does it get right?",
+      "Can this week's trending open model finish the same real task as the paid model?",
+      "Which file of the newest trending model fits my RAM or VRAM, and how fast does it answer?",
+      "What work did a closed model just start refusing or limiting, and can a local model do it?",
+      "Which trending local model can replace a paid AI app for voice, music, images or coding?",
+      "Which runtime or setting makes today's trending model faster on the same machine?"
     ],
-    "ai": [
-      "Which trending GitHub project can replace a paid workflow this week?",
-      "Which open-source project already covers the key feature of today's launch?",
-      "Which model file fits a 16 GB laptop while the editor and browser stay open?",
-      "Can a local coding agent fix a reproducible app bug with the same tests?",
-      "Which setting improves time to a correct answer on the same GPU?",
-      "Can you move a real project from a subscription product to a self-hosted alternative?"
-    ],
-    "industry": [
-      "Why did the price of the same RAM kit change in one market?",
-      "If AI spending is growing, where does the money go?",
-      "What would count as evidence of an AI market slowdown?",
-      "How does a chip production ramp affect what buyers can actually get?"
+    "repos": [
+      "Which repo on GitHub Trending today replaces a paid tool, and what does it still miss?",
+      "What does this week's fastest-rising repo actually do on a real project?",
+      "Which trending open-source project would a developer install today, and what does it need to run?"
     ]
   }
 }

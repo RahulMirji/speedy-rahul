@@ -37,12 +37,36 @@ section{margin:35px 0 0}.palette{display:grid;grid-template-columns:repeat(auto-
 .palette button{text-align:left;font-size:13px;font-weight:600}.palette i{display:block;width:100%;height:49px;margin-bottom:6px;border-radius:7px}.palette code{display:block;color:var(--muted);font:12px var(--mono);margin-top:5px}
 .table{overflow:auto;margin-top:13px}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:10px 13px;border-bottom:1px solid var(--rule)}td{font:14px var(--mono)}th{color:var(--muted)}td:first-child,th:first-child{text-align:left;padding-left:0}td:first-child{font-family:inherit;font-weight:650}
 details{border-top:1px solid #bbbfbe;margin-top:25px;padding-top:15px;font-size:14px}details p{margin:9px 0;max-width:95ch}summary{cursor:pointer;font-weight:650}
+.inspiration{margin-top:54px;border-top:1px solid var(--rule);padding-top:26px}.inspiration-lede{max-width:68ch;color:var(--muted);font-size:15px;line-height:1.55}.inspiration-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}.inspiration-card{min-width:0;border:1px solid var(--rule);border-radius:12px;background:#fff;overflow:hidden}.inspiration-card img{display:block;width:100%;height:auto}.inspiration-card figcaption{padding:13px 15px 16px}.inspiration-card h4{font-size:17px;line-height:1.25;margin:0 0 6px}.inspiration-card p{font-size:14px;line-height:1.5;color:#414450}.inspiration-card .tag{font:600 10px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}.inspiration-note{margin-top:16px;padding:14px 16px;border-radius:9px;background:#eceeea;color:#4c5054;font-size:14px;line-height:1.5}
 @media(max-width:980px){nav{display:flex;overflow-x:auto;padding:5px 5px 18px}nav button{flex:0 0 124px}.main{grid-template-columns:1fr}aside{padding-top:0}.split,.toolbar{flex-wrap:wrap}.mast span:last-child{display:none}.copy{grid-template-columns:1fr;gap:17px}.tabs button{padding:6px 9px}.main{gap:6px}aside p{font-size:16px}.specs{margin:15px 0}.hint{line-height:1.4}body{padding-top:17px}h1{margin-top:18px}#loupe{width:114px;height:114px}}
+.worked-example{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:center;gap:24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--rule)}
+.worked-example img{display:block;width:100%;border-radius:10px}
+.worked-example p{max-width:58ch;color:var(--muted);margin-top:10px}
+.worked-example a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+#rahul-redesigns{margin:0 0 30px}
+#rahul-redesigns .inspiration-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+#rahul-redesigns a:not([hidden]){display:grid;place-items:center;min-height:90px;background:#18191c}
+#rahul-redesigns img{max-width:100%}
+#rahul-redesigns[data-size="phone"] img{width:160px;height:90px;object-fit:contain}
+#rahul-redesigns .toolbar{flex-wrap:wrap}
+#rahul-redesigns a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.inspiration-card img[hidden],#rahul-redesigns[data-size="phone"] a:not([hidden])+figcaption{display:none}
 </style></head>
 <body>
-<header class="mast"><div class="brand"><span class="mark"></span>RAHUL MIRJI &nbsp; / &nbsp; YOUTUBE KIT</div><span class="caps">08 references &nbsp; · &nbsp; 1,267,228 pixels</span></header>
+<header class="mast"><div class="brand"><span class="mark"></span>RAHUL MIRJI &nbsp; / &nbsp; YOUTUBE KIT</div><span class="caps">Thumbnail study</span></header>
 <h1>Thumbnail study</h1>
-<p class="intro">Pick a reference. Compare the lettering, eye line and product placement, then check what survives at phone size.</p>
+<p class="intro">Give each image one second. What do you care about? What do you want to find out? Study how each idea works, then invent a different visual for the next story.</p>
+<section id="rahul-redesigns" aria-labelledby="rahul-heading" data-size="large">
+<div class="toolbar"><h3 id="rahul-heading">Rahul’s redesigns</h3><div class="tabs" role="group" aria-label="Redesign preview size"><button data-size="large" aria-pressed="true">Large</button><button data-size="phone" aria-pressed="false">160 × 90</button></div></div>
+<div class="inspiration-grid">
+<figure class="inspiration-card" id="ai-endings"><a href="../../../../shared/assets/images/thumbnail-rahul-ai-endings.png"><img src="../../../../shared/assets/images/thumbnail-rahul-ai-endings.png" alt="12 Endings of AI. A bright city, ruins and other possible futures share Earth’s horizon."></a><figcaption><div class="tag">12 Endings of AI · A choice</div><h4>Which world would I want to live in?</h4><p>The train gate needed the story to make sense. A thriving city beside a ruined one makes the stakes clear immediately. One horizon holds the possibilities together.</p></figcaption></figure>
+<figure class="inspiration-card"><a href="../../../../shared/assets/images/thumbnail-rahul-blood.png"><img src="../../../../shared/assets/images/thumbnail-rahul-blood.png" alt="Terminal prompt above the word BLOOD in liquid red lettering"></a><figcaption><div class="tag">Blood · Unexpected material</div><h4>Who calls a programming language BLOOD?</h4><p>The terminal feels familiar. A splash of red turns the name into the image. Save the code example for the video.</p></figcaption></figure>
+<figure class="inspiration-card"><a href="../../../../shared/assets/images/thumbnail-rahul-skydive.png"><img src="../../../../shared/assets/images/thumbnail-rahul-skydive.png" alt="Free Skydive? A cursor touches the biggest app icon above the words On Mac"></a><figcaption><div class="tag">Skydive · Price surprise</div><h4>Can I really do that for free?</h4><p>The oversized icon and cursor make the offer feel one click away. The smaller apps show what you could control.</p></figcaption></figure>
+<figure class="inspiration-card"><a href="../../../../shared/assets/images/thumbnail-rahul-linux-m6.png"><img src="../../../../shared/assets/images/thumbnail-rahul-linux-m6.png" alt="Linux penguin on a studio-lit MacBook under the headline Linux on M6"></a><figcaption><div class="tag">Linux · Unlikely pairing</div><h4>Does Linux actually run on that Mac?</h4><p>The penguin appears where you expect macOS. The blue M6 tells you which machine makes the pairing interesting.</p></figcaption></figure>
+</div>
+<p class="hint">Switch to 160 × 90 to hide the notes. Open an image to see the original. Verify product claims separately.</p>
+</section>
+<p class="intro"><a href="#new-style-references">Explore other compositions</a> or study the eight legacy portrait layouts below.</p>
 <nav aria-label="Reference photos" id="nav"></nav>
 <main class="main">
 <figure><div class="toolbar"><div class="tabs" id="modes"><button data-v="clean">Original</button><button data-v="guides">Guides</button><button data-v="pixels">Pixels</button></div><small id="dims"></small></div>
@@ -1447,7 +1471,7 @@ const hasPhotos=Array.isArray(window.thumbnailSamples)&&window.thumbnailSamples.
 D.forEach((d,i)=>{d.src=hasPhotos?window.thumbnailSamples[i]:diagram(d)})
 if(!hasPhotos){
  document.querySelector('#modes [data-v=clean]').textContent='Diagram'
- document.querySelector('.intro').textContent='Study eight measured layouts. Diagrams show relative placement. Color samples and measurements come from the source screenshots.'
+ document.querySelector('.intro').append(' Diagrams show relative placement. Color samples and measurements come from the source screenshots.')
 }
 
 function selectButtons(id,v){for(const e of $(id).querySelectorAll('button'))e.setAttribute('aria-pressed',String(e.dataset.v===String(v)))}
@@ -1525,5 +1549,42 @@ for(const e of $('units').children)e.onclick=()=>{unit=e.dataset.v;table()}
 window.addEventListener('hashchange',readHash)
 window.addEventListener('resize',()=>{placeNav();if(mode==='pixels')pixel(sx,sy)})
 readHash()
+</script>
+<section class="inspiration" id="new-style-references" aria-labelledby="inspiration-heading">
+<div class="split"><div><div class="eyebrow">Supplied by Rahul · 26 Dec 2026</div><h3 id="inspiration-heading">Other compositions</h3></div><p class="inspiration-lede">Choose the question first. Use a layout here only if it makes that question more compelling.</p></div>
+<div class="inspiration-grid">
+<figure class="inspiration-card" id="layout-01"><img src="inspiration/01-owen-4-2x-faster.png" alt="Qwen speed comparison with 58 and 154 tokens per second, an arrow and a crossed-out baseline"><figcaption><div class="tag">01 · measured comparison</div><h4>Make the change unmistakable</h4><p>Put both measured outcomes in giant type. Let the arrow and strike-through explain the direction.</p></figcaption></figure>
+<figure class="inspiration-card" id="layout-02"><img src="inspiration/02-hack-anything.png" alt="Hack Anything question beside a vivid illustrated app icon and curved yellow arrow"><figcaption><div class="tag">02 · question plus hero</div><h4>Give the question a memorable object</h4><p>Set one short question against one distinctive product image. A curved arrow links them.</p></figcaption></figure>
+<figure class="inspiration-card" id="layout-03"><img src="inspiration/03-actually-insane-repo.png" alt="Open-source repository page behind a large pixel character and a highlighted result word"><figcaption><div class="tag">03 · evidence plus subject</div><h4>Let proof and subject overlap</h4><p>Keep the real interface recognizable, highlight one result, then let one oversized object break its frame.</p></figcaption></figure>
+<figure class="inspiration-card" id="layout-04"><img src="inspiration/04-price-crash.png" alt="Computer memory and SSD products beneath a large falling red price line"><figcaption><div class="tag">04 · hardware plus trend</div><h4>Make the trend physical</h4><p>Use real product imagery and one strong chart direction. Preserve the chart’s units and time window.</p></figcaption></figure>
+<figure class="inspiration-card" id="layout-05"><img src="inspiration/05-muse-video-2-ugc-ads.png" alt="Presenter with oversized Muse Video 2 and UGC Ads lettering, phone demo and plush prop"><figcaption><div class="tag">05 · presenter plus proof</div><h4>Put the demo in the scene</h4><p>Layer the presenter over the category promise. The phone shows the result, with one prop supporting the story.</p></figcaption></figure>
+<figure class="inspiration-card" id="layout-06"><img src="inspiration/06-master-muse-10-mins.png" alt="Close presenter portrait holding a large Muse app tile beneath a short tutorial promise"><figcaption><div class="tag">06 · portrait plus product</div><h4>Make the product feel tangible</h4><p>Use a close crop, an oversized held product tile and a short, specific time promise.</p></figcaption></figure>
+</div>
+<p class="inspiration-note">The screenshots are preserved as visual references. Their wording, brands, UI and claims stay tied to their own videos. The two portrait examples remain dormant unless Rahul asks for a face-cam cover. Keep the duration badge and capture corners out of new artwork.</p>
+<figure class="worked-example" id="neutrino-example">
+<a href="inspiration/example-02-neutrino-macbook-air.png"><img width="1920" height="1080" style="height:auto" src="inspiration/example-02-neutrino-macbook-air.png" alt="26 Billion Model on a MacBook Air. A curved yellow arrow points to a violet brain emerging from the laptop screen."></a>
+<figcaption>
+<div class="eyebrow">Approved adaptation · 02</div>
+<h3>How can a model that big run on an Air?</h3>
+<p>Reference 02 gives the claim one side and the subject the other. The number conveys scale. The yellow line names the machine. The brain emerging from the screen connects the two.</p>
+<p>If the story shifts to a measured speed improvement on the same Mac, choose 01 and show the two comparable results.</p>
+</figcaption>
+</figure>
+</section>
+<script>
+{
+  const gallery = document.getElementById('rahul-redesigns')
+  const buttons = gallery.querySelectorAll('button[data-size]')
+  for (const button of buttons) button.onclick = () => {
+    gallery.dataset.size = button.dataset.size
+    for (const option of buttons) option.setAttribute('aria-pressed', String(option === button))
+  }
+  // Some originals live only in Rahul's local library. Keep each lesson readable without them.
+  for (const image of document.querySelectorAll('.inspiration-card img, .worked-example img')) {
+    const hideMissing = () => { (image.closest('a') || image).hidden = true }
+    if (image.complete && !image.naturalWidth) hideMissing()
+    else image.addEventListener('error', hideMissing, {once:true})
+  }
+}
 </script>
 </body></html>

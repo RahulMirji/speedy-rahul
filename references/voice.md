@@ -1,10 +1,17 @@
 # Rahul’s voice and edit
 
+A facecam take is the exception to this page. Use Rahul’s own recorded voice and never synthesize, re-voice or retime it. For long-form YouTube use [YouTube facecam editing](../kits/youtube-kit/references/facecam.md). For Reels and Shorts use [facecam Reels](facecam.md).
+
+## Cartesia only for generated speech
+
+Rahul explicitly requests **only his saved Cartesia speaker** in every Speedy Rahul workflow. This covers all agents, both kits, custom renderers, demos, scratch tracks, retakes and revisions. Never audition, generate, clone, import or substitute another voice. Never use Sound, another speech plugin, system speech or a local model for narration, even temporarily. Retain original audio in Rahul’s own footage and requested replay excerpts.
+
+1. Use `python3 "$S/scripts/produce.py" voice "$E"` for a planned episode. Custom edits with a prepared `script.json` use the same `produce.voice(episode_path)` helper. Only the private `$S/assets/series-voice.json` profile selects the speaker. A fresh install needs Rahul’s same private profile. Never select a substitute from an environment variable, a provider catalog, a sample, or an older project. Keep the profile and key private.
+2. Record connected thoughts in English using Cartesia Sonic 3.6 at **1.20× during synthesis**, 48 kHz mono PCM, volume 1 and native word times. The series uses API version 2025-04-16. Set a deliberate emotion on every thought. Vary stress, pauses and energy at turns in the story. Never time-stretch the narration or apply speed a second time. Fit the edit to the performance.
+3. If access, credentials, the saved speaker or Cartesia fails, stop the affected voice work. Report the specific blocker without secrets. Continue independent work silently. Never deliver a silent draft as a narrated master. Only reuse matching takes from this speaker or Rahul’s approved source recording.
+4. Check `voice/voice-manifest.json`, `voice/segments.json` and the native marks. Listen for changes in emotion, misread emphasis, numbers, names and unnatural joins. Retake weak lines with this speaker, then rebuild the captions, picture and effects from the new timings.
+
 ## Match the performance
-
-Use the same authorized Cartesia speaker as Claude gift and Astra. The optional local file `assets/series-voice.json` holds the private speaker identifier. A fresh checkout uses CARTESIA_VOICE_ID. Read it when exact identity matters. The local default is Sonic 3.6, English, 1.20× at synthesis, 48 kHz mono PCM, volume 1 and native word timestamps. The recorded episodes used API version 2025-04-16. The old Blinkit configuration used 1.10×. Skip that fallback. Apply speed once. A second time stretch makes the consonants and emotional turns disappear.
-
-The installed helper respects a deliberate process-level CARTESIA_VOICE_ID override, then the local profile, then the project environment file when available. Verify the selection before recording. Protect API keys and speaker configuration. On a different installation set the authorized speaker and key locally. Do not copy the voice from a reference creator. The portable bundle leaves personal speaker settings blank.
 
 Listen to the opening, a transition and the ending of the gift or Astra Reel when available. Match the *change* of emotion. Start an absurd purchase with a smile or a mechanical threat low and certain. On the second line lift into real disbelief. Move quickly through familiar setup, lower the voice for the constraint, pause before the surprising object, then relax into a dry final line. Fear suits an empty street. It would spoil a joke. Urgency comes from purpose and short joins, not shouting.
 
@@ -32,7 +39,7 @@ One chapter is one connected thought, often a sentence or two. Caption cuts belo
 }
 ```
 
-- **emotion** directs the provider. Use a fitting choice from the successful takes, such as determined, excited, surprised, curious, confident, skeptical, happy, enthusiastic, anticipation or amazed. The legacy plan fallback is confident.
+- **emotion** is required for each new take. Use a fitting choice from the successful takes, such as determined, excited, surprised, curious, confident, skeptical, happy, enthusiastic, anticipation or amazed.
 - **read** changes punctuation and emphasis only. The same words in the same order must survive normalization. Use a single emphasized word or one audible hesitation where the thought changes. Keep display copy in cap. A number can be written as “seven four seven” in say and “747” in cap. Use capWords when several raw words map to one caption token.
 - **gap** is silence added *after* the processed take, in seconds. Start around 0.02–0.06 for a continuous thought, 0.07–0.12 for a question or comparison and 0.15–0.25 for a rare reveal. Adjust by ear in small increments. The helper defaults to 0.045 between chapters and zero after the final take unless specified. Natural head and tail room also contribute. Start with both the last gap and plan tail at zero for a continuous replay.
 - **pause** controls internal quiet stretches. Use flow for exposition, hold for the opening, punchline, names or numbers, and keep to preserve the entire original take when a breath or a soft consonant matters.

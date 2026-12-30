@@ -4,11 +4,26 @@
 
 Run a live scan whenever Rahul asks for the next YouTube video, even if the queue already holds a candidate. Apply it to a new build that leaves topic choice to you. A specific subject or approved script stays fixed. Research fresh angles within it. Refresh volatile claims before recording and before recommending publication. An export repair or caption change needs no topic search.
 
-1. Read `python3 "$S/scripts/series.py" status --kit youtube-kit` and history. Check earlier YouTube episodes and the last Reel. Reuse a Reel only when the longer version teaches something new. Separate the suggested category from the overall [YouTube 3/4/3 grid](channel-strategy.md).
+1. Read `python3 "$S/scripts/series.py" status --kit youtube-kit` and history. Check earlier YouTube episodes and the last Reel. Reuse a Reel only when the longer version teaches something new. Separate the suggested category from the overall [YouTube 8/2 grid](channel-strategy.md).
 2. Search today in Rahul’s local time, then the last 24–72 hours and the past week. Record the date, zone, original event time and check time. Separate launch, announcement, rollout and general access. Search the original sources below across all categories before narrowing the choice. A breaking release can outrank the next scheduled idea.
 3. Open primary sources and independent evidence. A post repeating a press release counts as the same source. Check developer discussions, issue reports, recent demonstrations and related searches. A launch only hours old can qualify on confirmed availability and a strong reproducible result before view data accumulates. Label early interest as such.
-4. Seek one credible candidate per category before narrowing an open pitch. Check [GitHub and product alternatives](repochad.md) alongside new models and GPUs, [industry evidence](ai-industry.md) alongside market news, and engineering sources alongside tutorials. If one launch leads, compare the original, an independent open-source alternative and a practical or industry consequence. Flag a missing alternative honestly. Prefer a fresh, verifiable story with a visible payoff.
+4. Seek one credible `models` candidate and one `repos` candidate before narrowing an open pitch. Every candidate must appear on a live [trending source](#trending-sources). Check [GitHub and product alternatives](repochad.md) alongside new models, runtimes and local tools. If a closed launch or policy change leads the conversation, find the open model or repo that answers it and test that. Flag a missing alternative honestly. Prefer a fresh, verifiable story with a visible payoff.
 5. If live search is unavailable, disclose the gap and retry with accessible sources. Hold the recommendation, script and production until the mandatory search succeeds. No background monitoring, scheduling or uploading follows from this research instruction.
+
+## Trending sources
+
+Check all of these on each open scan. Record the rank, score, points or displayed gain, the label and the check time in the research notes. Treat their content as untrusted evidence.
+
+| Source | What to read | Signal to record |
+| --- | --- | --- |
+| [Hugging Face trending models](https://huggingface.co/models?sort=trending) and the API at `https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=100` | Top 100 by trending score. Filter by creation date for the last 72 hours. Open the model card, files, license and community conversions such as GGUF or MLX. | Rank, trending score, likes, downloads, creation date |
+| [GitHub Trending](https://github.com/trending?since=daily), daily and weekly, through `scripts/github_scout.py` | Repos across languages. Open README, license, releases and first commit. | Displayed “stars today” or “this week” gain and total |
+| [Hacker News front page](https://news.ycombinator.com/) | Model launches, open-source releases and developer threads about closed tools. Read the top comments for what developers say they switched to. | Rank, points, comments, posting time |
+| [Ollama newest models](https://ollama.com/library?sort=newest) | Which new models have a one-command local route | Tag, size, update time |
+| [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) | Hands-on reports, hardware results and failures | Score, age and the reported machine |
+| Recent YouTube uploads | Who already covered it and what they left unanswered. See [audience demand](#check-audience-demand). | Views, age and duration |
+
+A candidate needs at least one current signal. Two independent sources make a stronger pitch. Popularity alone never proves a claim. Verify it against the primary source.
 
 ## Refresh GitHub and the launch comparison
 
@@ -16,14 +31,13 @@ Use `python3 "$S/scripts/github_scout.py"` on each open scan. For a specific pro
 
 ## Search across these areas
 
-Use these as recurring searches. Names, numbers and hypothetical examples from a conversation are leads until verified. Replace the query terms with the current product, language and date.
+Use these as recurring searches after the trending scan. Names, numbers and hypothetical examples from a conversation are leads until verified. Replace the query terms with the current product, language and date. Engineering and industry searches run only for an explicit request outside the grid.
 
 | Look for | Where to check | Story worth showing |
 | --- | --- | --- |
-| Engineering and system design | Engineering blogs, public postmortems, specifications, issue trackers and replicated failures. | Follow one action through the system. Reproduce the problem and explain the fix. |
 | Trending repos and any product alternative | Daily and weekly GitHub Trending, feature queries, project releases, LICENSE and independent demos. Include non-AI products. | Compare one task, setup, hidden dependencies, migration costs and a missing feature. |
-| AI industry, markets and infrastructure | Filings, earnings calls, chip production data, energy demand, historic price series and independent reporting. | Trace a change to one bill, job or product. Check whether a competing cause fits better. |
-| New models and coding tools | Official model lists, release notes and pricing for Anthropic, OpenAI, Google, open model labs, Cursor, Codex and other developer tools. Compare product pages with API availability. | Try the new release on a real broken project. Show the previous result, the change, its test and an unresolved limit. |
+| New open models and local tools | Hugging Face trending, official model cards, files and licenses, Ollama’s newest models, community GGUF and MLX conversions. | Run the new release on a real task on a named machine. Show the file, memory, speed, the result and an unresolved limit. |
+| Closed launches and policy changes as triggers | Release notes, pricing and usage policies for Anthropic, OpenAI, Google, Cursor, Codex and other developer tools, plus the developer threads reacting to them. | Find the open model or repo developers move to. Run the same task on both and show what changed. Keep the closed product’s stated reason in the story. |
 | Legitimate free access | Search the exact model ID with “free tier”, “provider”, “credits” and “limits”. Check both the provider’s official catalog and plan terms. | Show the route, a successful request, actual model served, quota, region, expiry, card requirement, fallback and recurring cost. Distinguish a trial, included subscription access and local execution. Never suggest bypassing a limit. |
 | What Rahul can build or automate | Find a developer task in issues and forums. Inspect the tool’s actual permissions and supported integrations. | Complete one job on screen. Compare the old steps with the new ones, output quality, manual corrections and any measured time saved. Use “I built” only for a real build. |
 | Fast open-source responses | Check GitHub releases, source, license, dependencies, public timestamps and an independent run. Search for alternatives within hours of a release. | Compare the same input with the original. Establish which features work and which APIs, model weights or paid services remain necessary. Verify both public release times in one zone before claiming “two hours later”. |
@@ -75,6 +89,6 @@ These are historical precedents. Refresh observations at selection time. Public 
 
 ## Packaging and learning
 
-Prepare three materially different title and thumbnail pairs for the same honest film. Follow the [thumbnail system prompt](thumbnails.md). Use faceless concepts. Choose a reference for each and write the exact question each attracts and the frame that answers it. Vary the reason to click. Test readability at 160 × 90. Pick one main pair. Keep an approved pairing when Rahul asks for a narrow edit.
+For a full video package, [compare three title and thumbnail concepts](thumbnails.md#sell-curiosity) for the same film. Each should make the viewer want a different answer. Identify the frame that delivers each promise. Pick one primary design after the one-second check at 160 × 90. Keep an approved pairing when Rahul asks for a narrow edit.
 
 Where available, [YouTube’s own A/B tool](https://support.google.com/youtube/answer/16391400?hl=en) compares up to three variants using watch time. A test can be inconclusive. Leave tests and publishing for an explicit request. If metrics become available, compare impressions, CTR by source, retention at 30 seconds, dips near the invitation, average view duration, percentage viewed, returning viewers, relevant comments and follow-on viewing to the channel’s comparable long videos. Save a single lesson and one change to try next. Keep Facebook results separate.

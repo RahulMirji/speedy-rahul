@@ -17,5 +17,7 @@
 #canvas .selection i:before,#canvas .selection i:after { width:13px; height:13px; border-width:2px }
 #canvas .selection i:before { left:-10px; top:-10px }
 #canvas .selection i:after { right:-10px; bottom:-10px }
-#canvas .reel-vignette { background:linear-gradient(#050d1ed4,#050d1eb8 6%,transparent 15.2%,transparent 74%,#050d1ec9 79%,#050d1ee0 90%,#050d1ef0) !important }
+/* One frame-wide edge shade, set by Rahul in December 2026: the bottom band mirrors the top one
+   (15.2% = 164 px) and both are 30% lighter than before, peaking at 58%. It no longer hides content behind the captions. */
+#canvas .reel-vignette { background:linear-gradient(#050d1e94,#050d1e81 6%,transparent 15.2%,transparent 84.8%,#050d1e81 94%,#050d1e94) !important }
 #canvas .aside { font:800 68px/1.17 Jakarta,Arial,sans-serif; text-wrap:balance; letter-spacing:-.04em; color:#f7f5ed; transform:translateY(-50%) }

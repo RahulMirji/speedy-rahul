@@ -112,7 +112,8 @@ window.seekFrame=async f=>{
   root.className=(scene.ink??b.ink)?'ink':'';
   const invite=invitation(b,t);
   const brand=scene.hideBrand||invite?'':'<div class="brand">rahul_mirji.ai</div>';
-  root.innerHTML=scene.html+rahulVignette.html(scene.vignette)+brand+(scene.caption??caption(s));
+  const eptag=!landscape&&SCORE.tag?'<div class="eptag">'+esc(SCORE.tag)+'</div>':'';
+  root.innerHTML=scene.html+rahulVignette.html(scene.vignette)+brand+eptag+(scene.caption??caption(s));
   if(scene.canvas)root.prepend(scene.canvas);
   await Promise.all([...document.images].map(im=>im.decode()));
   await document.fonts.ready;

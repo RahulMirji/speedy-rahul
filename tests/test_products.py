@@ -51,7 +51,8 @@ class ProductSeries(unittest.TestCase):
         series.record('81', 'Feed', 'systems', 'feed.mp4', 'v3', design='instagram:B')
         state = products.progress(series.read())
         self.assertEqual((state['products'], state['videos'], state['next']['design']), (1, 2, 'whatsapp:A'))
-        self.assertEqual(series.read()['completed'], 1)
+        self.assertEqual(series.read()['completed'], 2)
+        self.assertEqual([e['counted'] for e in series.read()['history']], [True, True, False])
         before = series.STATE.read_bytes()
         for number, tag, sha in [('80', None, 'v4'), ('82','instagram:A','v4'),
                                  ('80','whatsapp:A','v4'), ('82','whatsapp:A','v1'),

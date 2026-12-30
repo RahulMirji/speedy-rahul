@@ -1,6 +1,6 @@
 # Direct a Reel from one brief
 
-Use this path for new developer videos. Follow [3D scenes only](insta-3d.md) across the whole Reel. The file-based proof and phone modes remain available for YouTube-Kit only. For custom scenes such as a phone, a graph or a city, use the freeform starter and a true 3D renderer. It includes the camera, meshes, light, easing, effects, caption timing and release checks. The user can give only the topic. The agent owns research, script, evidence and verification. An approved line takes precedence over auto-selection. Never require the creator to supply JSON.
+This 3D path predates EP-01 TikTok. For Insta-Kit, use it only when a physical object that needs depth is the subject, under the light and camera rules of [the real look](insta-look.md) and [3D shots](insta-3d.md). Start other new Reels from the [EP-01 worked source](../assets/example/ep01-tiktok/README.md). The file-based proof and phone modes remain available for YouTube-Kit only. For a custom 3D scene such as a city, use the freeform starter and a true 3D renderer. It includes the camera, meshes, light, easing, effects, caption timing and release checks. The user can give only the topic. The agent owns research, script, evidence and verification. An approved line takes precedence over auto-selection. Never require the creator to supply JSON.
 
 ## Start here
 

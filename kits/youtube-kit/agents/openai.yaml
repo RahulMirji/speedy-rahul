@@ -1,4 +1,4 @@
 interface:
   display_name: "YouTube-Kit"
-  short_description: "Plan YouTube stories on engineering, AI, GitHub and industry"
-  default_prompt: "Use $youtube-kit to check today’s engineering, AI, GitHub and industry stories, look for open-source alternatives, and pitch one evidence-backed YouTube video."
+  short_description: "Plan YouTube stories on trending local AI models and GitHub repos"
+  default_prompt: "Use $youtube-kit to check today’s trending open models and GitHub repos, look for open-source alternatives, and pitch one evidence-backed YouTube video. For my long-form facecam videos, use the Antigravity editing strategy and only my recorded voice. When writing a standard script, use the YouTube script template and start spoken narration with 'In today’s video, I’ll show you…': the viewer's task, the demonstration or comparison, then its practical benefit. For any generated speech, use only my saved Cartesia voice."

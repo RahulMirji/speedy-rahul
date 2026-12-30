@@ -49,7 +49,7 @@ def check_master(path):
     data = json.loads(result.stdout) if result.returncode == 0 else {}
     streams = {s['codec_type'] for s in data.get('streams', [])}
     if not {'video', 'audio'} <= streams or not float(data.get('format', {}).get('duration', 0)) > 0:
-        raise ValueError('Product completion requires a finished master with video and narration')
+        raise ValueError('A finished master requires video and audio. Check the mix before exporting.')
     # An empty soundtrack can still be a valid AAC stream. Stop after the first audible frame.
     sound = subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-i', str(path), '-map', '0:a:0',
                             '-af', 'silenceremove=start_periods=1:start_duration=0.05:start_threshold=-60dB',
@@ -71,6 +71,10 @@ def progress(db):
             angle = 'B' if 'A' in row['done'] else 'A'
             upcoming = dict(episode=len(completed)+1, tier=int(row['tier']), name=row['name'],
                             design=row['key']+':'+angle, lead=row[angle])
+            import series
+            if upcoming['tier'] >= series.EP_TIER:
+                # The on-screen tag for plan.json → series.tag. Only Let’s Design Reels carry one.
+                upcoming['tag'] = f"{series.next_episode_tag(db['history'])} {row['name']}"
             break
     counts = Counter(r['tier'] for r in rows if r['done'])
     return dict(products=sum(counts.values()), videos=len(completed),

@@ -27,14 +27,20 @@ def _project():
 PROJECT = _project().expanduser().resolve()
 CONFIG = json.loads((SKILL / 'assets/rotation.json').read_text())
 ORDER = CONFIG['order']
-TARGET = {'dev':4, 'vibe':3, 'ai':2, 'systems':1}
-if Counter(ORDER) != TARGET:
-    raise ValueError('Expected four dev, three vibe, two AI and one systems slot.')
+TARGET = {'vibe':4, 'dev':2, 'systems':2, 'ai':1, 'fundamentals':1}
+if Counter(ORDER) != TARGET or set(CONFIG['ideas']) != set(TARGET):
+    raise ValueError('Expected four vibe, two dev, two systems, one AI and one fundamentals slot.')
+LEGACY_ORDER = ['dev', 'vibe', 'ai', 'dev', 'vibe', 'dev', 'systems', 'ai', 'dev', 'vibe']
+INSTA_GRID_KEY = 'instagram_teaching_from_cycle'
 YOUTUBE = json.loads((SKILL / 'kits/youtube-kit/assets/topics.json').read_text())
-YOUTUBE_TARGET = {'systems': 3, 'ai': 4, 'industry': 3}
+YOUTUBE_TARGET = {'models': 8, 'repos': 2}
 if Counter(YOUTUBE['order']) != YOUTUBE_TARGET or set(YOUTUBE['ideas']) != set(YOUTUBE_TARGET):
-    raise ValueError('Expected three engineering, four AI and open-source, three industry slots.')
-PILLARS = tuple(dict.fromkeys((*TARGET, *YOUTUBE_TARGET)))
+    raise ValueError('Expected eight local and open-source AI slots and two trending repo slots.')
+# Labels from the earlier 3/4/3 grid stay valid for recorded history, revisions and explicit extras.
+YOUTUBE_LEGACY = ('systems', 'ai', 'industry')
+# Each YouTube grid counts from its own boundary, so earlier releases keep their slots and labels.
+YOUTUBE_GRID_KEY = 'youtube_grid_80_20_start'
+PILLARS = tuple(dict.fromkeys((*TARGET, *YOUTUBE_TARGET, *YOUTUBE_LEGACY)))
 STATE = HOME / 'series.json'
 
 KITS = ('insta-kit', 'youtube-kit')
@@ -63,11 +69,67 @@ def identity(value):
         raise ValueError('Supply a stable episode ID')
     return slug
 
+# Insta-Kit on-screen episode tags. Rahul, 23 Dec 2026: EP numbers belong only to the
+# Let’s Design system design Reels from Tier 2 on. Every other Reel takes none.
+# Release 99, Let’s design TikTok (Tier 2), is EP-01 and each new Let’s Design release adds one.
+# Revisions keep their ID and therefore their tag.
+EP_FIRST = 99
+EP_TIER = 2
+# Released with an EP number before the rule. Rahul kept it as it is: the Opus 5.6 tokenizer Reel is EP-03.
+EP_KEPT = {'101': 'Opus 5.6'}
+
+def _ep_design(design):
+    """A Let’s Design product key from Tier 2 on."""
+    if not design:
+        return False
+    from products import catalog
+    key = str(design).split(':')[0]
+    return any(r['key'] == key and int(r['tier']) >= EP_TIER for r in catalog())
+
+def episode_numbers(history):
+    """Map each release ID that carries an EP tag to its number, in release order."""
+    ids = set()
+    for e in history:
+        rid = str(e.get('id', ''))
+        if not rid.isdigit() or int(rid) < EP_FIRST:
+            continue
+        kept = EP_KEPT.get(rid)
+        if _ep_design(e.get('design')) or (kept and e.get('title', '').startswith(kept)):
+            ids.add(rid)
+    return {rid: n for n, rid in enumerate(sorted(ids, key=int), 1)}
+
+def episode_tag(release_id, history, design=None):
+    """The EP tag for this release, or None. A new Let’s Design release takes the next number."""
+    rid = identity(release_id)
+    numbers = episode_numbers(history)
+    if rid in numbers:
+        return f'EP-{numbers[rid]:02d}'
+    if rid.isdigit() and int(rid) >= EP_FIRST and _ep_design(design):
+        return f'EP-{max(numbers.values(), default=0) + 1:02d}'
+    return None
+
+def next_episode_tag(history):
+    """The tag the next Let’s Design Reel will carry."""
+    return f'EP-{max(episode_numbers(history).values(), default=0) + 1:02d}'
+
+def tag_problem(meta, key, history):
+    """Check plan.json’s series.tag against the EP rule. Return a message, or None when it is right."""
+    if not key:
+        return None
+    want = episode_tag(key, history, meta.get('design'))
+    have = (meta.get('tag') or '').strip()
+    if want and not have.startswith(want + ' '):
+        return f'Set series.tag to "{want} <product name>". Only Let’s Design Reels take an EP number, and this one is {want}.'
+    if not want and re.match(r'EP-\d', have):
+        return ('Only Let’s Design Reels from Tier 2 take an EP number (Rahul, 23 Dec 2026). '
+                'Set series.tag to null and leave the top-left corner empty.')
+    return None
 def primary(pillar, kit):
     """Accept old production briefs without relabelling recorded episodes."""
     if kit == 'youtube-kit':
         pillar = {'dev': 'systems', 'vibe': 'ai'}.get(pillar, pillar)
-        allowed = YOUTUBE_TARGET
+        # Legacy labels have no slot in the current grid, so new releases with them record as extras.
+        allowed = (*YOUTUBE_TARGET, *YOUTUBE_LEGACY)
     else:
         allowed = TARGET
     if pillar not in allowed:
@@ -83,7 +145,7 @@ def snapshot(db):
     if wide:
         # Keep earlier entries, including their original slot and category, intact.
         # Reads are side-effect free. The next normal edit persists this boundary.
-        start = db.setdefault('youtube_grid_start', len(history))
+        start = db.setdefault(YOUTUBE_GRID_KEY, len(history))
         if not isinstance(start, int) or not 0 <= start <= len(history):
             raise ValueError('Invalid YouTube history boundary')
         if db.get('pitch_pillar'):
@@ -91,6 +153,19 @@ def snapshot(db):
     done = [e for e in history[start:] if e.get('counted')]
     # Each explicit choice takes the earliest still-free slot of its own kind.
     free = config['order'].copy()
+    teaching_cycle = False
+    if not wide:
+        # Finish a partially filled cycle under its original rules. The first ordinary
+        # edit persists the boundary. Release IDs, extras and revisions never advance it.
+        cycle = 1 + len(done) // 10
+        boundary = cycle + 1 if len(done) % 10 else cycle
+        first = db.setdefault(INSTA_GRID_KEY, boundary)
+        if type(first) is not int or not 1 <= first <= boundary:
+            raise ValueError('Invalid Instagram rotation boundary')
+        teaching_cycle = cycle >= first
+        if not teaching_cycle:
+            free = LEGACY_ORDER.copy()
+            target = Counter(free)
     for e in done[len(done)//10*10:]:
         free.remove(e['pillar'])
     # An editorial choice can bring an open slot forward. Only a released master
@@ -103,6 +178,12 @@ def snapshot(db):
     used.update(e.get('pitch','').casefold() for e in history)
     ideas = config['ideas']
     idea = db.get('pitch') or next((v for v in ideas[pillar] if v.casefold() not in used), None)
+    if teaching_cycle and pillar == 'systems' and not db.get('pitch'):
+        # Read the existing product queue. Only products.py assigns the design key and EP tag.
+        from products import progress
+        product = progress(db)['next']
+        if product:
+            idea = f"Let’s Design {product['name']} · {product['lead']}"
     seq = max([int(e['id']) for e in history if e['id'].isdigit()] or [0])+1
     if wide:
         db['grid_completed'] = len(done)
@@ -110,6 +191,11 @@ def snapshot(db):
               remaining={k:free.count(k) for k in target}, order=free,
               next={'episode':seq, 'slot':1+len(done)%10, 'pillar':pillar,
                     'idea':idea, 'status':'candidate' if idea else 'research a fresh topic'})
+    if not wide:
+        # The rotation’s next Reel takes no EP number. products.py gives the next Let’s Design tag.
+        db['next']['tag'] = None
+        if last:
+            db['last'] = dict(last, tag=episode_tag(last['id'], history, last.get('design')))
     return db
 
 @contextmanager

@@ -1,5 +1,5 @@
 {
-  "order": ["dev", "vibe", "ai", "dev", "vibe", "dev", "systems", "ai", "dev", "vibe"],
+  "order": ["vibe", "dev", "systems", "vibe", "fundamentals", "ai", "vibe", "dev", "systems", "vibe"],
   "ideas": {
     "dev": [
       "Record a checkout in Playwright codegen, then replay it against a deliberately broken button",
@@ -9,7 +9,9 @@
       "Track down the slow SQL query behind a two-second page load with a local profiler",
       "Turn an OpenAPI file into a working mock API before the backend ships",
       "Find which dependency inflated a real frontend bundle and measure the fix",
-      "Catch a broken migration in a disposable local database before merge"
+      "Catch a broken migration in a disposable local database before merge",
+      "Use a browser accessibility inspector to find the form field a keyboard user cannot reach",
+      "Use a Python formatter on a messy pull request and inspect what it deliberately leaves alone"
     ],
     "vibe": [
       "Have Codex reproduce a bug with a failing test before it edits the implementation",
@@ -17,13 +19,28 @@
       "Give Cursor one failing accessibility check and verify the keyboard fix in a browser",
       "Turn a prototype into a reviewed pull request with a scoped coding agent",
       "Watch an agent migrate one endpoint and test compatibility with the old client",
-      "Give two agents isolated worktrees and merge their changes through one test suite"
+      "Give two agents isolated worktrees and merge their changes through one test suite",
+      "Build one working search filter with an AI partner and catch the empty result case",
+      "Have the agent map a request through an unfamiliar repo and verify its claim with a breakpoint",
+      "Ask an agent to fix a cramped mobile form and compare keyboard navigation and layout before and after",
+      "Review an AI-generated diff for an unrelated edit and keep only the working change",
+      "Deploy a small feature to a disposable preview and rehearse a rollback with the agent"
     ],
     "ai": [
       "Try a small local coding model on a real failing test and measure time and memory",
       "Compare code search with and without reranking on one unfamiliar repository",
       "Test a new vision model on an actual layout bug and check the resulting diff",
-      "Try a quantized model on three known code tasks and show the accuracy tradeoff"
+      "Try a quantized model on three known code tasks and show the accuracy tradeoff",
+      "Give two agents the same interface spec and find out if the frontend works with the backend",
+      "Can an AI reviewer spot a seeded regression when the original tests still pass?"
+    ],
+    "fundamentals": [
+      "Read a Python traceback from the failing line back to the input that caused it",
+      "Find out why a file loads on a laptop but fails on a case-sensitive Linux filesystem",
+      "Predict which local edits survive a Git branch switch and check in a throwaway repo",
+      "Choose a JSON file or SQLite for a small project and test two concurrent edits",
+      "Read a browser network trace to decide whether a broken form needs a frontend or backend fix",
+      "Compare a development server and a production build to find a missing configuration value"
     ],
     "systems": [
       "Replay a duplicate checkout callback and show the database constraint that prevents a second ticket",

@@ -1,6 +1,6 @@
 # AI industry and technology documentaries
 
-Use `industry` when the main question concerns a market, company, price, production ramp, policy, job or technological change. Start with a consequence someone can recognize, such as the same memory kit at two prices. Explain why it matters to a developer or buyer.
+Industry documentaries sit outside the 8/2 grid. Make one only on Rahul’s explicit request and record it as an extra. Use `industry` when the main question concerns a market, company, price, production ramp, policy, job or technological change. Start with a consequence someone can recognize, such as the same memory kit at two prices. Explain why it matters to a developer or buyer.
 
 ## Research the question before choosing the conclusion
 
@@ -12,7 +12,7 @@ Use `industry` when the main question concerns a market, company, price, product
 ## Build a story
 
 1. Show two verifiable facts that create a question. Say what changed in plain English. Treat a proposed “crash” as a question until the scale and evidence support it.
-2. Establish a dated baseline. Highlight the relevant row in the original filing, announcement or dataset. Use labelled axes, units and a visible source. Keep estimates and forecasts visually distinct.
+2. Establish a dated baseline. Highlight the relevant row in the original filing, announcement or dataset. Use labelled axes and units, and name the source in the voice or show its original page. Keep estimates and forecasts visually distinct.
 3. Animate the mechanism. Follow a chip from production to delivery, a payment from customer to supplier, or capacity across a map. Keep quantities proportional and explain the first technical term.
 4. Test the obvious explanation against an alternative. Show a contradictory data point, timing difference or missing link. Use a timeline to explain delays. Avoid inferring causality from charts that move together.
 5. Return to the initial bill, product or job. Explain what changed for the viewer, what remains uncertain and which next public indicator would change the conclusion. Keep investment decisions out of the recommendation.

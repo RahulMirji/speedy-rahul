@@ -38,7 +38,7 @@ class Kits(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(archive_video.archive(src,library=root).parent,root)
             before=series.STATE.read_bytes()
-            plan.update(kit='youtube-kit')
+            plan.update(kit='youtube-kit',series=dict(id='1',pillar='models'))
             (src.parent/'plan.json').write_text(json.dumps(plan))
             src.write_bytes(b'different long version')
             dest=archive_video.archive(src,library=root)
@@ -65,16 +65,16 @@ class Kits(unittest.TestCase):
 
     def test_early_youtube_release_keeps_mix_and_resumes_rotation(self):
         with series.series_for('youtube-kit'):
-            series.record('1','Checkout','systems','pilot.mp4','pilot')
+            series.record('1','Local model','models','pilot.mp4','pilot')
             before=series.read()
-            self.assertEqual(before['next']['pillar'],'ai')
-            selected=series.pitch('Chip production ramps','industry')
+            self.assertEqual(before['next']['pillar'],'models')
+            selected=series.pitch('Trending repo today','repos')
             self.assertEqual(selected['remaining'],before['remaining'])
-            self.assertEqual(selected['next']['pillar'],'industry')
-            self.assertEqual(series.read()['order'][0],'industry')
-            series.record('2','Chip production ramps','industry','second.mp4','second')
-            self.assertEqual(series.read()['last']['pitch'],'Chip production ramps')
-            self.assertEqual(series.read()['next']['pillar'],'ai')
+            self.assertEqual(selected['next']['pillar'],'repos')
+            self.assertEqual(series.read()['order'][0],'repos')
+            series.record('2','Trending repo today','repos','second.mp4','second')
+            self.assertEqual(series.read()['last']['pitch'],'Trending repo today')
+            self.assertEqual(series.read()['next']['pillar'],'models')
             self.assertNotIn('pitch_pillar',series.read())
             for i in range(3,11):
                 series.record(str(i),str(i),series.read()['next']['pillar'],'test.mp4',str(i))
@@ -83,18 +83,17 @@ class Kits(unittest.TestCase):
 
     def test_pitch_replacement_and_full_category(self):
         with series.series_for('youtube-kit'):
-            series.pitch('Breaking model','ai')
-            self.assertEqual(series.pitch('Back to the regular idea')['next']['pillar'],'systems')
-            series.pitch('Outage analysis','systems')
-            series.record('1','Outage','systems','outage.mp4','first')
-            for i in (2, 3):
-                series.record(str(i),'Systems','systems','test.mp4',str(i))
+            series.pitch('Breaking repo','repos')
+            self.assertEqual(series.pitch('Back to the regular idea')['next']['pillar'],'models')
+            series.pitch('Trending repo','repos')
+            series.record('1','Repo','repos','repo.mp4','first')
+            series.record('2','Repo','repos','test.mp4','2')
             before=series.state_path().read_bytes()
             with self.assertRaises(ValueError):
-                series.pitch('Fourth outage','systems')
+                series.pitch('Third repo','repos')
             self.assertEqual(before,series.state_path().read_bytes())
         with self.assertRaises(ValueError):
-            series.pitch('Accidental Reel override','ai')
+            series.pitch('Accidental Reel override','models')
 
     def test_tutorial_checks_use_the_spoken_cue(self):
         brief={'tutorial':True,'pillar':'dev','omitSubscribe':True,'shots':[
@@ -172,6 +171,21 @@ class Kits(unittest.TestCase):
         with self.assertRaises(ValueError):
             widescreen.prepare(src,plan)
 
+    def test_reel_progress_spacing(self):
+        voice=self.base/'voice'
+        voice.mkdir()
+        produce.save(voice/'words.json',[dict(word='Goal',start=0,end=.5)])
+        with wave.open(str(voice/'narration.wav'),'wb') as wav:
+            wav.setparams((1,2,8000,0,'NONE','none'))
+            wav.writeframes(bytes(16000))
+        plan=dict(app='Test',chapters=[dict(label='Start',beats=[dict(id='open',say='Goal')])])
+        expected=dict(progressY=404,contentTop=500,contentBottom=1650)
+        for episode in (plan,dict(plan,kit='insta-kit')):
+            produce.compile_score(self.base,episode)
+            self.assertEqual(produce.load(self.base/'score.json')['reelLayout'],expected)
+            js=(self.base/'score.js').read_text().strip()
+            self.assertEqual(json.loads(js.removeprefix('window.SCORE=').removesuffix(';'))['reelLayout'],expected)
+
     def test_eight_minute_narration_and_missing_turn(self):
         # A clock fixture with one thought every six seconds. No content is released.
         marks=[];shots=[]
@@ -189,6 +203,7 @@ class Kits(unittest.TestCase):
             w.setparams((1,2,8000,0,'NONE','none'))
             w.writeframes(bytes(2*8000*480))
         score=produce.compile_score(self.base,plan)
+        self.assertNotIn('reelLayout',score)
         report=produce.load(self.base/'youtube-review.json')
         self.assertEqual(report['duration'],480)
         self.assertEqual(len(report['rehooks']),7)

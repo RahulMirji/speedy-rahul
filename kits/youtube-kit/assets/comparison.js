@@ -132,9 +132,8 @@ function comparison(g, createCanvas) {
   function hd(v, col = white) {
     title(v, 960, 187, 73, col, 'center', 1730)
   }
-  function foot(str) {
-    sample(str, 960, 837, 29, dim)
-  }
+  // Retired on 23 Dec 2026: no source line or other micro text in the frame. Sources go in the description.
+  function foot(str) {}
   function seal(v, x, y, n = 0, col = Y, z = 39, rot = -0.061) {
     let a = beat(n, 0.28)
     if (!a) return
